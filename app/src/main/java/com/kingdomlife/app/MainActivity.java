@@ -405,25 +405,37 @@ main.addView(bottomNav);
 bottomNav.setVisibility(View.GONE);
 
 setContentView(main);
-        final int baseLeft = main.getPaddingLeft();
+  final int baseLeft = main.getPaddingLeft();
 final int baseTop = main.getPaddingTop();
 final int baseRight = main.getPaddingRight();
 final int baseBottom = main.getPaddingBottom();
 
 main.setOnApplyWindowInsetsListener((v, insets) -> {
+
     int topInset;
+    int bottomInset;
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-        topInset = insets.getInsets(WindowInsets.Type.statusBars()).top;
+
+        android.graphics.Insets systemInsets =
+                insets.getInsets(
+                        WindowInsets.Type.systemBars()
+                );
+
+        topInset = systemInsets.top;
+        bottomInset = systemInsets.bottom;
+
     } else {
+
         topInset = insets.getSystemWindowInsetTop();
+        bottomInset = insets.getSystemWindowInsetBottom();
     }
 
     v.setPadding(
             baseLeft,
             baseTop + topInset,
             baseRight,
-            baseBottom
+            baseBottom + bottomInset
     );
 
     return insets;
