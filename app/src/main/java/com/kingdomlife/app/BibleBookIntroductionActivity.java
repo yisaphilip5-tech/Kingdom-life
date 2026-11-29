@@ -93,6 +93,25 @@ case "Judges":
 case "Ruth":
     showRuthIntroduction();
     break;
+                case "1 Samuel":
+    showFirstSamuelIntroduction();
+    break;
+
+case "2 Samuel":
+    showSecondSamuelIntroduction();
+    break;
+
+case "1 Kings":
+    showFirstKingsIntroduction();
+    break;
+
+case "2 Kings":
+    showSecondKingsIntroduction();
+    break;
+
+case "1 Chronicles":
+    showFirstChroniclesIntroduction();
+    break;
 
             default:
                 addSection(
@@ -570,6 +589,97 @@ private void showRuthIntroduction() {
     addSection("What to Understand Before Reading",
             "Ruth is a short story set during a troubled period in Israel's history. Understanding the family redeemer's role helps explain Boaz's actions and the events at the city gate. Pay attention to Ruth's loyalty, Naomi's changing circumstances, and the connection between Ruth's family and the ancestry of David.");
 }
+    
+private void showFirstSamuelIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "1 Samuel describes Israel's transition from the period of the judges to the establishment of the monarchy. Israel is still organised around its tribes, but the people desire a king to lead them. The events take place mainly in Israel, with important locations including Shiloh, Ramah, Mizpah, and the territory of the Philistines.");
+
+    addSection("Main Characters and Important People",
+            "Samuel is a prophet and judge who plays a major role in Israel's transition to kingship. Hannah is his mother, whose prayer and dedication are central to his birth and early life. Eli serves as priest at Shiloh. Saul becomes Israel's first king, while David is anointed as the future king. Jonathan, Saul's son, becomes David's close friend. Other important people include Samuel's sons, Goliath, and Abigail.");
+
+    addSection("Events and Narratives",
+            "1 Samuel 1–3 describes Hannah's prayer, Samuel's birth, and his calling by God. Chapters 4–7 record the capture and return of the Ark of the Covenant and Samuel's leadership. Chapters 8–12 explain Israel's demand for a king, Saul's selection, and his confirmation as king. Chapters 13–15 describe Saul's military challenges and his disobedience, leading to God's rejection of him as king. Chapters 16–20 introduce David, his victory over Goliath, his growing popularity, and his friendship with Jonathan. Chapters 21–27 follow David as he escapes Saul's pursuit. Chapters 28–31 describe Saul's final days and his death in battle.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book highlights prayer, obedience, faith, humility, leadership, and God's sovereignty. It shows that outward appearance and position do not determine a person's worth before God. Saul's life warns against disobedience, while David's faith in God demonstrates courage and dependence on Him.");
+
+    addSection("What to Understand Before Reading",
+            "1 Samuel introduces the beginning of Israel's monarchy. Pay attention to the differences between Samuel, Saul, and David, and understand why Saul loses God's favour. David is anointed in this book, but he does not immediately become king over all Israel.");
+}
+
+private void showSecondSamuelIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "2 Samuel focuses on David's reign as king of Israel after the death of Saul. David first rules over Judah from Hebron and later becomes king over all Israel, establishing Jerusalem as his capital. The book records the successes, conflicts, family troubles, and consequences of decisions during his reign.");
+
+    addSection("Main Characters and Important People",
+            "David is the central figure and king of Israel. Joab serves as his military commander, while Nathan is the prophet who confronts him over his wrongdoing. Bathsheba becomes David's wife, and their son Solomon later succeeds him. Other important people include Abner, Ish-bosheth, Mephibosheth, Absalom, Amnon, Tamar, and Hushai.");
+
+    addSection("Events and Narratives",
+            "2 Samuel 1–4 describes David's response to Saul's death, his reign over Judah, and the conflict between the houses of David and Saul. Chapters 5–10 record David's establishment as king over all Israel, the capture of Jerusalem, the bringing of the Ark, God's covenant with David, and his military victories. Chapters 11–12 describe David's sin involving Bathsheba and Uriah and Nathan's confrontation with him. Chapters 13–18 recount the troubles within David's family, Absalom's rebellion, and Absalom's death. Chapters 19–20 describe David's return to Jerusalem and further unrest. Chapters 21–24 contain accounts of national events, David's final reflections, and the census that brings judgment upon Israel.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book explores God's covenant promises, leadership, repentance, justice, mercy, and the consequences of sin. David's life shows that even a person chosen by God can make serious mistakes, but it also demonstrates the importance of acknowledging wrongdoing and turning back to God.");
+
+    addSection("What to Understand Before Reading",
+            "2 Samuel continues directly from 1 Samuel. David's reign includes both remarkable achievements and painful failures. Pay attention to God's covenant with David, the consequences of David's actions, and the difference between God's promises and the personal conduct of those who receive them.");
+}
+
+private void showFirstKingsIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "1 Kings begins near the end of David's reign and follows the establishment of Solomon's kingdom. After Solomon's reign, the united kingdom divides into two: Israel in the north and Judah in the south. The book follows the kings of both kingdoms and the spiritual condition of the nation.");
+
+    addSection("Main Characters and Important People",
+            "David appears at the beginning of the book, while Solomon becomes the main figure in its early chapters. Other important people include Bathsheba, Nathan, Adonijah, the Queen of Sheba, Jeroboam, Rehoboam, Elijah, Ahab, Jezebel, and Naboth.");
+
+    addSection("Events and Narratives",
+            "1 Kings 1–2 describes the struggle over David's successor and Solomon's establishment as king. Chapters 3–4 highlight Solomon's request for wisdom and the prosperity of his kingdom. Chapters 5–8 describe the preparation, construction, and dedication of the temple in Jerusalem. Chapters 9–11 record Solomon's achievements, wealth, foreign relationships, and eventual turning away from God. Chapters 12–14 describe the division of the kingdom under Rehoboam and Jeroboam. Chapters 15–16 record the reigns of several kings in Israel and Judah. Chapters 17–19 introduce Elijah and his confrontation with Baal worship, including the events on Mount Carmel. Chapters 20–22 describe conflicts involving Ahab, Naboth's vineyard, and the death of Ahab.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book emphasises wisdom, faithfulness, worship, obedience, and the dangers of idolatry. Solomon's life shows that great wisdom and success do not guarantee continued faithfulness. The division of the kingdom demonstrates the serious consequences of disobedience, while Elijah's ministry calls the people back to God.");
+
+    addSection("What to Understand Before Reading",
+            "1 Kings introduces the history of the divided kingdom. Learn to distinguish between the northern kingdom of Israel and the southern kingdom of Judah. The book frequently evaluates kings according to their faithfulness or unfaithfulness to God. Pay attention to the prophets and their messages to the kings.");
+}
+
+private void showSecondKingsIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "2 Kings continues the history of the divided kingdoms of Israel and Judah. Both kingdoms experience political struggles, idolatry, and repeated warnings from God's prophets. The northern kingdom eventually falls to Assyria, while Judah continues for a time before Jerusalem is captured by Babylon and many people are taken into exile.");
+
+    addSection("Main Characters and Important People",
+            "Elijah and Elisha are the major prophets in the early part of the book. Other important people include Jehu, Naaman, Hezekiah, Josiah, Isaiah, Sennacherib, Manasseh, Nebuchadnezzar, and several kings of Israel and Judah.");
+
+    addSection("Events and Narratives",
+            "2 Kings 1–2 records the final ministry of Elijah and the beginning of Elisha's prophetic work. Chapters 3–8 describe Elisha's miracles and his involvement in events affecting Israel and surrounding nations. Chapters 9–10 record Jehu's rise and the removal of Ahab's family. Chapters 11–12 describe the preservation of the royal line through Joash and repairs to the temple. Chapters 13–17 follow the declining northern kingdom and its eventual conquest by Assyria. Chapters 18–20 describe Hezekiah's reforms, the Assyrian threat, and his illness. Chapters 21–23 record the reigns of Manasseh, Amon, and Josiah, including Josiah's reforms after the Book of the Law is found. Chapter 24–25 describe Judah's final decline, the Babylonian attacks, the destruction of Jerusalem and the temple, and the exile.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book highlights God's patience, justice, prophetic warnings, repentance, and the consequences of persistent disobedience. It shows that political strength cannot protect a nation that continually rejects God. It also demonstrates God's ability to work through faithful people even during national decline.");
+
+    addSection("What to Understand Before Reading",
+            "2 Kings completes the historical account of the divided kingdom and explains how both kingdoms eventually fall. Keep track of Israel in the north and Judah in the south. Notice how the kings respond to God's word through the prophets and how their decisions affect the nation.");
+}
+
+private void showFirstChroniclesIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "1 Chronicles retells important parts of Israel's history, beginning with genealogies and moving towards the reign of David. It gives special attention to the tribe of Judah, the royal family, the Levites, and the organisation of worship. The book also looks back at Israel's history from the perspective of a community seeking to understand its identity, heritage, and relationship with God.");
+
+    addSection("Main Characters and Important People",
+            "Adam and the generations that follow appear in the opening genealogies. David is the central figure in the historical narrative. Other important people include Saul, Samuel, Nathan, Joab, the leaders of Israel, and the Levites and priests responsible for worship. Solomon is introduced as David's appointed successor.");
+
+    addSection("Events and Narratives",
+            "1 Chronicles 1–9 presents genealogies tracing the generations from Adam through the tribes of Israel, including the descendants of Judah, Levi, and Benjamin. Chapter 10 recounts Saul's death. Chapters 11–12 describe David's rise to kingship and the warriors who support him. Chapters 13–16 record David's efforts to bring the Ark of the Covenant to Jerusalem and organise its worship. Chapters 17–21 describe God's covenant with David, his victories, his military organisation, and the census that brings judgment. Chapters 22–29 focus on David's preparations for the temple, the organisation of the priests, Levites, musicians, and other workers, and his final instructions and arrangements for Solomon to build the temple.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book emphasises God's faithfulness across generations, the importance of worship, the value of spiritual heritage, and the responsibility of leadership. It highlights the central place of God's presence among His people and the importance of preparing faithfully for the work entrusted to future generations.");
+
+    addSection("What to Understand Before Reading",
+            "1 Chronicles overlaps with parts of 2 Samuel but presents the history with particular attention to David, the temple, and organised worship. The genealogies may seem lengthy, but they show the connections between Israel's generations and tribes. Pay attention to David's preparations for the temple and the organisation of worship.");
+}
+    
     
 }
 
