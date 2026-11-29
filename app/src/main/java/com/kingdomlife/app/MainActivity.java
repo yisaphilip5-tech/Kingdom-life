@@ -6667,7 +6667,15 @@ content.addView(
         )
 );
 
-addSpace(content, 10);
+View introductionSpacing = new View(this);
+
+content.addView(
+        introductionSpacing,
+        new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                10
+        )
+);
 
 LinearLayout chapterGrid =
         new LinearLayout(this);
