@@ -237,6 +237,21 @@ case "2 Corinthians":
 case "Galatians":
     showGalatiansIntroduction();
     break;
+                case "Ephesians":
+    showEphesiansIntroduction();
+    break;
+case "Philippians":
+    showPhilippiansIntroduction();
+    break;
+case "Colossians":
+    showColossiansIntroduction();
+    break;
+case "1 Thessalonians":
+    show1ThessaloniansIntroduction();
+    break;
+case "2 Thessalonians":
+    show2ThessaloniansIntroduction();
+    break;
 
             default:
                 addSection(
@@ -1432,7 +1447,95 @@ private void showGalatiansIntroduction() {
     addSection("What to Understand Before Reading",
             "Galatians emphasises that salvation is God's gift received through faith in Christ, not something earned through observing religious requirements. Christian freedom, however, is not permission to live selfishly; believers are called to serve one another in love and walk by the Spirit.");
 }
-    
+    private void showEphesiansIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Ephesians is a letter addressed to believers in Ephesus, an important city in Asia Minor. The city was known for its trade and the worship of the goddess Artemis. The letter explains God's plan through Christ and the identity, unity, and responsibilities of the Church.");
+
+    addSection("Important People",
+            "Paul, the writer of the letter; the believers in Ephesus and the wider Christian community addressed; and Tychicus, who carried the letter and was expected to encourage the believers.");
+
+    addSection("Narrative of Events",
+            "Ephesians is a teaching letter rather than a chronological account of events. Chapters 1–3 explain God's plan of salvation, the blessings believers receive in Christ, salvation by grace through faith, and the unity of Jewish and Gentile believers. Chapters 4–6 explain how Christians should live in response to these truths. They address unity, spiritual maturity, honesty, love, family relationships, work, and the armour of God.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Salvation by grace, identity in Christ, unity in the Church, spiritual growth, Christian conduct, love, and spiritual warfare.");
+
+    addSection("What to Understand Before Reading",
+            "The letter moves from explaining what God has done for believers to showing how they should live. Understand that Christian conduct is a response to God's grace, not a way of earning salvation. Pay attention to the repeated emphasis on unity in Christ.");
+}
+
+private void showPhilippiansIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Philippians is a letter from Paul to the Christian church in Philippi, a Roman colony in Macedonia. Paul had a special relationship with this church, which had supported his ministry. He writes while facing imprisonment, yet the letter is filled with encouragement, gratitude, and confidence in Christ.");
+
+    addSection("Important People",
+            "Paul and Timothy, who are associated with the letter; the believers in Philippi; Epaphroditus, who served Paul and brought assistance from the church; and Euodia and Syntyche, two believers encouraged to live in unity.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 describes Paul's imprisonment, his joy that Christ is being preached, and his desire to honour Christ whether through life or death. Chapter 2 presents Christ's humility as an example and discusses the service of Timothy and Epaphroditus. Chapter 3 warns against confidence in religious status or human achievements and encourages believers to pursue Christ. Chapter 4 calls for unity, rejoicing, prayer, contentment, and gratitude for the Philippians' support.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Joy in Christ, humility, unity, perseverance, prayer, contentment, faithful service, and confidence in God.");
+
+    addSection("What to Understand Before Reading",
+            "Paul writes about joy while experiencing imprisonment. The letter teaches that Christian joy does not depend entirely on comfortable circumstances. Notice how Christ's humility and example shape the way believers should treat one another.");
+}
+
+private void showColossiansIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Colossians is addressed to the Christian believers in Colossae, a city in Asia Minor. The church faced teachings that could distract believers from the sufficiency of Christ. Paul writes to establish the supremacy of Jesus and encourage the church to remain firmly rooted in Him.");
+
+    addSection("Important People",
+            "Paul and Timothy, who are associated with the letter; the believers in Colossae; Epaphras, who brought Paul news about the church; Tychicus, who carried the letter; and Onesimus, who is also mentioned.");
+
+    addSection("Narrative of Events",
+            "Chapters 1–2 explain Christ's supremacy over creation and the Church, the reconciliation made through His death, and the need to remain rooted in Him. Paul warns against teachings and practices that draw believers away from Christ. Chapters 3–4 describe the new life believers should live, including compassion, forgiveness, love, family responsibilities, prayer, and wise conduct towards outsiders. The letter ends with greetings and instructions concerning its delivery.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The supremacy and sufficiency of Christ, spiritual maturity, reconciliation, new life, holiness, love, and perseverance in the truth.");
+
+    addSection("What to Understand Before Reading",
+            "Colossians repeatedly points believers back to Jesus as sufficient and supreme. The letter warns against allowing human traditions or other teachings to replace the truth of Christ. Notice how a believer's new identity should influence everyday life.");
+}
+
+private void show1ThessaloniansIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "First Thessalonians is addressed to the young Christian church in Thessalonica, a city in Macedonia. The believers had received the Gospel during Paul's missionary work but faced opposition and persecution. Paul writes to encourage them, strengthen their faith, and address questions about the return of Christ.");
+
+    addSection("Important People",
+            "Paul, Silvanus (also called Silas), and Timothy, who are associated with the letter; and the Christians in Thessalonica, whose faith and perseverance encouraged Paul.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 commends the believers for their faith, love, and hope. Chapters 2–3 recall Paul's ministry among them, explain his concern for their spiritual growth, and describe Timothy's encouraging report. Chapters 4–5 give instructions about holy living, brotherly love, work, and the return of the Lord. Paul explains the hope of the resurrection and encourages believers to remain watchful, joyful, prayerful, and faithful.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Faith, love, hope, perseverance, holiness, encouragement, the resurrection of believers, and the return of Jesus Christ.");
+
+    addSection("What to Understand Before Reading",
+            "The letter was written to encourage believers facing pressure because of their faith. Its teaching about the return of Christ is meant to strengthen hope and encourage faithful living, not produce fear or speculation.");
+}
+
+private void show2ThessaloniansIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Second Thessalonians is addressed to the same Christian community as the first letter. The believers continued to face persecution and confusion about the day of the Lord. Paul writes to correct misunderstandings, encourage perseverance, and address disorderly behaviour among some members.");
+
+    addSection("Important People",
+            "Paul, Silvanus, and Timothy, who are associated with the letter; and the believers in Thessalonica, who needed encouragement and clarification about the Lord's return.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 encourages the believers to remain faithful under persecution and speaks of God's justice. Chapter 2 addresses confusion about the day of the Lord, explaining that certain events must occur before that day. Paul encourages the believers not to be easily shaken by misleading messages. Chapter 3 asks for prayer, addresses idleness and disorderly conduct, and encourages believers to continue doing what is right.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Perseverance under persecution, sound teaching, the return of Christ, spiritual discernment, responsible work, and faithfulness.");
+
+    addSection("What to Understand Before Reading",
+            "This letter builds on the teaching of 1 Thessalonians. It corrects confusion about the day of the Lord and reminds believers not to abandon their responsibilities while waiting for Christ. Its message encourages patience, discernment, and steady faith.");
+    }
     
     
 }
