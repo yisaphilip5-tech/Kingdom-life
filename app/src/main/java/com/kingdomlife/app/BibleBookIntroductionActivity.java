@@ -150,6 +150,25 @@ case "Song of Solomon":
 case "Isaiah":
     showIsaiahIntroduction();
     break;
+                case "Jeremiah":
+    showJeremiahIntroduction();
+    break;
+
+case "Lamentations":
+    showLamentationsIntroduction();
+    break;
+
+case "Ezekiel":
+    showEzekielIntroduction();
+    break;
+
+case "Daniel":
+    showDanielIntroduction();
+    break;
+
+case "Hosea":
+    showHoseaIntroduction();
+    break;
 
             default:
                 addSection(
@@ -896,6 +915,96 @@ private void showIsaiahIntroduction() {
 
     addSection("What to Understand Before Reading",
             "Isaiah contains prophecy, poetry, warnings, historical accounts, and promises of restoration. Its messages address both the immediate circumstances of Judah and future events. Pay attention to the historical setting, the repeated call to trust God, and the promises of salvation and restoration throughout the book.");
+}
+    
+private void showJeremiahIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Jeremiah is set during the final years of the kingdom of Judah, a period marked by political instability, idolatry, injustice, and growing threats from foreign empires. The prophet's ministry takes place as Babylon becomes powerful and eventually conquers Jerusalem. The book records warnings before the destruction of the city and messages of hope beyond the coming judgment.");
+
+    addSection("Main Characters and Important People",
+            "Jeremiah is the prophet who delivers God's messages to Judah. Baruch serves as his scribe and records his words. Other important people include King Josiah, Jehoiakim, Zedekiah, the priest Pashhur, the prophet Hananiah, Ebed-melech, and Nebuchadnezzar, king of Babylon.");
+
+    addSection("Events and Narratives",
+            "Jeremiah 1 describes the prophet's calling. Chapters 2–6 present warnings about Judah's unfaithfulness and coming judgment. Chapters 7–10 challenge false confidence in the temple and call the people to repentance. Chapters 11–20 record opposition against Jeremiah and his personal struggles. Chapters 21–29 contain messages to Judah's kings and people, including the warning of Babylonian rule and the letter to the exiles. Chapters 30–33 offer promises of restoration, hope, and a new covenant. Chapters 34–38 describe the final period of Jerusalem before its fall and Jeremiah's imprisonment. Chapters 39–45 record Jerusalem's capture, the events following the destruction, and the departure of some people to Egypt. Chapters 46–51 contain messages concerning foreign nations, while chapter 52 records the fall of Jerusalem and the exile.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Jeremiah highlights repentance, obedience, judgment, faithfulness, and hope. It warns against empty religious practices and trusting in political alliances instead of God. It also reveals God's grief over persistent rebellion and His promise to restore His people and establish a new covenant.");
+
+    addSection("What to Understand Before Reading",
+            "Jeremiah contains prophecies, historical accounts, symbolic actions, prayers, and personal reflections. Its messages are not always arranged in strict chronological order. Pay attention to the warnings given to Judah, the prophet's experiences, and the promises of restoration that appear throughout the book.");
+}
+
+private void showLamentationsIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Lamentations is a collection of poems expressing grief over the destruction of Jerusalem by the Babylonians. The city and its temple have been devastated, many people have died or been taken into exile, and those remaining face suffering and uncertainty. The poems give voice to the sorrow of a community experiencing the consequences of national rebellion and judgment.");
+
+    addSection("Main Characters and Important People",
+            "The book does not follow a conventional cast of characters. Its main voices include a grieving observer, the personified city of Jerusalem, and the suffering community. God is addressed throughout the poems as the one whose judgment has come upon the city and from whom mercy and hope are still sought.");
+
+    addSection("Events and Narratives",
+            "Lamentations contains five poems rather than a continuous story. Chapter 1 describes Jerusalem's loneliness and suffering after its destruction. Chapter 2 reflects on God's judgment against the city and the devastation of its people and sanctuary. Chapter 3 presents an individual voice of suffering that also expresses hope in God's mercy and faithfulness. Chapter 4 contrasts Jerusalem's former glory with the terrible conditions following the siege. Chapter 5 is a communal prayer asking God to remember His people and restore them.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book explores grief, repentance, suffering, God's justice, mercy, and hope. It teaches that sorrow can be expressed honestly before God. Even in deep distress, readers are reminded of God's faithfulness and the possibility of seeking His compassion.");
+
+    addSection("What to Understand Before Reading",
+            "Lamentations should be read as poetry of mourning following Jerusalem's destruction, not as a chronological history. Its language is emotional and sometimes intense because it expresses the suffering of a devastated community. Notice how the poems move between grief, confession, recognition of God's justice, and appeals for mercy.");
+}
+
+private void showEzekielIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Ezekiel takes place during the Babylonian exile. The prophet belongs to the community of Jewish exiles and receives visions and messages from God while living in Babylon. The book first addresses the coming destruction of Jerusalem and later turns towards the restoration of God's people and the renewal of their worship.");
+
+    addSection("Main Characters and Important People",
+            "Ezekiel is the prophet through whom the messages and visions are delivered. Other important people include the elders of the exiled community, the people of Judah and Jerusalem, the leaders of Israel, and the nations addressed in the prophecies. The book also uses symbolic figures such as the watchman and the shepherds of Israel.");
+
+    addSection("Events and Narratives",
+            "Ezekiel 1–3 describes the prophet's extraordinary vision of God's glory and his calling as a watchman. Chapters 4–7 contain symbolic actions and warnings of Jerusalem's coming judgment. Chapters 8–11 reveal the corruption of worship in Jerusalem and a vision of God's glory departing from the temple. Chapters 12–24 present further warnings and explanations of Judah's unfaithfulness. Chapters 25–32 contain prophecies against surrounding nations. Chapters 33–39 turn towards hope, including the vision of the valley of dry bones, promises of a renewed people, and the prophecy concerning Gog. Chapters 40–48 describe a vision of a restored temple, renewed worship, and the future arrangement of the land.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Ezekiel highlights God's holiness, glory, justice, personal responsibility, repentance, and restoration. It teaches that God's people must not treat worship carelessly or rely on outward religious identity while living in disobedience. The promises of a new heart and renewed spirit emphasise the need for inward transformation.");
+
+    addSection("What to Understand Before Reading",
+            "Ezekiel contains visions, symbolic actions, prophecies, and detailed descriptions that may require careful reading. Some images are symbolic rather than ordinary historical scenes. Follow the movement from judgment to restoration, and pay attention to the repeated emphasis on God's glory and holiness.");
+}
+
+private void showDanielIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Daniel is set during the Babylonian exile, when young people from Judah are taken into the service of foreign kings. The book describes life under Babylonian and Persian rule and presents visions concerning earthly kingdoms, future events, God's sovereignty, and the final establishment of His kingdom.");
+
+    addSection("Main Characters and Important People",
+            "Daniel is the central figure, serving in the royal courts while remaining faithful to God. His companions Hananiah, Mishael, and Azariah, also known as Shadrach, Meshach, and Abednego, stand with him in several important events. Other figures include Nebuchadnezzar, Belshazzar, Darius, and the angelic messenger Gabriel.");
+
+    addSection("Events and Narratives",
+            "Daniel 1 describes the young exiles' arrival in Babylon and their decision to remain faithful to God's instructions. Chapters 2–4 record Nebuchadnezzar's dream of the great image, the fiery furnace, and the king's humbling experience. Chapter 5 describes the writing on the wall and the fall of Babylon. Chapter 6 records Daniel's faithfulness and his deliverance from the lions' den. Chapters 7–12 contain visions concerning successive kingdoms, conflict, judgment, God's people, and future deliverance.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Daniel emphasises faithfulness, courage, prayer, wisdom, integrity, and God's sovereignty over human kingdoms. It teaches that believers can remain committed to God even under pressure and that earthly rulers and empires are temporary. The visions also offer hope that God's kingdom will ultimately prevail.");
+
+    addSection("What to Understand Before Reading",
+            "Daniel has two broad parts: historical accounts in chapters 1–6 and prophetic visions in chapters 7–12. The visions use symbolic language and describe kingdoms and events in ways that have received different interpretations. Read carefully, distinguish the historical accounts from the visions, and keep the central message of God's sovereignty in view.");
+}
+
+private void showHoseaIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Hosea is set during a period of spiritual decline in the northern kingdom of Israel. The nation experiences political instability, idolatry, injustice, and unfaithfulness to God. The prophet's messages expose Israel's rebellion while revealing God's continuing concern and desire for His people to return to Him.");
+
+    addSection("Main Characters and Important People",
+            "Hosea is the prophet whose life and messages form the centre of the book. Gomer, his wife, appears in the symbolic family account that introduces the message. Their children are also given names with prophetic significance. The northern kingdom of Israel, often called Ephraim, is the main community addressed, while Judah is mentioned in several passages.");
+
+    addSection("Events and Narratives",
+            "Hosea 1–3 describes the prophet's family life as a sign of Israel's unfaithfulness and God's continuing love. Chapters 4–7 expose the people's lack of knowledge of God, corrupt worship, dishonesty, and political instability. Chapters 8–10 warn of judgment because Israel has trusted idols and foreign powers. Chapters 11–13 describe God's compassion towards Israel alongside warnings about persistent rebellion. Chapter 14 concludes with a call to repentance and a promise of healing and restoration for those who return to God.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Hosea highlights God's steadfast love, covenant faithfulness, repentance, forgiveness, and the consequences of idolatry. It portrays sin as a betrayal of the relationship between God and His people. The book also demonstrates that God's desire is not merely punishment but the restoration of those who sincerely return to Him.");
+
+    addSection("What to Understand Before Reading",
+            "Hosea uses marriage and family relationships as symbolic pictures of God's relationship with Israel. Its language can be emotional and direct because it confronts serious spiritual unfaithfulness. Pay attention to the contrast between Israel's rebellion and God's enduring compassion, especially in the final call to return to Him.");
 }
     
     
