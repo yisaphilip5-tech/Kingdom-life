@@ -282,6 +282,15 @@ case "1 John":
 case "2 John":
     show2JohnIntroduction();
     break;
+                case "3 John":
+    show3JohnIntroduction();
+    break;
+case "Jude":
+    showJudeIntroduction();
+    break;
+case "Revelation":
+    showRevelationIntroduction();
+    break;
 
             default:
                 addSection(
@@ -1744,7 +1753,59 @@ private void show2JohnIntroduction() {
     addSection("What to Understand Before Reading",
             "Although very short, Second John balances Christian love with commitment to truth. It teaches that kindness should not become an excuse for supporting teachings that contradict the Gospel.");
 }
-    
+    private void show3JohnIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Third John is a short personal letter addressed to Gaius, a Christian believer. It reflects the life of the early Church, where travelling teachers and Christian workers depended on the hospitality and support of fellow believers. The letter addresses faithfulness, hospitality, and problems involving leadership.");
+
+    addSection("Important People",
+            "The Elder, who identifies himself as the writer; Gaius, the recipient; Demetrius, who receives a good testimony; and Diotrephes, who is criticised for his pride and refusal to welcome other believers.");
+
+    addSection("Narrative of Events",
+            "The letter begins with the Elder expressing joy over Gaius' faithfulness and commitment to the truth. He commends Gaius for showing hospitality to travelling Christian workers and encourages him to continue supporting those who serve the Gospel. The Elder then criticises Diotrephes for seeking prominence, rejecting the Elder's authority, and refusing to welcome fellow believers. Demetrius is presented as someone with a good testimony. The letter ends with the hope of a personal visit and greetings.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Faithfulness, hospitality, humility, Christian fellowship, truth, godly leadership, and supporting those who serve God.");
+
+    addSection("What to Understand Before Reading",
+            "Third John shows that even a small Christian community can face leadership challenges. It encourages believers to imitate what is good, remain faithful to the truth, and support genuine Christian service.");
+}
+
+private void showJudeIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Jude addresses believers who were facing the influence of ungodly teachers within their community. These individuals were distorting God's grace and encouraging immoral behaviour. The letter calls Christians to defend the faith and remain spiritually firm.");
+
+    addSection("Important People",
+            "Jude, who identifies himself as a servant of Jesus Christ and brother of James; Jesus Christ; the believers receiving the letter; and the ungodly teachers whose conduct and teaching are condemned. The letter also refers to biblical and traditional examples of judgment and rebellion.");
+
+    addSection("Narrative of Events",
+            "Jude begins by explaining that he intended to write about salvation but found it necessary to urge believers to contend for the faith. He warns about ungodly people who have entered the community and describes their behaviour through examples of rebellion and disobedience. He reminds readers of earlier judgments, including those involving Israel's unbelief, rebellious angels, and Sodom and Gomorrah. He then describes the character of false teachers and recalls warnings given by the apostles. The letter concludes by encouraging believers to build themselves up in faith, pray in the Holy Spirit, remain in God's love, show mercy, and trust God to keep them from falling.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Defending the faith, discernment, obedience, God's judgment, perseverance, prayer, mercy, and confidence in God's keeping power.");
+
+    addSection("What to Understand Before Reading",
+            "Jude is a short but serious warning against false teaching and ungodly conduct. Its message is not simply to identify error but also to encourage believers to grow in faith, show mercy, and remain faithful to God.");
+}
+
+private void showRevelationIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Revelation is written to seven churches in the Roman province of Asia. These Christian communities were facing pressures such as persecution, compromise, false teaching, and spiritual complacency. The book uses visions, symbols, and prophetic language to reveal God's sovereignty, Christ's victory, the judgment of evil, and the final renewal of creation. Its human author identifies himself as John, writing from the island of Patmos.");
+
+    addSection("Important People and Figures",
+            "John, who receives and records the visions; Jesus Christ, presented as the victorious Lamb and King; the seven churches and their angels or messengers; the twenty-four elders; the four living creatures; the dragon; the beast; the false prophet; Babylon; and the people who remain faithful to God.");
+
+    addSection("Narrative of Events",
+            "Chapters 1–3 introduce the risen Christ and His messages to the seven churches, calling them to repentance, faithfulness, and perseverance. Chapters 4–5 describe God's heavenly throne and the Lamb who is worthy to open the scroll. Chapters 6–11 present the opening of the seals, the sounding of the trumpets, and events involving judgment and God's witnesses. Chapters 12–14 describe the conflict involving the dragon, the beasts, and the people who remain faithful to God. Chapters 15–16 present the seven bowls of God's judgment. Chapters 17–18 describe the judgment of Babylon, while chapter 19 celebrates God's victory and the coming of Christ as the victorious King. Chapter 20 describes the final judgment. Chapters 21–22 reveal the new heaven and new earth, the New Jerusalem, the river and tree of life, and God's promise to make all things new.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "God's sovereignty, the victory of Jesus Christ, faithfulness under pressure, judgment of evil, perseverance, worship, hope, and the promise of a renewed creation.");
+
+    addSection("What to Understand Before Reading",
+            "Revelation is rich in symbols, visions, and Old Testament references. Not every image should be interpreted as a straightforward description of an ordinary event. Different Christian traditions understand some prophetic details differently. Read carefully, paying attention to the repeated call to remain faithful to Christ and the book's central assurance that God will ultimately defeat evil and dwell with His people.");
+}
     
 }
 
