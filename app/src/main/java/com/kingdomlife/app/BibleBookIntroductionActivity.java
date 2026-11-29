@@ -207,6 +207,21 @@ case "Haggai":
 case "Zechariah":
     showZechariahIntroduction();
     break;
+                case "Malachi":
+    showMalachiIntroduction();
+    break;
+case "Matthew":
+    showMatthewIntroduction();
+    break;
+case "Mark":
+    showMarkIntroduction();
+    break;
+case "Luke":
+    showLukeIntroduction();
+    break;
+case "John":
+    showJohnIntroduction();
+    break;
 
             default:
                 addSection(
@@ -1224,7 +1239,95 @@ private void showZechariahIntroduction() {
     addSection("What to Understand Before Reading",
             "Zechariah contains symbolic visions, prophetic messages, and promises concerning both the immediate restoration of Jerusalem and future events. Some passages are interpreted differently by biblical readers. Read carefully, paying attention to the original rebuilding context, the calls to righteous living, and the promises concerning God's coming King.");
         }
-    
+    private void showMalachiIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Malachi is set in the period after the Jewish people returned from exile and rebuilt the temple in Jerusalem. Although worship had been restored, the people and their leaders had become careless in their relationship with God. The book addresses spiritual neglect, corrupt priesthood, and the need for genuine faithfulness.");
+
+    addSection("Important People",
+            "Malachi, the prophet delivering God's message; the priests, who were responsible for leading worship; and the people of Judah, whose conduct and attitudes were being challenged.");
+
+    addSection("Narrative of Events",
+            "Chapters 1–2 challenge the people's dishonour towards God, especially through careless offerings and the failure of the priests to teach faithfully. The book also addresses unfaithfulness in family and community relationships. Chapter 3 announces God's coming messenger, calls the people to return to Him, and speaks of judgment and purification. Chapter 4 looks ahead to the day of the Lord, when evil will be judged and those who honour God will experience His righteousness.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "True worship, faithfulness, respect for God, spiritual responsibility, repentance, justice, and the promise of God's coming judgment and restoration.");
+
+    addSection("What to Understand Before Reading",
+            "Malachi is the final book of the Old Testament. Its message confronts religious hypocrisy and reminds readers that outward worship must be accompanied by sincere obedience. It also prepares the reader for the New Testament message about God's promised messenger.");
+}
+
+private void showMatthewIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Matthew presents the life and ministry of Jesus within the Jewish world of the first century. The people were familiar with the Law, the Prophets, and the expectation of a promised Messiah. The book frequently connects the events of Jesus' life with Old Testament promises.");
+
+    addSection("Important People",
+            "Jesus Christ, the central figure; Mary and Joseph; John the Baptist; the twelve disciples, including Peter; religious leaders such as the Pharisees and Sadducees; and other people who encounter Jesus during His ministry.");
+
+    addSection("Narrative of Events",
+            "Chapters 1–2 describe Jesus' genealogy, birth, visit of the wise men, and the family's escape to Egypt. Chapters 3–4 introduce John the Baptist, Jesus' baptism, temptation, and the beginning of His ministry. Chapters 5–7 contain the Sermon on the Mount. Chapters 8–20 record Jesus' miracles, teachings, parables, and growing conflict with religious leaders. Chapters 21–25 describe His entry into Jerusalem, teachings about judgment, and warnings about being prepared. Chapters 26–28 recount His final meal with the disciples, arrest, crucifixion, resurrection, and command to make disciples of all nations.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Jesus as the promised Messiah and King, the Kingdom of Heaven, fulfilment of Scripture, righteousness, forgiveness, faith, discipleship, and the importance of living according to God's will.");
+
+    addSection("What to Understand Before Reading",
+            "Matthew repeatedly refers to the Old Testament to show how Jesus fulfils God's promises. Pay attention to Jesus' teachings about the Kingdom of Heaven and how He calls His followers to practise genuine righteousness, not merely outward religion.");
+}
+
+private void showMarkIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Mark presents Jesus' ministry in the setting of first-century Jewish life under Roman rule. The book gives a fast-moving account of Jesus' actions, teachings, miracles, suffering, and resurrection. It places particular emphasis on what Jesus did and the authority with which He served.");
+
+    addSection("Important People",
+            "Jesus Christ; John the Baptist; the twelve disciples, especially Peter; religious leaders who opposed Jesus; Pontius Pilate; and the women who followed Jesus and witnessed the events surrounding His resurrection.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 introduces John the Baptist, Jesus' baptism, temptation, and the beginning of His ministry. Chapters 2–8 describe His teachings, healings, miracles, and growing opposition. Chapters 8–10 focus strongly on Jesus' identity, His prediction of suffering, and the cost of following Him. Chapters 11–13 describe His entry into Jerusalem, confrontation with religious authorities, and teaching about future events. Chapters 14–16 recount His arrest, trial, crucifixion, burial, and resurrection.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Jesus' authority, servant leadership, faith, discipleship, sacrifice, the cost of following Christ, and the significance of His death and resurrection.");
+
+    addSection("What to Understand Before Reading",
+            "Mark is the shortest of the four Gospels and moves quickly from one event to another. Notice how Jesus demonstrates His authority through His words and actions, while teaching His disciples that following Him involves humility and service.");
+}
+
+private void showLukeIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Luke presents an orderly account of Jesus' life and ministry within the historical setting of the Roman Empire. It gives attention to the people, places, and events surrounding Jesus' birth and public ministry. The book also highlights God's concern for people from different backgrounds and circumstances.");
+
+    addSection("Important People",
+            "Jesus Christ; Mary and Joseph; Zechariah and Elizabeth; John the Baptist; the twelve disciples; religious leaders; and individuals who encounter Jesus, including the Samaritan, the tax collector Zacchaeus, and the repentant criminal at the cross.");
+
+    addSection("Narrative of Events",
+            "Chapters 1–2 describe the announcements of the births of John the Baptist and Jesus, followed by Jesus' birth and childhood. Chapters 3–4 cover John's ministry, Jesus' baptism, temptation, and the beginning of His public work. Chapters 5–9 record His calling of disciples, miracles, teachings, and growing recognition of His identity. Chapters 9–19 follow Jesus' journey towards Jerusalem, including parables such as the Good Samaritan and the Prodigal Son. Chapters 20–21 describe His teaching in Jerusalem. Chapters 22–24 recount His final meal, arrest, trial, crucifixion, resurrection, and ascension.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Salvation, compassion, prayer, forgiveness, the work of the Holy Spirit, concern for the poor and overlooked, repentance, and God's love for all people.");
+
+    addSection("What to Understand Before Reading",
+            "Luke gives special attention to the human experiences surrounding Jesus' ministry and to people who were often overlooked. Notice how Jesus welcomes sinners, shows compassion, teaches through parables, and offers salvation.");
+}
+
+private void showJohnIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "John presents Jesus' ministry in the Jewish and wider Mediterranean world of the first century. Unlike the other three Gospels, it places particular emphasis on explaining who Jesus is and the significance of believing in Him. Its account includes selected signs, conversations, and teachings that reveal Jesus' identity.");
+
+    addSection("Important People",
+            "Jesus Christ; John the Baptist; the disciples, including Peter, Thomas, and Philip; Mary and Martha; Lazarus; Nicodemus; the Samaritan woman; and other people whose encounters with Jesus reveal different responses to Him.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 introduces Jesus as the Word who became flesh and records the calling of the first disciples. Chapters 2–4 describe His first sign at Cana, the cleansing of the temple, His conversation with Nicodemus, and His encounter with the Samaritan woman. Chapters 5–10 record signs and teachings that reveal His authority and identity, including the healing of the sick man and the raising of Lazarus in chapter 11. Chapters 11–12 lead towards His final days in Jerusalem. Chapters 13–17 contain His final teachings to the disciples and His prayer for them. Chapters 18–19 describe His arrest, trial, and crucifixion. Chapters 20–21 record His resurrection appearances and the restoration of Peter.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Jesus as the Son of God, eternal life, faith, love, truth, the Holy Spirit, spiritual rebirth, unity among believers, and the importance of believing in Christ.");
+
+    addSection("What to Understand Before Reading",
+            "John explains the meaning behind Jesus' signs and teachings. Watch for the repeated statements about believing, life, light, truth, and love. The book itself explains that its purpose is to lead readers to believe that Jesus is the Christ, the Son of God.");
+}
     
     
     
