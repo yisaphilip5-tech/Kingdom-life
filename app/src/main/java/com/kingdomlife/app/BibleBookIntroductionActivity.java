@@ -188,6 +188,25 @@ case "Jonah":
 case "Micah":
     showMicahIntroduction();
     break;
+                case "Nahum":
+    showNahumIntroduction();
+    break;
+
+case "Habakkuk":
+    showHabakkukIntroduction();
+    break;
+
+case "Zephaniah":
+    showZephaniahIntroduction();
+    break;
+
+case "Haggai":
+    showHaggaiIntroduction();
+    break;
+
+case "Zechariah":
+    showZechariahIntroduction();
+    break;
 
             default:
                 addSection(
@@ -1115,6 +1134,96 @@ private void showMicahIntroduction() {
     addSection("What to Understand Before Reading",
             "Micah combines strong warnings against injustice with promises of hope and restoration. Its messages address both the immediate behaviour of Israel and Judah and God's future purposes. Pay attention to the repeated concern for the poor, the criticism of corrupt leadership, and the instruction about what God requires of His people.");
 }
+    
+private void showNahumIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Nahum addresses Nineveh, the capital of the Assyrian Empire. Assyria had become a powerful and feared nation, known for its military cruelty and oppression of other peoples. The book announces Nineveh's coming destruction and offers comfort to Judah, which had experienced oppression under Assyrian power.");
+
+    addSection("Main Characters and Important People",
+            "Nahum is the prophet who delivers the message concerning Nineveh. The people of Nineveh and the Assyrian Empire are the main subjects of the prophecy. Judah is also important because the announcement of Nineveh's fall brings reassurance to God's people.");
+
+    addSection("Events and Narratives",
+            "Nahum 1 introduces God's power, justice, and judgment against His enemies while offering comfort to those who trust Him. Nahum 2 describes the coming attack against Nineveh, the city's defeat, and the collapse of its strength. Nahum 3 explains the reasons for Nineveh's judgment, including violence, deception, cruelty, and oppression, and declares that its destruction will bring no lasting sympathy from the nations.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Nahum highlights God's justice, power, patience, and judgment against cruelty and oppression. It teaches that no empire or human power is beyond God's authority. It also reminds readers that God sees injustice and provides comfort to those who suffer under it.");
+
+    addSection("What to Understand Before Reading",
+            "Nahum is a prophecy of judgment against Nineveh, not a continuous historical narrative. Understanding Assyria's cruelty and its relationship with Judah helps explain the message. Notice the contrast between God's judgment against oppression and His protection of those who trust Him.");
+}
+
+private void showHabakkukIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Habakkuk takes place during a period of injustice, violence, and spiritual decline in Judah. The prophet is troubled by the wrongdoing he sees among his own people and by the announcement that the Babylonians will be used as an instrument of judgment. The book explores difficult questions about God's justice and the behaviour of powerful nations.");
+
+    addSection("Main Characters and Important People",
+            "Habakkuk is the prophet who brings his questions and concerns before God. God responds to his questions and reveals His purposes. The people of Judah and the Babylonians are important to the message, although the book focuses mainly on the conversation between the prophet and God.");
+
+    addSection("Events and Narratives",
+            "Habakkuk 1 records the prophet's complaint about violence and injustice in Judah and God's response that the Babylonians will bring judgment. The prophet then questions how God can use a nation that is even more wicked than Judah. Habakkuk 2 records God's response, calling the prophet to wait faithfully and announcing judgment against the pride, greed, violence, and exploitation of the wicked. Habakkuk 3 is a prayer and song in which the prophet remembers God's power and declares his determination to rejoice in God even during hardship.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Habakkuk explores faith, justice, patience, prayer, and trust in God's sovereignty. It teaches that believers can bring difficult questions before God while continuing to trust Him. The declaration that the just shall live by faith is one of its central messages.");
+
+    addSection("What to Understand Before Reading",
+            "Habakkuk is structured around questions, divine responses, and a concluding prayer. The prophet does not hide his confusion but seeks understanding from God. Pay attention to the movement from questioning to faith and to the importance of waiting patiently for God's purposes.");
+}
+
+private void showZephaniahIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Zephaniah speaks during the reign of King Josiah in Judah, when the nation is facing the effects of idolatry, corruption, and spiritual unfaithfulness. Although religious reforms take place during this period, the prophet warns that judgment is still coming because of the people's wrongdoing. His message also extends to surrounding nations.");
+
+    addSection("Main Characters and Important People",
+            "Zephaniah is the prophet who delivers the message. King Josiah is the ruler during the period of his ministry. The people of Judah, Jerusalem's leaders, religious officials, and surrounding nations are addressed throughout the prophecy. God is presented as the judge who will also restore a faithful people.");
+
+    addSection("Events and Narratives",
+            "Zephaniah 1 announces the coming Day of the Lord and warns Judah about idolatry, corruption, and false security. Chapter 2 calls the people to seek the Lord and announces judgment against surrounding nations, including Philistia, Moab, Ammon, Cush, and Assyria. Chapter 3 condemns the corruption of Jerusalem's leaders and religious authorities, but concludes with promises of purification, restoration, God's presence, and joy among His people.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Zephaniah highlights the Day of the Lord, judgment, repentance, humility, and restoration. It teaches that outward religious identity cannot replace sincere obedience. It also offers hope that God will preserve and restore a humble people who seek Him.");
+
+    addSection("What to Understand Before Reading",
+            "The Day of the Lord is the central theme of Zephaniah. The book moves from warnings of judgment to promises of restoration. Notice the repeated call to seek righteousness and humility, and the assurance that God can bring joy and renewal after judgment.");
+}
+
+private void showHaggaiIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Haggai takes place after the Jewish exiles have begun returning from Babylon to Jerusalem. Although the foundation of the temple had been laid, rebuilding had stopped because of opposition and the people's misplaced priorities. The prophet speaks to encourage the community to resume the work and restore the centre of their worship.");
+
+    addSection("Main Characters and Important People",
+            "Haggai is the prophet who delivers God's messages. Zerubbabel serves as governor of Judah, while Joshua, the son of Josedech, serves as high priest. The returned exiles and their leaders are called to take responsibility for rebuilding the temple.");
+
+    addSection("Events and Narratives",
+            "Haggai 1 records God's challenge to the people for concentrating on their own houses while the temple remains unfinished. Zerubbabel, Joshua, and the people respond by beginning the work again. Haggai 2 contains further messages of encouragement, including the promise of God's presence, a comparison with the former glory of the temple, instructions concerning holiness, and a message to Zerubbabel concerning God's future purposes.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Haggai highlights obedience, priorities, perseverance, encouragement, and the importance of placing God's work first. It teaches that people should examine their priorities and respond faithfully when God calls them to action. It also reminds the community that God's presence is more important than outward appearances.");
+
+    addSection("What to Understand Before Reading",
+            "Haggai is a short prophetic book containing four main messages delivered during the temple rebuilding period. Understanding the return from exile and the role of Zerubbabel and Joshua helps explain the message. Pay attention to how the prophet challenges the people's priorities and encourages them to continue the work.");
+}
+
+private void showZechariahIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Zechariah takes place after the return of Jewish exiles from Babylon, when the community is rebuilding Jerusalem and the temple. The people face discouragement and uncertainty about their future. The prophet encourages them to return to God, continue the rebuilding work, and look forward to God's promises concerning Jerusalem and His coming King.");
+
+    addSection("Main Characters and Important People",
+            "Zechariah is the prophet who receives and delivers the visions and messages. Zerubbabel is the governor involved in rebuilding the temple, while Joshua serves as high priest. Haggai is another prophet ministering during the same general period. Jerusalem, Judah, surrounding nations, and the promised future King are important to the book's message.");
+
+    addSection("Events and Narratives",
+            "Zechariah 1–6 records a series of visions concerning Jerusalem's restoration, God's protection, the removal of sin, and the future leadership of His people. Chapter 7 addresses questions about fasting and challenges the people to practise justice and mercy. Chapter 8 promises restoration, peace, and renewed life in Jerusalem. Chapters 9–11 contain prophecies concerning surrounding nations, the coming King, and the rejection of the true shepherd. Chapters 12–14 describe future conflict involving Jerusalem, repentance, cleansing, the Lord's victory, and His reign over the earth.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Zechariah highlights repentance, restoration, God's presence, faithful service, hope, and the coming of God's appointed King. It teaches that God's work is accomplished by His Spirit and not merely through human strength. It also encourages believers to remain faithful while looking towards God's promises.");
+
+    addSection("What to Understand Before Reading",
+            "Zechariah contains symbolic visions, prophetic messages, and promises concerning both the immediate restoration of Jerusalem and future events. Some passages are interpreted differently by biblical readers. Read carefully, paying attention to the original rebuilding context, the calls to righteous living, and the promises concerning God's coming King.");
+        }
     
     
     
