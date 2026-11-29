@@ -6655,10 +6655,17 @@ Button introductionButton = new Button(this);
 introductionButton.setText("📖 Book Introduction");
 introductionButton.setAllCaps(false);
 
-introductionButton.setOnClickListener(v ->
-        showBibleBookIntroduction(book)
-);
+introductionButton.setOnClickListener(v -> {
 
+    Intent intent = new Intent(
+            MainActivity.this,
+            BibleBookIntroductionActivity.class
+    );
+
+    intent.putExtra("book_name", book);
+
+    startActivity(intent);
+});
 content.addView(
         introductionButton,
         new LinearLayout.LayoutParams(
