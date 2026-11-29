@@ -267,6 +267,21 @@ case "Philemon":
 case "Hebrews":
     showHebrewsIntroduction();
     break;
+                case "James":
+    showJamesIntroduction();
+    break;
+case "1 Peter":
+    show1PeterIntroduction();
+    break;
+case "2 Peter":
+    show2PeterIntroduction();
+    break;
+case "1 John":
+    show1JohnIntroduction();
+    break;
+case "2 John":
+    show2JohnIntroduction();
+    break;
 
             default:
                 addSection(
@@ -1639,6 +1654,95 @@ private void showHebrewsIntroduction() {
 
     addSection("What to Understand Before Reading",
             "Hebrews frequently refers to Old Testament people, worship practices, and sacrifices. Understanding these connections helps explain why the book presents Jesus as the perfect High Priest and His sacrifice as sufficient. Chapter 11 is especially important for understanding biblical faith.");
+}
+    private void showJamesIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "James is addressed to believers described as belonging to the twelve tribes scattered among the nations. It speaks to Christian communities facing trials, divisions, poverty, favouritism, and challenges in living out their faith. The letter places strong emphasis on practical Christian conduct.");
+
+    addSection("Important People",
+            "James, who identifies himself as a servant of God and the Lord Jesus Christ; the scattered believers receiving the letter; and the rich and poor people whose treatment within the community is discussed.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 encourages believers to remain steadfast through trials, seek wisdom from God, and become doers of the Word. Chapter 2 challenges favouritism and explains the relationship between faith and works. Chapter 3 discusses the power of the tongue, the importance of controlling speech, and the difference between earthly and godly wisdom. Chapter 4 warns against pride, selfish desires, and judging others. Chapter 5 addresses wealth, patience, prayer, suffering, and restoring those who wander from the truth.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Faith expressed through actions, perseverance, wisdom, humility, controlled speech, prayer, fairness, and care for others.");
+
+    addSection("What to Understand Before Reading",
+            "James focuses on the practical evidence of genuine faith. Its teaching about faith and works should be understood alongside the message that salvation is God's gift. James emphasises that genuine faith produces a changed life and loving actions.");
+}
+
+private void show1PeterIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "First Peter is addressed to believers scattered across several regions of Asia Minor. They were experiencing suffering, hostility, and social pressure because of their Christian faith. The letter encourages them to remain hopeful, live holy lives, and follow Christ's example even in difficult circumstances.");
+
+    addSection("Important People",
+            "Peter, identified in the opening of the letter as an apostle of Jesus Christ; the believers scattered across the named regions; Jesus Christ, whose suffering and resurrection form the foundation of the message; and Silvanus and Mark, who are mentioned near the end.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 reminds believers of their living hope through Christ's resurrection and calls them to holiness. Chapter 2 describes believers as God's people and encourages them to live honourably, including under difficult authorities. Chapter 3 gives instructions about relationships, good conduct, and responding to suffering with gentleness. Chapter 4 encourages believers to live for God's will, use their gifts, and remain faithful when facing hardship. Chapter 5 gives instructions to church elders and younger believers, warns against pride, and encourages watchfulness and trust in God.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Living hope, holiness, perseverance, humility, Christian identity, faithful conduct, and following Christ through suffering.");
+
+    addSection("What to Understand Before Reading",
+            "The letter was written to strengthen believers facing hardship. It does not promise a life without suffering; rather, it points to the hope found in Christ and teaches believers to respond to difficulties with faith, patience, and good conduct.");
+}
+
+private void show2PeterIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Second Peter addresses believers who needed to remain firm in their faith and guard against false teachers. It warns about destructive teachings, ungodly behaviour, and misunderstandings concerning the return of Christ. The letter encourages spiritual growth and confidence in God's promises.");
+
+    addSection("Important People",
+            "Jesus Christ, the central figure of the letter; the believers receiving its message; the apostles and prophets whose teaching is remembered; and false teachers whose conduct and teachings are strongly criticised. The letter does not provide a universally agreed identification of its human author.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 encourages believers to grow in Christian character and reminds them of the reliability of the apostolic message and prophetic Scripture. Chapter 2 warns about false teachers, describing their destructive influence and the judgment awaiting ungodliness. Chapter 3 addresses those who question the promise of Christ's return, explains God's patience, and encourages believers to live holy and godly lives while awaiting the new heavens and new earth.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Spiritual growth, sound teaching, discernment, God's judgment, the reliability of His promises, patience, and readiness for Christ's return.");
+
+    addSection("What to Understand Before Reading",
+            "Second Peter warns believers not to be misled by false teaching or discouraged when God's promises seem delayed. Its message about the Lord's return emphasises God's patience and calls believers to holiness and spiritual maturity.");
+}
+
+private void show1JohnIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "First John addresses a Christian community facing confusion caused by people who had departed from the truth and were spreading misleading ideas about Jesus and Christian living. The letter strengthens believers by explaining how truth, obedience, love, and faith in Jesus identify genuine Christian fellowship.");
+
+    addSection("Important People",
+            "Jesus Christ, the Son of God and central figure of the letter; the believers receiving its message; and those described as false teachers or antichrists. The letter does not name its human author.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 presents the message of life in Christ, the importance of walking in the light, and the need to confess sin. Chapter 2 explains obedience, love for fellow believers, and warnings against the world and false teaching. Chapter 3 describes the identity of God's children and the importance of practical love and righteousness. Chapter 4 teaches believers to test spiritual claims, explains that God is love, and calls them to love one another. Chapter 5 emphasises faith in Jesus Christ, the assurance of eternal life, and confidence in prayer.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Love, truth, obedience, fellowship with God, forgiveness, discernment, faith in Jesus Christ, and assurance of eternal life.");
+
+    addSection("What to Understand Before Reading",
+            "The letter repeatedly connects genuine faith with right belief and right conduct. Its emphasis on love does not separate love from truth; believers are encouraged to love one another while remaining faithful to the true teaching about Jesus.");
+}
+
+private void show2JohnIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Second John is a short letter addressed to the chosen lady and her children, an expression that may refer to a Christian woman and her family or to a local church and its members. It addresses the need to remain faithful to the truth while showing love and practising discernment towards travelling teachers.");
+
+    addSection("Important People",
+            "The Elder, who identifies himself as the writer; the chosen lady and her children, who receive the message; and deceivers who deny the truth about Jesus Christ.");
+
+    addSection("Narrative of Events",
+            "The letter begins with greetings and expresses joy that some of the recipients are walking in the truth. It reminds them of the command to love one another and explains that genuine love involves obedience to God's commandments. The Elder then warns against deceivers who do not confess Jesus Christ as coming in the flesh. He instructs the recipients not to support or welcome such teachers in a way that would make them partners in their false work. The letter ends with the hope of a personal visit and a greeting from the children of the chosen sister.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Truth, love, obedience, discernment, faithfulness to Christ, and responsibility in supporting Christian teaching.");
+
+    addSection("What to Understand Before Reading",
+            "Although very short, Second John balances Christian love with commitment to truth. It teaches that kindness should not become an excuse for supporting teachings that contradict the Gospel.");
 }
     
     
