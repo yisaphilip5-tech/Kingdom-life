@@ -82,6 +82,17 @@ public class BibleBookIntroductionActivity extends Activity {
             case "Deuteronomy":
                 showDeuteronomyIntroduction();
                 break;
+                case "Joshua":
+    showJoshuaIntroduction();
+    break;
+
+case "Judges":
+    showJudgesIntroduction();
+    break;
+
+case "Ruth":
+    showRuthIntroduction();
+    break;
 
             default:
                 addSection(
@@ -505,6 +516,61 @@ public class BibleBookIntroductionActivity extends Activity {
                 "Him, love Him and remain faithful to His commands."
         );
     }
+    
+private void showJoshuaIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Joshua continues the story of Israel after the death of Moses. The Israelites have reached the edge of Canaan, the land God promised to their ancestors. Under Joshua's leadership, they enter the land, face its inhabitants, and begin settling among the territories assigned to the tribes.");
+
+    addSection("Main Characters and Important People",
+            "Joshua is the central leader who succeeds Moses. Rahab helps the Israelite spies in Jericho. Caleb stands out for his faithfulness and courage. Eleazar serves as priest, while the leaders of the twelve tribes take part in receiving their inheritance.");
+
+    addSection("Events and Narratives",
+            "Joshua 1–5 describes Joshua's appointment, the preparation to cross the Jordan, Rahab's assistance to the spies, and Israel's crossing of the river. Joshua 6–12 records the fall of Jericho and the campaigns against several Canaanite cities, including the defeat at Ai and the victory that follows. Joshua 13–21 describes the division of the land among the tribes. Joshua 22 records the events surrounding the altar built by the eastern tribes. In Joshua 23–24, Joshua gives his final instructions and renews Israel's commitment to serve God.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book highlights God's faithfulness to His promises, courage, obedience, leadership, and the importance of remaining faithful to God. It also shows that disobedience has consequences and that God's people must make deliberate choices about whom they will serve.");
+
+    addSection("What to Understand Before Reading",
+            "Joshua is not simply a record of battles and land distribution. It shows the continuation of God's promise to Abraham and the responsibility Israel had after receiving the land. Pay attention to Joshua's leadership, Israel's obedience and failures, and the repeated call to remain faithful to God.");
+}
+
+private void showJudgesIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Judges describes Israel's life in Canaan after the generation of Joshua. The tribes are settled in different territories, but Israel has no permanent human king. During this period, the people repeatedly turn away from God and face oppression from surrounding nations. God raises judges to deliver them and provide leadership.");
+
+    addSection("Main Characters and Important People",
+            "The major judges include Othniel, Ehud, Shamgar, Deborah, Gideon, Jephthah, and Samson. Deborah serves as both a prophetess and a judge, while Barak joins her in the battle against Sisera. Other important people include Abimelech, Delilah, and the Levite whose story appears near the end of the book.");
+
+    addSection("Events and Narratives",
+            "Judges 1–2 describes Israel's incomplete conquest of the land and introduces the repeated pattern of disobedience, oppression, crying out to God, and deliverance. Judges 3–5 records the victories associated with Othniel, Ehud, Shamgar, Deborah, and Barak. Judges 6–8 tells the story of Gideon and his victory over Midian. Judges 9–12 covers Abimelech, Jephthah, and other judges. Judges 13–16 follows Samson's life, his conflict with the Philistines, and his final victory. Judges 17–21 presents accounts of religious corruption, violence, and disorder among the tribes.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book warns against disobedience, idolatry, compromise, and forgetting God. It demonstrates God's mercy when His people cry out to Him, but also reveals the damage caused by repeated rebellion. It highlights the need for faithful leadership and a people committed to God's ways.");
+
+    addSection("What to Understand Before Reading",
+            "Judges contains difficult accounts of violence, injustice, and moral failure. These events should not be treated as examples to imitate. They reveal the condition of Israel when the people repeatedly abandoned God's instructions. Notice the repeated cycle of rebellion and deliverance, and how the book's final chapters show the seriousness of Israel's spiritual decline.");
+}
+
+private void showRuthIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Ruth takes place during the period of the judges, when Israel experienced widespread instability. The story begins in Bethlehem during a famine and moves to Moab, where Naomi's family has settled. It later returns to Bethlehem, where the events surrounding Ruth, Boaz, and Naomi unfold.");
+
+    addSection("Main Characters and Important People",
+            "Ruth is a Moabite woman who remains loyal to Naomi, her mother-in-law. Naomi experiences grief and hardship but later finds renewed hope. Boaz is a respected man from Bethlehem who shows kindness and becomes Ruth's family redeemer. Other important people include Ruth's first husband, Mahlon, and the nearer family redeemer who is not named.");
+
+    addSection("Events and Narratives",
+            "Ruth 1 describes Naomi's journey from Moab back to Bethlehem with Ruth, who chooses to remain with her. Ruth 2 tells how Ruth gathers leftover grain in the field of Boaz, who treats her with kindness. Ruth 3 describes Naomi's guidance and Ruth's appeal to Boaz to act as her family redeemer. Ruth 4 records the legal arrangement at the city gate, the marriage of Ruth and Boaz, the birth of their son Obed, and the family line that leads to King David.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Ruth highlights loyalty, kindness, faithfulness, humility, family responsibility, and God's providence. It shows how God can work through ordinary decisions and relationships, even during difficult circumstances. The story also demonstrates that God's care extends beyond Israel to people from other nations.");
+
+    addSection("What to Understand Before Reading",
+            "Ruth is a short story set during a troubled period in Israel's history. Understanding the family redeemer's role helps explain Boaz's actions and the events at the city gate. Pay attention to Ruth's loyalty, Naomi's changing circumstances, and the connection between Ruth's family and the ancestry of David.");
+}
+    
 }
 
        
