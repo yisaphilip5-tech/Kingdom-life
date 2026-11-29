@@ -6649,9 +6649,28 @@ content.addView(topBar);
 
     content.addView(instruction);
 
-    LinearLayout chapterGrid =
-            new LinearLayout(this);
+// BOOK INTRODUCTION BUTTON
+Button introductionButton = new Button(this);
 
+introductionButton.setText("📖 Book Introduction");
+introductionButton.setAllCaps(false);
+
+introductionButton.setOnClickListener(v ->
+        showBibleBookIntroduction(book)
+);
+
+content.addView(
+        introductionButton,
+        new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+);
+
+addSpace(content, 10);
+
+LinearLayout chapterGrid =
+        new LinearLayout(this);
     chapterGrid.setOrientation(
             LinearLayout.VERTICAL
     );
@@ -6728,6 +6747,131 @@ content.addView(topBar);
 
     content.addView(chapterGrid);
             }
+    
+void showBibleBookIntroduction(String book) {
+
+    stopTimer();
+    content.removeAllViews();
+
+    // TOP BAR
+    LinearLayout topBar = new LinearLayout(this);
+    topBar.setOrientation(LinearLayout.HORIZONTAL);
+    topBar.setGravity(
+            Gravity.LEFT | Gravity.CENTER_VERTICAL
+    );
+
+    ImageButton backButton = new ImageButton(this);
+
+    backButton.setImageResource(
+            android.R.drawable.ic_media_previous
+    );
+
+    backButton.setBackgroundColor(Color.TRANSPARENT);
+    backButton.setContentDescription(
+            "Back to chapters"
+    );
+
+    backButton.setOnClickListener(v ->
+            showBookChapters(
+                    book,
+                    getChapterCount(book)
+            )
+    );
+
+    topBar.addView(
+            backButton,
+            new LinearLayout.LayoutParams(70, 70)
+    );
+
+    content.addView(topBar);
+
+    // PAGE TITLE
+    TextView title = new TextView(this);
+
+    title.setText("📖 Introduction to " + book);
+    title.setTextSize(24);
+    title.setTypeface(
+            Typeface.DEFAULT,
+            Typeface.BOLD
+    );
+    title.setTextColor(darkText);
+    title.setPadding(5, 15, 5, 20);
+
+    content.addView(title);
+
+    // INTRODUCTION SECTIONS
+    addIntroductionSection(
+            content,
+            "1. Historical Background",
+            "The historical background of " + book +
+            " will be provided here."
+    );
+
+    addIntroductionSection(
+            content,
+            "2. Purpose of the Book",
+            "The purpose and message of " + book +
+            " will be provided here."
+    );
+
+    addIntroductionSection(
+            content,
+            "3. Main Themes",
+            "The major themes of this book will be explained here."
+    );
+
+    addIntroductionSection(
+            content,
+            "4. Important People and Events",
+            "Important people and events in " + book +
+            " will be highlighted here."
+    );
+
+    addIntroductionSection(
+            content,
+            "5. Structure and Overview",
+            "An overview of the book and its organisation " +
+            "will be provided here."
+    );
+
+    addIntroductionSection(
+            content,
+            "6. What to Know Before Reading",
+            "Helpful context to guide your reading of " +
+            book + " will be provided here."
+    );
+}
+    
+void addIntroductionSection(
+        LinearLayout page,
+        String heading,
+        String description
+) {
+
+    TextView headingView = new TextView(this);
+
+    headingView.setText(heading);
+    headingView.setTextSize(19);
+    headingView.setTypeface(
+            Typeface.DEFAULT,
+            Typeface.BOLD
+    );
+    headingView.setTextColor(darkText);
+    headingView.setPadding(5, 20, 5, 8);
+
+    page.addView(headingView);
+
+    TextView descriptionView = new TextView(this);
+
+    descriptionView.setText(description);
+    descriptionView.setTextSize(17);
+    descriptionView.setTextColor(darkText);
+    descriptionView.setLineSpacing(5, 1.0f);
+    descriptionView.setPadding(5, 0, 5, 15);
+
+    page.addView(descriptionView);
+}
+    
     void showGenesisChapter1() {
     stopTimer();
     content.removeAllViews();
