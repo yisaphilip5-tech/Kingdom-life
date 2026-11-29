@@ -131,6 +131,25 @@ case "Esther":
 case "Job":
     showJobIntroduction();
     break;
+                case "Psalms":
+    showPsalmsIntroduction();
+    break;
+
+case "Proverbs":
+    showProverbsIntroduction();
+    break;
+
+case "Ecclesiastes":
+    showEcclesiastesIntroduction();
+    break;
+
+case "Song of Solomon":
+    showSongOfSolomonIntroduction();
+    break;
+
+case "Isaiah":
+    showIsaiahIntroduction();
+    break;
 
             default:
                 addSection(
@@ -787,6 +806,96 @@ private void showJobIntroduction() {
 
     addSection("What to Understand Before Reading",
             "Job is not a simple explanation of why suffering happens. Its conversations contain different human perspectives, and not every statement made by Job's friends represents God's truth. Pay attention to the difference between their arguments, Job's honest questions, Elihu's speeches, and God's final response.");
+}
+    
+private void showPsalmsIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Psalms is a collection of prayers, songs, praises, laments, and reflections used in the worship and spiritual life of God's people. The psalms arise from different experiences and periods in Israel's history. They express personal struggles, national celebrations, repentance, thanksgiving, and confidence in God.");
+
+    addSection("Main Characters and Important People",
+            "David is associated with many of the psalms, but the collection also includes works connected with Asaph, the sons of Korah, Solomon, Moses, Heman, and Ethan. The psalms frequently speak of God, Israel, the righteous, the wicked, kings, enemies, and people seeking God's help.");
+
+    addSection("Events and Narratives",
+            "Psalms is not arranged as one continuous historical narrative. Instead, its 150 chapters contain different forms of worship and reflection. Psalms 1–2 introduce the importance of God's instruction and His appointed King. Psalms 3–41 include many personal prayers, praises, and cries for help. Psalms 42–72 contain further expressions of longing for God, worship, and kingship. Psalms 73–89 reflect on God's justice, the struggles of His people, and His covenant. Psalms 90–106 explore human weakness, God's eternal rule, and His faithfulness. Psalms 107–150 emphasise thanksgiving, God's Word, praise, and worship, ending with a series of calls to praise the Lord.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book highlights worship, prayer, thanksgiving, repentance, trust, forgiveness, God's holiness, and His faithfulness. It teaches that people can approach God honestly in moments of joy, fear, sorrow, and uncertainty. It also reminds readers that God remains worthy of praise in every circumstance.");
+
+    addSection("What to Understand Before Reading",
+            "Psalms contains different types of writing, including praise, lament, thanksgiving, wisdom, and royal psalms. Some express personal experiences, while others speak for the whole community. Read each psalm carefully and consider its message rather than assuming every chapter follows the same pattern.");
+}
+
+private void showProverbsIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Proverbs is a book of biblical wisdom that teaches people how to live with understanding, discipline, integrity, and reverence for God. It contains collections of wise sayings, instructions, observations, and comparisons about everyday life. Much of its teaching is presented as guidance from a father or teacher to a learner.");
+
+    addSection("Main Characters and Important People",
+            "Solomon is associated with many of the proverbs, although the book also identifies sayings and collections connected with other contributors. These include the wise, Agur, and King Lemuel. The book frequently uses the figures of a wise person, a fool, a righteous person, a wicked person, and a person seeking instruction.");
+
+    addSection("Events and Narratives",
+            "Proverbs is not a continuous story but a collection of wisdom teachings. Chapters 1–9 introduce the purpose of wisdom and repeatedly encourage the reader to seek understanding and avoid foolishness. Chapters 10–22 contain many short sayings dealing with speech, work, honesty, relationships, wealth, discipline, and righteous living. Proverbs 22–24 includes further sayings of the wise. Chapters 25–29 contain additional collections, including proverbs associated with Solomon and collected during Hezekiah's reign. Chapters 30–31 present the sayings of Agur and Lemuel, followed by the description of a virtuous woman.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book emphasises the fear of the Lord as the beginning of knowledge and wisdom. It teaches discipline, honesty, humility, diligence, self-control, wise speech, justice, and responsible relationships. It also warns against pride, laziness, dishonesty, anger, and foolish decisions.");
+
+    addSection("What to Understand Before Reading",
+            "Proverbs offers general principles for wise living rather than a promise that every good decision will always produce an easy outcome. Some sayings use comparisons and poetic language to communicate their lessons. Read them thoughtfully and consider how they apply to character, decisions, relationships, and daily responsibilities.");
+}
+
+private void showEcclesiastesIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Ecclesiastes is a wisdom book that examines human life, work, pleasure, achievement, wealth, and the search for meaning. The speaker identifies himself as the Preacher and describes experiences involving wisdom, possessions, accomplishments, and the passing nature of earthly things. The book encourages readers to consider life in the light of God and human limitations.");
+
+    addSection("Main Characters and Important People",
+            "The central speaker is the Preacher, also called Qoheleth. He presents his observations about life and addresses the reader as someone seeking wisdom. God is central to the book's reflections, particularly concerning human responsibility, mortality, and the meaning of life.");
+
+    addSection("Events and Narratives",
+            "Ecclesiastes is arranged as a series of reflections rather than a continuous story. Chapter 1 introduces the search for meaning and the repetition of human experiences. Chapter 2 examines pleasure, possessions, achievements, and wisdom. Chapters 3–4 reflect on seasons of life, injustice, work, companionship, and human struggles. Chapters 5–6 discuss worship, wealth, possessions, and contentment. Chapters 7–8 offer observations about wisdom, righteousness, leadership, and human limitations. Chapters 9–11 consider death, uncertainty, wise living, and the importance of using opportunities responsibly. Chapter 12 reflects on ageing, remembering the Creator, and the final responsibility of humanity before God.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book explores the temporary nature of earthly achievements, the limits of human wisdom, the uncertainty of life, and the importance of fearing God. It teaches gratitude for daily blessings and reminds readers that possessions, pleasure, and success cannot provide lasting meaning apart from God.");
+
+    addSection("What to Understand Before Reading",
+            "Ecclesiastes contains honest questions and observations about life's difficulties. Some statements describe what appears to happen in the world rather than presenting a complete statement of biblical truth. Read the entire book to understand how its reflections lead towards the concluding instruction to fear God and keep His commandments.");
+}
+
+private void showSongOfSolomonIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Song of Solomon, also called the Song of Songs, is a poetic book celebrating love, affection, beauty, commitment, and the relationship between a bride and bridegroom. Its poems use images from gardens, nature, fragrance, and the countryside. The book presents love as something valuable and worthy of appreciation within its proper setting.");
+
+    addSection("Main Characters and Important People",
+            "The main voices in the poems are the beloved woman, her beloved man, and the daughters of Jerusalem, who sometimes respond to or speak with the woman. Solomon is named in the book, although the interpretation of his precise role in the poems has been discussed by readers and scholars.");
+
+    addSection("Events and Narratives",
+            "The book is a collection of love poems rather than a straightforward historical narrative. Song of Solomon 1–2 introduces the lovers' affection and their expressions of admiration. Chapters 3–4 describe longing, the search for the beloved, and poetic descriptions of beauty. Chapters 5–6 explore separation, searching, reunion, and renewed admiration. Chapters 7–8 celebrate affection, commitment, and the strength of love, ending with reflections on love's enduring value.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book highlights love, mutual affection, commitment, faithfulness, admiration, and the value of a loving relationship. It teaches readers to appreciate love without treating it carelessly. Its poetry has also been interpreted by some readers as reflecting the relationship between God and His people.");
+
+    addSection("What to Understand Before Reading",
+            "Song of Solomon uses poetic expressions, symbolic images, and repeated descriptions of love. It should be read as biblical poetry rather than as a continuous story or a list of instructions. Pay attention to the voices of the speakers and the recurring emphasis on affection, commitment, and the value of love.");
+}
+
+private void showIsaiahIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Isaiah takes place during a period of political uncertainty and spiritual decline in Judah and the surrounding nations. The prophet ministers during the reigns of several kings of Judah, when the Assyrian Empire becomes a major threat. The book addresses the sins of God's people, warns of judgment, and also gives messages of hope, restoration, and future deliverance.");
+
+    addSection("Main Characters and Important People",
+            "Isaiah is the prophet whose ministry and messages form the centre of the book. Important kings include Uzziah, Jotham, Ahaz, and Hezekiah. Other people include Isaiah's sons, Shear-jashub and Maher-shalal-hash-baz, and political leaders and foreign rulers such as the king of Assyria and Cyrus, who is mentioned in the later chapters.");
+
+    addSection("Events and Narratives",
+            "Isaiah 1–5 presents Judah's spiritual condition, warnings of judgment, and visions of future restoration. Chapter 6 describes Isaiah's vision of God's holiness and his calling as a prophet. Chapters 7–12 address the political crisis during Ahaz's reign and contain important promises concerning the coming ruler and God's salvation. Chapters 13–23 contain messages concerning various nations. Chapters 24–27 describe judgment and hope on a wider scale. Chapters 28–35 warn against false security and human alliances while pointing towards God's deliverance. Chapters 36–39 recount the Assyrian threat against Jerusalem, Hezekiah's prayer and recovery, and the visit of Babylonian representatives. Chapters 40–48 offer comfort and proclaim God's sovereignty and the promise of deliverance from exile. Chapters 49–57 describe the Lord's servant, salvation, and the call to righteous living. Chapters 58–66 address true worship, justice, restoration, and the hope of new heavens and a new earth.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Isaiah highlights God's holiness, justice, mercy, sovereignty, judgment, and salvation. It calls people away from empty religious practices towards genuine righteousness and obedience. The book also contains important promises about the Messiah, God's servant, forgiveness, restoration, and hope for the nations.");
+
+    addSection("What to Understand Before Reading",
+            "Isaiah contains prophecy, poetry, warnings, historical accounts, and promises of restoration. Its messages address both the immediate circumstances of Judah and future events. Pay attention to the historical setting, the repeated call to trust God, and the promises of salvation and restoration throughout the book.");
 }
     
     
