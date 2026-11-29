@@ -252,6 +252,21 @@ case "1 Thessalonians":
 case "2 Thessalonians":
     show2ThessaloniansIntroduction();
     break;
+                case "1 Timothy":
+    show1TimothyIntroduction();
+    break;
+case "2 Timothy":
+    show2TimothyIntroduction();
+    break;
+case "Titus":
+    showTitusIntroduction();
+    break;
+case "Philemon":
+    showPhilemonIntroduction();
+    break;
+case "Hebrews":
+    showHebrewsIntroduction();
+    break;
 
             default:
                 addSection(
@@ -1536,6 +1551,95 @@ private void show2ThessaloniansIntroduction() {
     addSection("What to Understand Before Reading",
             "This letter builds on the teaching of 1 Thessalonians. It corrects confusion about the day of the Lord and reminds believers not to abandon their responsibilities while waiting for Christ. Its message encourages patience, discernment, and steady faith.");
     }
+    private void show1TimothyIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "First Timothy is a pastoral letter written to Timothy, a young Christian leader serving in Ephesus. The church faced false teachings, disputes, and challenges involving leadership and conduct. The letter gives practical instructions for maintaining sound teaching and order within the church.");
+
+    addSection("Important People",
+            "Paul, the writer; Timothy, the recipient and church leader; Hymenaeus and Alexander, who are mentioned in connection with rejected faith and false teaching; and the men and women serving within the Christian community.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 warns against false teaching and explains God's grace in Paul's own life. Chapters 2–3 give instructions concerning prayer, worship, and the qualifications of overseers and deacons. Chapter 4 warns against misleading teachings and encourages Timothy to remain faithful in his ministry. Chapters 5–6 explain how different groups within the church should be treated, address the responsibilities of leaders, and warn against the love of money.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Sound doctrine, faithful leadership, prayer, godly character, church order, contentment, and responsible Christian service.");
+
+    addSection("What to Understand Before Reading",
+            "This letter focuses on the responsibilities of church leadership and the conduct expected within God's household. It teaches that spiritual leadership requires both sound teaching and a life that reflects the faith being taught.");
+}
+
+private void show2TimothyIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Second Timothy is a deeply personal letter from Paul to Timothy. Paul writes while facing imprisonment and the possibility of death. He encourages Timothy to remain faithful to Christ, preserve the Gospel, and continue serving despite opposition and difficult circumstances.");
+
+    addSection("Important People",
+            "Paul, the writer; Timothy, the recipient; Onesiphorus, who encouraged Paul; and individuals such as Demas, who is mentioned as having deserted Paul, and Luke, who remained with him.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 encourages Timothy to remain courageous, guard the Gospel, and not be ashamed of Paul's suffering. Chapter 2 uses examples of soldiers, athletes, and farmers to explain faithful service and endurance. It also warns against foolish arguments and false teaching. Chapter 3 describes difficult times, warns about ungodly behaviour, and emphasises the importance of Scripture. Chapter 4 gives Paul's final charge to preach the Word, remain faithful, and complete his ministry. Paul also reflects on his approaching departure and mentions those who helped or abandoned him.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Faithfulness, courage, perseverance, sound teaching, the authority of Scripture, endurance in hardship, and completing one's God-given responsibility.");
+
+    addSection("What to Understand Before Reading",
+            "The letter carries the seriousness of Paul's final encouragement to Timothy. It reminds readers that following Christ requires perseverance and that God's Word must remain central even when faithfulness becomes difficult.");
+}
+
+private void showTitusIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Titus is a pastoral letter written by Paul to Titus, who was serving among Christian communities on the island of Crete. These churches needed properly appointed leaders and instruction in sound doctrine and godly living. The letter addresses the relationship between Christian belief and everyday conduct.");
+
+    addSection("Important People",
+            "Paul, the writer; Titus, the recipient and church leader; and the believers in Crete, including those who needed correction because of false teaching and disorderly conduct.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 instructs Titus to appoint qualified elders in every town and confront false teachers. Chapter 2 explains how older men and women, younger men and women, and servants should live in ways that reflect sound teaching. It also explains how God's grace teaches believers to reject ungodliness. Chapter 3 encourages submission to authorities, kindness, good works, and peaceful relationships while warning against foolish controversies and divisive people.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Sound doctrine, godly leadership, grace, good works, self-control, kindness, and Christian responsibility.");
+
+    addSection("What to Understand Before Reading",
+            "Titus shows that genuine Christian teaching should produce visible changes in character and conduct. Good works do not earn salvation; rather, they are an important expression of the grace believers have received.");
+}
+
+private void showPhilemonIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Philemon is a personal letter written by Paul to Philemon, a Christian who had a church meeting in his home. The letter concerns Onesimus, who had become connected with Paul during his imprisonment. Paul appeals to Philemon to receive Onesimus with love and Christian fellowship.");
+
+    addSection("Important People",
+            "Paul, the writer; Philemon, the recipient; Onesimus, the person at the centre of the appeal; and Apphia, Archippus, and the church meeting in Philemon's house.");
+
+    addSection("Narrative of Events",
+            "The letter begins with Paul's greeting and thanksgiving for Philemon's faith and love. Paul then explains how Onesimus became important to him during his imprisonment. Rather than simply commanding Philemon, Paul appeals to him to receive Onesimus no longer merely as a servant but as a beloved brother in Christ. Paul also offers to take responsibility for any debt Onesimus may owe. The letter closes with confidence in Philemon's response, greetings, and Paul's hope of visiting.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Forgiveness, reconciliation, Christian brotherhood, love, humility, responsibility, and the transformation of relationships through faith in Christ.");
+
+    addSection("What to Understand Before Reading",
+            "Philemon is one of the shortest books in the New Testament, but it carries an important message about how the Gospel should transform relationships. Read carefully to see how Paul appeals through love and encourages reconciliation rather than relying only on authority.");
+}
+
+private void showHebrewsIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Hebrews is addressed to Christians familiar with the Old Testament, its priesthood, sacrifices, covenant, and worship practices. The readers were experiencing pressure and discouragement, and the book encourages them to remain faithful to Christ. Its central message explains the superiority and sufficiency of Jesus over the earlier covenant arrangements.");
+
+    addSection("Important People",
+            "Jesus Christ, the central figure; Moses; Aaron; Melchizedek; the Old Testament people of faith, including Abel, Enoch, Noah, Abraham, Sarah, Moses, and others mentioned in chapter 11. The human author is not identified in the text, so this introduction does not assign a definite author.");
+
+    addSection("Narrative of Events",
+            "Chapters 1–2 establish the superiority of the Son over angels and explain His sharing in human life and suffering. Chapters 3–4 compare Jesus with Moses and discuss the promise of God's rest. Chapters 5–7 explain Jesus' priesthood, including the significance of Melchizedek. Chapters 8–10 describe the new covenant, Christ's sacrifice, and His once-for-all offering for sin. Chapters 11–12 present examples of faith and encourage believers to endure discipline and remain faithful. Chapter 13 gives practical instructions about love, hospitality, marriage, contentment, leadership, and worship.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The supremacy of Christ, His priesthood, the new covenant, faith, perseverance, obedience, sacrifice, and confidence in God's promises.");
+
+    addSection("What to Understand Before Reading",
+            "Hebrews frequently refers to Old Testament people, worship practices, and sacrifices. Understanding these connections helps explain why the book presents Jesus as the perfect High Priest and His sacrifice as sufficient. Chapter 11 is especially important for understanding biblical faith.");
+}
     
     
 }
