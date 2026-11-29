@@ -112,6 +112,25 @@ case "2 Kings":
 case "1 Chronicles":
     showFirstChroniclesIntroduction();
     break;
+                case "2 Chronicles":
+    showSecondChroniclesIntroduction();
+    break;
+
+case "Ezra":
+    showEzraIntroduction();
+    break;
+
+case "Nehemiah":
+    showNehemiahIntroduction();
+    break;
+
+case "Esther":
+    showEstherIntroduction();
+    break;
+
+case "Job":
+    showJobIntroduction();
+    break;
 
             default:
                 addSection(
@@ -679,6 +698,97 @@ private void showFirstChroniclesIntroduction() {
     addSection("What to Understand Before Reading",
             "1 Chronicles overlaps with parts of 2 Samuel but presents the history with particular attention to David, the temple, and organised worship. The genealogies may seem lengthy, but they show the connections between Israel's generations and tribes. Pay attention to David's preparations for the temple and the organisation of worship.");
 }
+    
+private void showSecondChroniclesIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "2 Chronicles continues the history of Israel, beginning with Solomon's reign and focusing mainly on the southern kingdom of Judah. It gives particular attention to the temple in Jerusalem, the worship of God, and the spiritual decisions of Judah's kings. The book ends with Jerusalem's destruction and the beginning of the return from exile.");
+
+    addSection("Main Characters and Important People",
+            "Solomon is the central figure in the opening chapters. Other important people include Rehoboam, Abijah, Asa, Jehoshaphat, Joash, Uzziah, Hezekiah, Manasseh, Josiah, and the priests and Levites who served in the temple. Cyrus, king of Persia, appears at the end of the book.");
+
+    addSection("Events and Narratives",
+            "2 Chronicles 1–9 describes Solomon's wisdom, wealth, construction of the temple, and dedication of it to God. Chapters 10–12 record the division of the kingdom and Rehoboam's reign. Chapters 13–20 describe the reigns of Abijah, Asa, and Jehoshaphat, including their battles and religious reforms. Chapters 21–28 follow several kings of Judah and the spiritual and political troubles during their reigns. Chapters 29–32 focus on Hezekiah's reforms, the restoration of temple worship, and the Assyrian threat. Chapters 33–35 describe Manasseh's later repentance, Amon's reign, and Josiah's reforms. Chapter 36 records Judah's final decline, Jerusalem's destruction, the exile, and Cyrus's decree allowing the people to return.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book emphasises worship, repentance, obedience, humility, and God's faithfulness. It repeatedly shows how the spiritual decisions of leaders affect the nation. It also demonstrates that God responds to genuine repentance and calls His people to seek Him sincerely.");
+
+    addSection("What to Understand Before Reading",
+            "2 Chronicles overlaps with the history in Kings but gives special attention to Judah, the temple, and worship. Notice how different kings respond to God's instructions and how their decisions influence the spiritual condition of the nation.");
+}
+
+private void showEzraIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Ezra describes the return of Jewish exiles from Babylon to Jerusalem under Persian rule. The people return to their homeland after the destruction of Jerusalem and the temple. Their main concerns include rebuilding the temple, restoring worship, and renewing their commitment to God's Law.");
+
+    addSection("Main Characters and Important People",
+            "Zerubbabel leads the first group of returning exiles, while Jeshua serves as high priest. Haggai and Zechariah encourage the people through their prophetic messages. Ezra is a scribe and teacher of God's Law who leads a later group back to Jerusalem. Persian rulers Cyrus, Darius, and Artaxerxes also feature in the account.");
+
+    addSection("Events and Narratives",
+            "Ezra 1–2 records Cyrus's decree permitting the return, the restoration of temple articles, and the list of returning families. Chapters 3–6 describe the rebuilding of the altar and temple, opposition to the work, encouragement from the prophets, and the eventual completion of the temple. Chapters 7–8 introduce Ezra, his journey to Jerusalem, and the people who travel with him. Chapters 9–10 describe Ezra's response to the people's unfaithfulness in their marriages and his efforts to lead them towards obedience to God's Law.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Ezra highlights restoration, worship, obedience, repentance, and the importance of God's Word. It shows that rebuilding a community involves more than restoring buildings; it also requires spiritual renewal and commitment to God's instructions.");
+
+    addSection("What to Understand Before Reading",
+            "Ezra takes place after the Babylonian exile and records important stages in the restoration of Jerusalem. The rebuilding of the temple and Ezra's teaching ministry are central to the book. Pay attention to the difference between the first group of returning exiles and Ezra's later journey.");
+}
+
+private void showNehemiahIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Nehemiah takes place during the period when some Jewish people have returned from exile but Jerusalem remains in a weakened condition. Its walls and gates are damaged, leaving the city vulnerable. Nehemiah receives permission from the Persian king to travel to Jerusalem and organise the rebuilding of the city's walls.");
+
+    addSection("Main Characters and Important People",
+            "Nehemiah is the central leader who organises the rebuilding of Jerusalem's walls. Ezra is the priest and teacher of God's Law. Other important people include King Artaxerxes, Sanballat, Tobiah, Geshem, Hanani, and the priests, officials, and families who participate in the restoration.");
+
+    addSection("Events and Narratives",
+            "Nehemiah 1–2 describes Nehemiah's concern for Jerusalem, his prayer, and his journey to the city with royal permission. Chapters 3–4 record the rebuilding of the walls and opposition from surrounding enemies. Chapters 5–6 describe Nehemiah's response to economic injustice among the people, continued opposition, and the completion of the wall. Chapters 7–10 cover the registration of the returned community, the public reading of God's Law by Ezra, confession, repentance, and the renewal of the covenant. Chapters 11–12 describe the settlement and dedication of Jerusalem. Chapter 13 records reforms Nehemiah introduces after returning to Jerusalem.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The book emphasises prayer, courage, leadership, perseverance, unity, justice, and faithfulness to God. Nehemiah's example shows the importance of combining prayer with responsible action. It also demonstrates that physical restoration must be accompanied by spiritual renewal.");
+
+    addSection("What to Understand Before Reading",
+            "Nehemiah follows the return from exile and continues the restoration story found in Ezra. The rebuilding of the wall is only part of the book; the people's renewed relationship with God's Law is equally important. Notice how Nehemiah responds to opposition and addresses problems within the community.");
+}
+
+private void showEstherIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Esther takes place among Jewish people living in the Persian Empire rather than in Jerusalem. Much of the story unfolds in the royal palace at Shushan, the Persian capital. The Jewish community faces a serious threat when a royal official plans to destroy them, and events within the palace become important to their survival.");
+
+    addSection("Main Characters and Important People",
+            "Esther is a Jewish woman who becomes queen of Persia. Mordecai, her cousin and guardian, encourages her to act on behalf of her people. King Ahasuerus rules the Persian Empire, while Haman becomes the official who plots against the Jews. Other important characters include Vashti and the king's advisers.");
+
+    addSection("Events and Narratives",
+            "Esther 1 describes Queen Vashti's removal from her position. Chapter 2 records Esther's selection as queen and Mordecai's discovery of a plot against the king. Chapters 3–4 describe Haman's plan to destroy the Jews and Mordecai's appeal for Esther to intervene. Chapters 5–7 recount Esther's banquets, Haman's growing pride, the king's sleepless night, and Haman's downfall. Chapters 8–9 describe the royal decree allowing the Jews to defend themselves, their deliverance, and the beginning of the celebration of Purim. Chapter 10 records Mordecai's influence and honour.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Esther highlights courage, providence, responsibility, wisdom, and the importance of standing for others. Although God's name is not directly mentioned in the book, the events reveal how circumstances can work together for the preservation of His people. It also shows that position and influence can carry great responsibility.");
+
+    addSection("What to Understand Before Reading",
+            "Esther is set in the Persian Empire during the Jewish exile. Understanding the relationship between Esther and Mordecai helps explain the decisions they make. Pay attention to how Esther uses her position, how pride affects Haman, and how the threatened destruction of the Jews is overturned.");
+}
+
+private void showJobIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Job is a wisdom book that explores suffering, faith, human limitations, and God's wisdom. Its setting is the land of Uz, where Job lives as a prosperous and respected man. The book presents conversations between Job and his friends as they try to understand the suffering he experiences.");
+
+    addSection("Main Characters and Important People",
+            "Job is the central character, a man described as upright and faithful to God. His wife appears during his suffering. His three friends, Eliphaz, Bildad, and Zophar, visit him and offer explanations for his condition. Elihu speaks later in the book, while God addresses Job towards the end.");
+
+    addSection("Events and Narratives",
+            "Job 1–2 introduces Job's character, his suffering, and the loss of his possessions, children, and health. Chapters 3–14 record Job's first speeches and discussions with Eliphaz, Bildad, and Zophar. Chapters 15–21 continue the debates as Job defends his integrity and questions why the wicked sometimes prosper. Chapters 22–27 contain further arguments and Job's responses. Chapters 28–31 reflect on wisdom, Job's understanding of his former life, and his defence of his conduct. Chapters 32–37 present Elihu's speeches. Chapters 38–41 record God's response, revealing His wisdom and power through questions about creation and the natural world. Chapter 42 describes Job's response, God's correction of his friends, and the restoration that follows.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Job explores suffering, faith, patience, wisdom, justice, and the limits of human understanding. It challenges the assumption that every hardship is a direct punishment for personal wrongdoing. It teaches that people do not always understand God's purposes and should approach Him with humility and trust.");
+
+    addSection("What to Understand Before Reading",
+            "Job is not a simple explanation of why suffering happens. Its conversations contain different human perspectives, and not every statement made by Job's friends represents God's truth. Pay attention to the difference between their arguments, Job's honest questions, Elihu's speeches, and God's final response.");
+}
+    
     
     
 }
