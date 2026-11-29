@@ -169,6 +169,25 @@ case "Daniel":
 case "Hosea":
     showHoseaIntroduction();
     break;
+                case "Joel":
+    showJoelIntroduction();
+    break;
+
+case "Amos":
+    showAmosIntroduction();
+    break;
+
+case "Obadiah":
+    showObadiahIntroduction();
+    break;
+
+case "Jonah":
+    showJonahIntroduction();
+    break;
+
+case "Micah":
+    showMicahIntroduction();
+    break;
 
             default:
                 addSection(
@@ -1006,6 +1025,97 @@ private void showHoseaIntroduction() {
     addSection("What to Understand Before Reading",
             "Hosea uses marriage and family relationships as symbolic pictures of God's relationship with Israel. Its language can be emotional and direct because it confronts serious spiritual unfaithfulness. Pay attention to the contrast between Israel's rebellion and God's enduring compassion, especially in the final call to return to Him.");
 }
+    
+private void showJoelIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Joel addresses the people of Judah during a time of severe devastation caused by a locust plague. The disaster affects crops, vineyards, and the land's food supply, disrupting ordinary life and worship. The prophet uses this crisis to call the people to repentance and warn about the coming Day of the Lord.");
+
+    addSection("Main Characters and Important People",
+            "Joel is the prophet who delivers the message. The people of Judah, including priests and elders, are called to respond to the crisis through repentance and renewed devotion to God. The book also refers to the nations, God's people, and those who will receive His Spirit.");
+
+    addSection("Events and Narratives",
+            "Joel 1 describes the devastation caused by the locusts and calls the priests and people to mourn and seek God. Joel 2 warns about the Day of the Lord and calls the nation to return to God with sincere hearts. It also contains promises of restoration and the outpouring of God's Spirit upon all kinds of people. Joel 3 describes God's judgment upon the nations and the future restoration and security of Judah and Jerusalem.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Joel highlights repentance, God's mercy, judgment, restoration, and the Day of the Lord. It teaches that outward expressions of religion must be accompanied by genuine inward change. It also contains an important promise concerning the outpouring of God's Spirit.");
+
+    addSection("What to Understand Before Reading",
+            "Joel uses the locust disaster as both a real crisis and an illustration of coming judgment. The Day of the Lord is a major theme throughout the book. Pay attention to the call to return to God, the promise of His Spirit, and the contrast between judgment and restoration.");
+}
+
+private void showAmosIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Amos addresses Israel during a period of prosperity and political stability, especially in the northern kingdom. Despite outward success, the society is marked by injustice, oppression of the poor, corruption, and religious hypocrisy. Amos comes from Judah but delivers God's warnings to the northern kingdom, particularly around Bethel and Samaria.");
+
+    addSection("Main Characters and Important People",
+            "Amos is the prophet who delivers the messages, although he describes himself as a herdsman and a gatherer of sycamore fruit rather than a professional prophet. Other important figures include Amaziah, the priest of Bethel, and Jeroboam II, king of Israel. The people of Israel and the surrounding nations are also central to the messages.");
+
+    addSection("Events and Narratives",
+            "Amos 1–2 announces judgment against surrounding nations and then against Judah and Israel, exposing their wrongdoing. Chapters 3–6 explain why Israel faces judgment, condemning injustice, false security, and empty worship. Chapters 7–9 contain five visions of judgment, including the plumb line, the basket of summer fruit, and the vision of the Lord beside the altar. These chapters also describe the conflict between Amos and Amaziah. The book concludes with a promise that God will restore His people and rebuild what has fallen.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Amos emphasises justice, righteousness, accountability, sincere worship, and God's concern for the poor and oppressed. It warns that religious activities cannot replace obedience and righteous living. It also shows that privilege and prosperity do not excuse wrongdoing.");
+
+    addSection("What to Understand Before Reading",
+            "Amos is strongly concerned with social injustice and the difference between outward religion and genuine obedience. Its messages move from judgments against different nations to a direct confrontation of Israel's sins. Pay attention to the repeated calls for justice and righteousness.");
+}
+
+private void showObadiahIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Obadiah addresses Edom, a nation whose people were related to Israel through Esau, the brother of Jacob. The book condemns Edom for its pride and hostility towards Judah, particularly its behaviour during Jerusalem's time of disaster. It announces that Edom will face judgment and that God's justice will ultimately prevail.");
+
+    addSection("Main Characters and Important People",
+            "The prophet Obadiah delivers the message, while Edom and Judah are the main nations addressed. Esau and Jacob are important ancestral figures because their family relationship helps explain the historical connection between the two nations. God is presented as the judge of the nations and the restorer of His people.");
+
+    addSection("Events and Narratives",
+            "Obadiah is a single-chapter prophetic book. Verses 1–9 announce judgment against Edom because of its pride and false sense of security. Verses 10–14 explain Edom's wrongdoing against Jacob's descendants, including its failure to help Judah during its suffering and its participation in the disaster. Verses 15–16 announce the coming Day of the Lord against the nations. Verses 17–21 promise deliverance for God's people, the restoration of their inheritance, and the establishment of the Lord's kingdom.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Obadiah highlights pride, justice, accountability, brotherhood, and God's sovereignty over nations. It warns against taking advantage of others during their suffering and teaches that arrogance and cruelty have consequences. It also offers hope that God will defend His people and establish His kingdom.");
+
+    addSection("What to Understand Before Reading",
+            "Obadiah is the shortest book in the Old Testament. Understanding the relationship between Jacob and Esau helps explain the conflict between Israel and Edom. Read the book as a warning against pride, hostility, and refusing to show compassion when others are in trouble.");
+}
+
+private void showJonahIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Jonah describes God's command to send a prophet to Nineveh, an important city of Assyria. Nineveh was associated with a powerful foreign nation that posed a threat to Israel. The story explores God's concern for people beyond Israel and the prophet's struggle to accept God's compassion towards them.");
+
+    addSection("Main Characters and Important People",
+            "Jonah is the prophet who receives God's command but initially attempts to escape his assignment. The sailors aboard the ship show concern during the storm. The people of Nineveh, including their king, respond to Jonah's warning with repentance. God is central to the story, directing events and teaching Jonah about mercy.");
+
+    addSection("Events and Narratives",
+            "Jonah 1 describes Jonah's attempt to flee from God's command, the storm at sea, and his being thrown overboard before the sea becomes calm. Jonah 2 records his prayer from inside the great fish and his deliverance. Jonah 3 describes his journey to Nineveh, his warning to the city, and the people's repentance. Jonah 4 reveals Jonah's anger when God shows mercy to Nineveh and uses a plant to teach him about compassion.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Jonah highlights obedience, repentance, mercy, compassion, and God's concern for all people. It shows that God's grace is not limited to one nation and challenges prejudice and unwillingness to forgive. It also teaches that people may obey outwardly while still needing their attitudes and understanding to change.");
+
+    addSection("What to Understand Before Reading",
+            "Jonah is a prophetic narrative rather than a collection of long prophetic speeches. The story focuses not only on Nineveh's repentance but also on Jonah's attitude towards God's mercy. Pay attention to the contrast between the prophet's response and God's compassion.");
+}
+
+private void showMicahIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Micah addresses the kingdoms of Israel and Judah during a period of political instability, injustice, corruption, and religious unfaithfulness. The prophet speaks against leaders who exploit the people and communities that neglect God's instructions. His messages include warnings of judgment as well as promises of future restoration and hope.");
+
+    addSection("Main Characters and Important People",
+            "Micah is the prophet whose messages form the book. The leaders, rulers, priests, and false prophets of Israel and Judah are important because their conduct is repeatedly challenged. Jerusalem, Samaria, and Bethlehem are significant locations in the prophecies. The promised ruler from Bethlehem is an important figure in the book's message of hope.");
+
+    addSection("Events and Narratives",
+            "Micah 1–2 announces judgment against Samaria and Jerusalem and condemns oppression, greed, and the seizure of people's property. Chapters 3–5 confront corrupt leaders and false prophets, describe the coming destruction of Jerusalem, and offer promises of future restoration. These chapters also contain the promise of a ruler who will come from Bethlehem. Chapters 6–7 present God's case against His people, explain what He requires of them, condemn injustice and corruption, and conclude with a confession of trust in God's mercy and forgiveness.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Micah emphasises justice, mercy, humility, faithfulness, repentance, and hope. It teaches that God desires more than outward religious activity; He calls His people to act justly, love mercy, and walk humbly with Him. The book also promises restoration and points towards a future ruler who will bring peace.");
+
+    addSection("What to Understand Before Reading",
+            "Micah combines strong warnings against injustice with promises of hope and restoration. Its messages address both the immediate behaviour of Israel and Judah and God's future purposes. Pay attention to the repeated concern for the poor, the criticism of corrupt leadership, and the instruction about what God requires of His people.");
+}
+    
     
     
     
