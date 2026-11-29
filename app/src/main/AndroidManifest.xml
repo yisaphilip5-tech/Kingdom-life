@@ -39,6 +39,9 @@
         <activity
             android:name=".AchievementsActivity"
             android:exported="false" />
+        <activity
+    android:name=".BibleBookIntroductionActivity"
+    android:exported="false" />
 
         <activity
             android:name=".KingdomMusicActivity"
