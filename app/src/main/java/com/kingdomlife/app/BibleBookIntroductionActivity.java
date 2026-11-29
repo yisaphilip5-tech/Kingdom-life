@@ -222,6 +222,21 @@ case "Luke":
 case "John":
     showJohnIntroduction();
     break;
+                case "Acts":
+    showActsIntroduction();
+    break;
+case "Romans":
+    showRomansIntroduction();
+    break;
+case "1 Corinthians":
+    show1CorinthiansIntroduction();
+    break;
+case "2 Corinthians":
+    show2CorinthiansIntroduction();
+    break;
+case "Galatians":
+    showGalatiansIntroduction();
+    break;
 
             default:
                 addSection(
@@ -1327,6 +1342,95 @@ private void showJohnIntroduction() {
 
     addSection("What to Understand Before Reading",
             "John explains the meaning behind Jesus' signs and teachings. Watch for the repeated statements about believing, life, light, truth, and love. The book itself explains that its purpose is to lead readers to believe that Jesus is the Christ, the Son of God.");
+}
+    private void showActsIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Acts continues the account of Jesus' work through the Holy Spirit and His followers. It begins in Jerusalem and follows the spread of the Christian message through Judea, Samaria, and other parts of the Roman Empire. The early believers faced opposition, persecution, and challenges as the church grew.");
+
+    addSection("Important People",
+            "Jesus Christ; the apostles, especially Peter and John; Stephen; Philip; Saul, later known as Paul; Barnabas; James; Silas; Timothy; Priscilla and Aquila; and other early Christian believers.");
+
+    addSection("Narrative of Events",
+            "Chapter 1 records Jesus' ascension and the selection of Matthias. Chapter 2 describes the coming of the Holy Spirit at Pentecost and the growth of the church. Chapters 3–7 record the apostles' preaching, miracles, opposition, and the martyrdom of Stephen. Chapters 8–12 describe the spread of the message beyond Jerusalem, including Philip's ministry, Saul's conversion, Peter's ministry to Cornelius, and the church in Antioch. Chapters 13–20 follow Paul's missionary journeys and the establishment of churches in different regions. Chapters 21–28 recount Paul's arrest, trials, journey to Rome, and continued preaching there.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The power of the Holy Spirit, Christian witness, prayer, courage, unity, the growth of the church, God's guidance, and the spread of the Gospel to all nations.");
+
+    addSection("What to Understand Before Reading",
+            "Acts connects the Gospels with the letters of the New Testament. It shows how the early church began and how the message of Jesus spread through ordinary believers and apostles. Pay attention to the work of the Holy Spirit and the different ways people responded to the Gospel.");
+}
+
+private void showRomansIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Romans is a letter addressed to Christians living in Rome, the centre of the Roman Empire. The Christian community included people from Jewish and Gentile backgrounds. The letter explains the Gospel and addresses questions about sin, salvation, faith, God's righteousness, and the relationship between Jewish and Gentile believers.");
+
+    addSection("Important People",
+            "Paul, the writer of the letter; the Christians in Rome; and several believers mentioned in chapter 16, including Phoebe, Priscilla, Aquila, and others who served the church.");
+
+    addSection("Narrative of Events",
+            "Romans is a teaching letter rather than a record of a sequence of historical events. Chapters 1–3 explain humanity's sinfulness and need for God's righteousness. Chapters 4–5 discuss justification through faith and the example of Abraham. Chapters 6–8 explain freedom from sin, life in Christ, and the work of the Holy Spirit. Chapters 9–11 discuss Israel, God's promises, and His mercy towards both Jews and Gentiles. Chapters 12–15 give practical instructions about Christian living, love, humility, obedience, and unity. Chapter 16 contains greetings and personal commendations.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "The righteousness of God, salvation by grace through faith, justification, forgiveness, freedom from sin, life in the Holy Spirit, Christian love, and unity among believers.");
+
+    addSection("What to Understand Before Reading",
+            "Romans presents a detailed explanation of the Christian faith. Read it carefully and notice how Paul connects humanity's need for salvation with God's grace through Jesus Christ. The practical instructions show how faith should influence everyday conduct.");
+}
+
+private void show1CorinthiansIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "First Corinthians is addressed to the Christian church in Corinth, a major city known for trade, diversity, and various religious and cultural influences. The church was experiencing divisions, moral problems, disagreements, and confusion about spiritual gifts and Christian worship.");
+
+    addSection("Important People",
+            "Paul, the writer; the believers in Corinth; Chloe, whose household reported problems in the church; Apollos; Cephas, also known as Peter; and other Christian leaders mentioned in the letter.");
+
+    addSection("Narrative of Events",
+            "Chapters 1–4 address divisions in the church and explain the importance of unity in Christ. Chapters 5–6 confront immorality, disputes, and the need for holy living. Chapters 7–10 answer questions about marriage, food offered to idols, Christian freedom, and responsibility towards others. Chapters 11–14 discuss worship, the Lord's Supper, spiritual gifts, love, and orderly gatherings. Chapter 15 explains the resurrection of Christ and the future resurrection of believers. Chapter 16 gives practical instructions and greetings.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Unity, holiness, Christian maturity, love, spiritual gifts, responsible freedom, orderly worship, and the resurrection of the dead.");
+
+    addSection("What to Understand Before Reading",
+            "The letter addresses real problems within a young church. It shows that spiritual gifts and knowledge are not substitutes for love, humility, and godly conduct. Pay particular attention to chapter 13, which explains the importance of love.");
+}
+
+private void show2CorinthiansIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Second Corinthians is another letter from Paul to the church in Corinth. It reflects a difficult relationship between Paul and some members of the church, including questions about his ministry and authority. Paul explains his conduct, expresses his concern for the believers, and encourages them to remain faithful.");
+
+    addSection("Important People",
+            "Paul, the writer; Timothy, his fellow worker; Titus, who brought encouraging news about the church; and the Christians in Corinth.");
+
+    addSection("Narrative of Events",
+            "Chapters 1–2 describe Paul's comfort in suffering, his concern for the church, and the importance of forgiveness. Chapters 3–5 explain the new covenant, the treasure of the Gospel, and the hope believers have in Christ. Chapters 6–7 encourage holiness and describe Paul's joy after receiving news of the Corinthians' repentance. Chapters 8–9 encourage generosity and giving to support other believers. Chapters 10–13 defend Paul's ministry, address criticism, and warn against false apostles and unfaithfulness.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Comfort in suffering, forgiveness, sincerity, generosity, reconciliation, Christian service, spiritual strength through weakness, and faithfulness in ministry.");
+
+    addSection("What to Understand Before Reading",
+            "Paul writes openly about the challenges of Christian ministry and the difficulties he experienced. The letter teaches that God's strength is not limited by human weakness and that genuine ministry should be marked by sincerity, sacrifice, and love.");
+}
+
+private void showGalatiansIntroduction() {
+
+    addSection("Historical Background and Setting",
+            "Galatians is addressed to Christian communities in Galatia. Some teachers were persuading Gentile believers that they needed to follow certain Jewish requirements, particularly circumcision, in order to be fully accepted as God's people. Paul strongly defends salvation through faith in Jesus Christ.");
+
+    addSection("Important People",
+            "Paul, the writer; the Galatian believers; Peter, also called Cephas; James; Barnabas; and other believers involved in the early church.");
+
+    addSection("Narrative of Events",
+            "Chapters 1–2 explain Paul's calling and defend the Gospel he preached. Paul recounts his relationship with the apostles and his confrontation with Peter over conduct that contradicted the truth of the Gospel. Chapters 3–4 explain that believers are made right with God through faith, using Abraham and the promise of God as examples. Chapters 5–6 discuss Christian freedom, life through the Holy Spirit, the contrast between the works of the flesh and the fruit of the Spirit, and the responsibility to do good to others.");
+
+    addSection("Main Themes and Spiritual Lessons",
+            "Salvation through faith, grace, Christian freedom, the work of the Holy Spirit, spiritual maturity, and freedom from relying on religious rules for salvation.");
+
+    addSection("What to Understand Before Reading",
+            "Galatians emphasises that salvation is God's gift received through faith in Christ, not something earned through observing religious requirements. Christian freedom, however, is not permission to live selfishly; believers are called to serve one another in love and walk by the Spirit.");
 }
     
     
