@@ -206,7 +206,7 @@ challengeCompletedToday =
 highestLevelUnlocked = prefs.getInt("highestLevelUnlocked", 1);
         LinearLayout main = new LinearLayout(this);
         main.setOrientation(LinearLayout.VERTICAL);
-        main.setPadding(0, 0, 0, 80);
+        main.setPadding(0, 0, 0, 0);
         main.setBackgroundColor(Color.WHITE);
 
         
@@ -412,29 +412,36 @@ final int baseBottom = main.getPaddingBottom();
 
 main.setOnApplyWindowInsetsListener((v, insets) -> {
 
+    int leftInset;
     int topInset;
+    int rightInset;
     int bottomInset;
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
 
-        android.graphics.Insets systemInsets =
+        android.graphics.Insets bars =
                 insets.getInsets(
                         WindowInsets.Type.systemBars()
+                                | WindowInsets.Type.displayCutout()
                 );
 
-        topInset = systemInsets.top;
-        bottomInset = systemInsets.bottom;
+        leftInset = bars.left;
+        topInset = bars.top;
+        rightInset = bars.right;
+        bottomInset = bars.bottom;
 
     } else {
 
+        leftInset = insets.getSystemWindowInsetLeft();
         topInset = insets.getSystemWindowInsetTop();
+        rightInset = insets.getSystemWindowInsetRight();
         bottomInset = insets.getSystemWindowInsetBottom();
     }
 
     v.setPadding(
-            baseLeft,
+            baseLeft + leftInset,
             baseTop + topInset,
-            baseRight,
+            baseRight + rightInset,
             baseBottom + bottomInset
     );
 
@@ -442,7 +449,6 @@ main.setOnApplyWindowInsetsListener((v, insets) -> {
 });
 
 main.requestApplyInsets();
-
 content.removeAllViews();
 
 LinearLayout loadingScreen = new LinearLayout(this);
