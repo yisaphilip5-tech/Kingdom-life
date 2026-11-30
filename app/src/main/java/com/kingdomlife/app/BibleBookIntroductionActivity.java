@@ -5,6 +5,8 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.os.Build;
+import android.view.WindowInsets;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
@@ -37,12 +39,47 @@ public class BibleBookIntroductionActivity extends Activity {
 
         page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setPadding(18, 10, 18, 30);
-        page.setBackgroundColor(Color.WHITE);
+        page.setPadding(18, 10, 18, 0);
+page.setBackgroundColor(Color.WHITE);
 
-        scrollView.addView(page);
-        setContentView(scrollView);
+scrollView.addView(page);
+setContentView(scrollView);
 
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+
+    scrollView.setOnApplyWindowInsetsListener((v, insets) -> {
+
+        android.graphics.Insets bars = insets.getInsets(
+                WindowInsets.Type.systemBars()
+                        | WindowInsets.Type.displayCutout()
+        );
+
+        v.setPadding(
+                bars.left,
+                bars.top,
+                bars.right,
+                bars.bottom
+        );
+
+        return insets;
+    });
+
+} else {
+
+    scrollView.setOnApplyWindowInsetsListener((v, insets) -> {
+
+        v.setPadding(
+                insets.getSystemWindowInsetLeft(),
+                insets.getSystemWindowInsetTop(),
+                insets.getSystemWindowInsetRight(),
+                insets.getSystemWindowInsetBottom()
+        );
+
+        return insets;
+    });
+}
+
+scrollView.requestApplyInsets();
         Button backButton = new Button(this);
         backButton.setText("← Back to Chapters");
         backButton.setAllCaps(false);
