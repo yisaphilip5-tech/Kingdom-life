@@ -5999,6 +5999,32 @@ topBar.addView(
 );
 
 content.addView(topBar);
+        // Bible reading surface
+LinearLayout readingSurface = new LinearLayout(this);
+readingSurface.setOrientation(LinearLayout.VERTICAL);
+readingSurface.setPadding(12, 12, 12, 12);
+
+SharedPreferences textPrefs =
+        getSharedPreferences("TextAppearancePrefs", MODE_PRIVATE);
+
+String savedTextMode =
+        textPrefs.getString("textMode", "Light");
+
+boolean darkReadingMode = savedTextMode.equals("Dark");
+
+readingSurface.setBackgroundColor(
+        darkReadingMode ? Color.BLACK : Color.WHITE
+);
+
+LinearLayout.LayoutParams readingParams =
+        new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+
+readingParams.setMargins(0, 8, 0, 8);
+
+content.addView(readingSurface, readingParams);
 
 TextView title = new TextView(this);
 
@@ -6014,7 +6040,7 @@ TextView title = new TextView(this);
     );
     title.setTextColor(darkText);
     title.setPadding(0, 15, 0, 20);
-    content.addView(title);
+    readingSurface.addView(title);
         // AUDIO BIBLE PLAYER
 
 if (audioBibleManager == null) {
