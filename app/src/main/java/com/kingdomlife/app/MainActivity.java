@@ -6038,7 +6038,7 @@ TextView title = new TextView(this);
             Typeface.DEFAULT,
             Typeface.BOLD
     );
-    title.setTextColor(darkText);
+    title.setTextColor(selectedTextColor);
     title.setPadding(0, 15, 0, 20);
     readingSurface.addView(title);
         // AUDIO BIBLE PLAYER
@@ -6080,7 +6080,7 @@ audioLoading.setTextSize(15);
 audioLoading.setGravity(Gravity.CENTER);
 audioLoading.setVisibility(View.GONE);
 
-content.addView(audioLoading);
+readingSurface.addView(audioLoading);
 Button[] speakerButtonRef = new Button[1];
 audioPlayer.setOnAudioStatusListener(
         new AudioBiblePlayerView.OnAudioStatusListener() {
@@ -6116,7 +6116,7 @@ LinearLayout.LayoutParams audioPlayerParams =
 
 audioPlayerParams.setMargins(0, 0, 0, 20);
 
-content.addView(audioPlayer, audioPlayerParams);
+readingSurface.addView(audioPlayer, audioPlayerParams);
 
     try {
 
@@ -6268,7 +6268,7 @@ Button saveButton =
 saveButton.setText("⭐");
 saveButton.setTextSize(15);
 saveButton.setAllCaps(false);
-saveButton.setTextColor(darkText);
+saveButton.setTextColor(selectedTextColor);
 saveButton.setBackgroundColor(
         Color.TRANSPARENT
 );
@@ -6301,7 +6301,7 @@ Button bookmarkButton =
 bookmarkButton.setText("🔖");
 bookmarkButton.setTextSize(15);
 bookmarkButton.setAllCaps(false);
-bookmarkButton.setTextColor(darkText);
+bookmarkButton.setTextColor(selectedTextColor);
 bookmarkButton.setBackgroundColor(
         Color.TRANSPARENT
 );
@@ -6347,7 +6347,7 @@ Button highlightButton =
 highlightButton.setText("🖍️");
 highlightButton.setTextSize(15);
 highlightButton.setAllCaps(false);
-highlightButton.setTextColor(darkText);
+highlightButton.setTextColor(selectedTextColor);
 highlightButton.setBackgroundColor(
         Color.TRANSPARENT
 );
@@ -6408,7 +6408,7 @@ verseLayout.addView(actionRow);
 
 
 
-            content.addView(verseLayout);
+            readingSurface.addView(verseLayout);
         }
 
     } catch (Exception e) {
@@ -6422,10 +6422,10 @@ verseLayout.addView(actionRow);
                 + e.getMessage()
 );
         error.setTextSize(18);
-        error.setTextColor(darkText);
+        error.setTextColor(selectedTextColor);
         error.setPadding(5, 10, 5, 20);
 
-        content.addView(error);
+        readingSurface.addView(error);
     }
         }
     int getChapterCount(String book) {
