@@ -6011,6 +6011,10 @@ String savedTextMode =
         textPrefs.getString("textMode", "Light");
 
 boolean darkReadingMode = savedTextMode.equals("Dark");
+        int selectedTextColor =
+        darkReadingMode
+                ? Color.WHITE
+                : Color.BLACK;
 
 readingSurface.setBackgroundColor(
         darkReadingMode ? Color.BLACK : Color.WHITE
@@ -6075,7 +6079,7 @@ audioPlayer.setVisibility(View.GONE);
 // Loading message
 TextView audioLoading = new TextView(this);
 audioLoading.setText("Loading audio...");
-audioLoading.setTextColor(Color.WHITE);
+audioLoading.setTextColor(selectedTextColor);
 audioLoading.setTextSize(15);
 audioLoading.setGravity(Gravity.CENTER);
 audioLoading.setVisibility(View.GONE);
@@ -6187,22 +6191,9 @@ bibleFolder + book + ".json"
             verseLayout.setOrientation(
                     LinearLayout.VERTICAL
             );
-            android.content.SharedPreferences textPrefs =
-        getSharedPreferences(
-                "TextAppearancePrefs",
-                MODE_PRIVATE
-        );
-
-int savedTextSize =
+            
+        int savedTextSize =
         textPrefs.getInt("textSize", 18);
-
-String savedTextMode =
-        textPrefs.getString("textMode", "Light");
-
-int selectedTextColor =
-        savedTextMode.equals("Dark")
-                ? android.graphics.Color.WHITE
-                : android.graphics.Color.BLACK;
 
             TextView verse = new TextView(this);
 
