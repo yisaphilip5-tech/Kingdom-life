@@ -494,32 +494,69 @@ private void addControl(
         saveMusic();
         refreshSongList();
     }
+    private String getAudioDisplayName(Uri uri) {
+
+    String name = null;
+    android.database.Cursor cursor = null;
+
+    try {
+        cursor = getContentResolver().query(
+                uri,
+                new String[]{
+                        android.provider.OpenableColumns.DISPLAY_NAME
+                },
+                null,
+                null,
+                null
+        );
+
+        if (cursor != null && cursor.moveToFirst()) {
+
+            int index = cursor.getColumnIndex(
+                    android.provider.OpenableColumns.DISPLAY_NAME
+            );
+
+            if (index >= 0) {
+                name = cursor.getString(index);
+            }
+        }
+
+    } catch (Exception ignored) {
+
+    } finally {
+
+        if (cursor != null) {
+            cursor.close();
+        }
+    }
+
+    if (name == null || name.trim().isEmpty()) {
+        name = uri.getLastPathSegment();
+    }
+
+    if (name == null || name.trim().isEmpty()) {
+        name = "Untitled Audio";
+    }
+
+    return name;
+    }
 
     private void addSong(Uri uri) {
 
-        try {
+    try {
+        getContentResolver().takePersistableUriPermission(
+                uri,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION
+        );
+    } catch (SecurityException ignored) {
+    }
 
-            getContentResolver().takePersistableUriPermission(
-                    uri,
-                    Intent.FLAG_GRANT_READ_URI_PERMISSION
-            );
+    if (songUris.contains(uri)) {
+        return;
+    }
 
-        } catch (SecurityException ignored) {
-        }
-
-        if (songUris.contains(uri)) {
-            return;
-        }
-
-        songUris.add(uri);
-
-        String name = uri.getLastPathSegment();
-
-        if (name == null || name.trim().isEmpty()) {
-            name = "Audio " + songUris.size();
-        }
-
-        songNames.add(name);
+    songUris.add(uri);
+    songNames.add(getAudioDisplayName(uri));
     }
 
     private void refreshSongList() {
@@ -803,8 +840,13 @@ String savedNames = prefs.getString(NAMES_KEY, "");
 
                 if (!uris[i].isEmpty()) {
 
-                    songUris.add(Uri.parse(uris[i]));
-                    songNames.add(names[i]);
+                    Uri uri = Uri.parse(uris[i]);
+
+songUris.add(uri);
+
+String actualName = getAudioDisplayName(uri);
+
+songNames.add(actualName);
                 }
             }
         }
