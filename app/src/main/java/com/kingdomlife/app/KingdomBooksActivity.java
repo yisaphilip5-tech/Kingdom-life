@@ -929,10 +929,54 @@ private void addBookmarkButtons(
 
     row.addView(removeButton);
 }
+    private LinearLayout createReadingSurface() {
+
+    android.content.SharedPreferences textPrefs =
+            getSharedPreferences(
+                    "TextAppearancePrefs",
+                    MODE_PRIVATE
+            );
+
+    boolean darkMode = textPrefs.getString(
+            "textMode",
+            "Light"
+    ).equals("Dark");
+
+    LinearLayout surface = new LinearLayout(this);
+    surface.setOrientation(LinearLayout.VERTICAL);
+
+    GradientDrawable background = new GradientDrawable();
+    background.setColor(
+            darkMode ? Color.BLACK : Color.WHITE
+    );
+    background.setCornerRadius(dp(16));
+
+    surface.setBackground(background);
+
+    surface.setPadding(
+            dp(16),
+            dp(16),
+            dp(16),
+            dp(16)
+    );
+
+    LinearLayout.LayoutParams params =
+            new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+
+    params.bottomMargin = dp(20);
+
+    content.addView(surface, params);
+
+    return surface;
+    }
 private void showDescendantsOfGoodChapters() {
     content.removeAllViews();
 
     addBackButton();
+    
 
     TextView title = new TextView(this);
     title.setText("📖 Descendants of Good");
@@ -965,6 +1009,8 @@ private void showDescendantsOfGoodChapters() {
         );
     }
 }
+
+  
 private void showDescendantsOfGoodChapter(int chapterIndex) {
     showDescendantsOfGoodChapter(chapterIndex, -1);
 }
@@ -1009,6 +1055,8 @@ private void showDescendantsOfGoodChapter(
 
     addBackButton();
 
+    LinearLayout readingSurface = createReadingSurface();
+
     android.content.SharedPreferences textPrefs =
             getSharedPreferences(
                     "TextAppearancePrefs",
@@ -1030,14 +1078,14 @@ private void showDescendantsOfGoodChapter(
     chapterTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
     chapterTitle.setTextColor(selectedTextColor);
     chapterTitle.setPadding(0, dp(15), 0, dp(10));
-    content.addView(chapterTitle);
+    readingSurface.addView(chapterTitle);
 
     TextView chapterSubtitle = new TextView(this);
     chapterSubtitle.setText(chapter.subtitle);
     chapterSubtitle.setTextSize(Math.max(12, savedTextSize - 2));
     chapterSubtitle.setTextColor(selectedTextColor);
     chapterSubtitle.setPadding(0, 0, 0, dp(20));
-    content.addView(chapterSubtitle);
+    readingSurface.addView(chapterSubtitle);
 
     TextView pageText = new TextView(this);
     pageText.setTextSize(savedTextSize);
@@ -1046,7 +1094,7 @@ private void showDescendantsOfGoodChapter(
     pageText.setPadding(0, dp(10), 0, dp(20));
     pageText.setTextIsSelectable(true);
 
-    content.addView(
+    readingSurface.addView(
             pageText,
             new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
@@ -1090,7 +1138,7 @@ private void showDescendantsOfGoodChapter(
     bookmarkButton.setContentDescription("Bookmark this page");
 
     bookmarkRow.addView(bookmarkButton);
-    content.addView(bookmarkRow);
+    readingSurface.addView(bookmarkRow);
 
     bookmarkButton.setOnClickListener(v -> {
         android.content.SharedPreferences bookmarkPrefs =
@@ -1143,19 +1191,17 @@ private void showDescendantsOfGoodChapter(
             )
     );
 
-    content.addView(navigation);
+    readingSurface.addView(navigation);
 
     Runnable updatePage = () -> {
 
         pageText.setText(chapter.pages.get(currentPage[0]));
 
-        // Save reading position.
         storyPrefs.edit()
                 .putInt("lastChapter", chapterIndex)
                 .putInt("lastPage", currentPage[0])
                 .apply();
 
-        // Record visited page.
         android.content.SharedPreferences visitedPagesPrefs =
                 getSharedPreferences(
                         "DescendantsVisitedPages",
@@ -1169,7 +1215,6 @@ private void showDescendantsOfGoodChapter(
                 .putBoolean(pageKey, true)
                 .apply();
 
-        // Check whether every page in this chapter was visited.
         boolean chapterCompleted = true;
 
         for (int i = 0; i < chapter.pages.size(); i++) {
@@ -1203,7 +1248,6 @@ private void showDescendantsOfGoodChapter(
                     )
                     .apply();
 
-            // Check whether the entire book is complete.
             if (completedChapters.size() == chapters.size()) {
 
                 android.content.SharedPreferences readingPrefs =
@@ -1260,10 +1304,12 @@ private void showDescendantsOfGoodChapter(
 
     updatePage.run();
 }
+    
+        
 private void showSuccessBookChapters() {
     content.removeAllViews();
 
-    addBackButton();
+    addBackButtons();
 
     java.util.List<SuccessIsMyBirthrightLibrary.Chapter> chapters =
             SuccessIsMyBirthrightLibrary.getChapters();
@@ -1374,6 +1420,7 @@ private void showGodlyLifeChapter(
     }
 
     addBackButton();
+    LinearLayout readingSurface = createReadingSurface();
 
     android.content.SharedPreferences textPrefs =
             getSharedPreferences(
@@ -1688,6 +1735,7 @@ private void showSuccessBookChapter(
     }
 
     addBackButton();
+    LinearLayout readingSurface = createReadingSurface();
 
     android.content.SharedPreferences textPrefs =
             getSharedPreferences(
