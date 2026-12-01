@@ -1443,7 +1443,7 @@ private void showGodlyLifeChapter(
     chapterTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
     chapterTitle.setTextColor(selectedTextColor);
     chapterTitle.setPadding(0, dp(15), 0, dp(10));
-    content.addView(chapterTitle);
+    readingSurface.addView(chapterTitle);
 
     TextView chapterSubtitle = new TextView(this);
     chapterSubtitle.setText(chapter.subtitle);
@@ -1452,7 +1452,7 @@ private void showGodlyLifeChapter(
     );
     chapterSubtitle.setTextColor(selectedTextColor);
     chapterSubtitle.setPadding(0, 0, 0, dp(20));
-    content.addView(chapterSubtitle);
+    readingSurface.addView(chapterSubtitle);
 
     TextView pageText = new TextView(this);
     pageText.setTextSize(savedTextSize);
@@ -1461,14 +1461,13 @@ private void showGodlyLifeChapter(
     pageText.setPadding(0, dp(10), 0, dp(20));
     pageText.setTextIsSelectable(true);
 
-    content.addView(
-            pageText,
-            new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-    );
-
+    readingSurface.addView(
+        pageText,
+        new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+);
     final int[] currentPage = {0};
 
     android.content.SharedPreferences bookPrefs =
@@ -1505,7 +1504,7 @@ private void showGodlyLifeChapter(
     bookmarkButton.setContentDescription("Bookmark this page");
 
     bookmarkRow.addView(bookmarkButton);
-    content.addView(bookmarkRow);
+    readingSurface.addView(bookmarkRow);
 
     bookmarkButton.setOnClickListener(v -> {
         String key = chapterIndex + "_" + currentPage[0];
@@ -1555,7 +1554,7 @@ private void showGodlyLifeChapter(
             )
     );
 
-    content.addView(navigation);
+    readingSurface.addView(navigation);
 
     Runnable updatePage = () -> {
 
@@ -1758,7 +1757,7 @@ private void showSuccessBookChapter(
     chapterTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
     chapterTitle.setTextColor(selectedTextColor);
     chapterTitle.setPadding(0, dp(15), 0, dp(10));
-    content.addView(chapterTitle);
+    readingSurface.addView(chapterTitle);
 
     TextView chapterSubtitle = new TextView(this);
     chapterSubtitle.setText(chapter.subtitle);
@@ -1767,7 +1766,7 @@ private void showSuccessBookChapter(
     );
     chapterSubtitle.setTextColor(selectedTextColor);
     chapterSubtitle.setPadding(0, 0, 0, dp(20));
-    content.addView(chapterSubtitle);
+    readingSurface.addView(chapterSubtitle);
 
     TextView pageText = new TextView(this);
     pageText.setTextSize(savedTextSize);
@@ -1776,13 +1775,13 @@ private void showSuccessBookChapter(
     pageText.setPadding(0, dp(10), 0, dp(20));
     pageText.setTextIsSelectable(true);
 
-    content.addView(
-            pageText,
-            new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-    );
+    readingSurface.addView(
+        pageText,
+        new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+);
 
     final int[] currentPage = {0};
 
@@ -1820,8 +1819,7 @@ private void showSuccessBookChapter(
     bookmarkButton.setContentDescription("Bookmark this page");
 
     bookmarkRow.addView(bookmarkButton);
-    content.addView(bookmarkRow);
-
+    readingSurface.addView(bookmarkRow);
     bookmarkButton.setOnClickListener(v -> {
         String key = chapterIndex + "_" + currentPage[0];
 
@@ -1870,7 +1868,7 @@ private void showSuccessBookChapter(
             )
     );
 
-    content.addView(navigation);
+    readingSurface.addView(navigation);
 
     Runnable updatePage = () -> {
 
