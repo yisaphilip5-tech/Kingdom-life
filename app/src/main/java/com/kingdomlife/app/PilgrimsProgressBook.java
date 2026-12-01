@@ -286,7 +286,21 @@ backParams.gravity = Gravity.LEFT;
 content.addView(backButton, backParams);
 
     bookView = new WebView(activity);
-    bookView.setBackgroundColor(Color.WHITE);
+
+android.content.SharedPreferences appearancePrefs =
+        activity.getSharedPreferences(
+                "TextAppearancePrefs",
+                Activity.MODE_PRIVATE
+        );
+
+boolean darkMode = appearancePrefs.getString(
+        "textMode",
+        "Light"
+).equals("Dark");
+
+bookView.setBackgroundColor(
+        darkMode ? Color.BLACK : Color.WHITE
+);
 
     WebSettings settings = bookView.getSettings();
     settings.setJavaScriptEnabled(true);
@@ -546,10 +560,13 @@ private static void loadReaderHtml() {
         String readerTextMode =
                 appearancePrefs.getString("textMode", "Light");
 
-        String readerTextColor =
-                readerTextMode.equals("Dark")
-                        ? "#222222" : "#444444";
+        boolean darkMode = readerTextMode.equals("Dark");
 
+String readerBackgroundColor =
+        darkMode ? "#000000" : "#FFFFFF";
+
+String readerTextColor =
+        darkMode ? "#FFFFFF" : "#000000";
         String chapterJson = chapters.toString();
 
         String html =
@@ -557,8 +574,8 @@ private static void loadReaderHtml() {
                 "<meta name='viewport' content='width=device-width, initial-scale=1'>" +
                 "<style>" +
                 "*{box-sizing:border-box;}" +
-                "html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#fff;}" +
-                "#viewport{width:100%;height:100%;min-height:100vh;padding:14px;overflow:hidden;}" +
+                "html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:" + readerBackgroundColor + ";}" +
+                "#viewport{width:100%;height:100%;min-height:100vh;padding:14px;overflow:hidden;background:" + readerBackgroundColor + ";}" +
                 "#page{width:100%;height:100%;overflow:hidden;" +
                 "font-family:Georgia,serif;font-size:" + readerTextSize +
                 "px;line-height:1.5;color:" + readerTextColor + ";}" +
