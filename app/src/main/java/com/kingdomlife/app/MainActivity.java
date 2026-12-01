@@ -6381,7 +6381,7 @@ if (verseNumber.equals("1")) {
     speakerButton.setText("🔊");
     speakerButton.setTextSize(15);
     speakerButton.setAllCaps(false);
-    speakerButton.setTextColor(darkText);
+    speakerButton.setTextColor(selectedTextColor);
     speakerButton.setBackgroundColor(Color.TRANSPARENT);
     speakerButton.setPadding(0, 0, 0, 0);
 
