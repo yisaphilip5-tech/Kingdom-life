@@ -1309,7 +1309,7 @@ private void showDescendantsOfGoodChapter(
 private void showSuccessBookChapters() {
     content.removeAllViews();
 
-    addBackButtons();
+    addBackButton();
 
     java.util.List<SuccessIsMyBirthrightLibrary.Chapter> chapters =
             SuccessIsMyBirthrightLibrary.getChapters();
