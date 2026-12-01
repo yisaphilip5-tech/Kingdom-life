@@ -82,24 +82,47 @@ String receivedUri = intent.getStringExtra(
 
 if (receivedUri != null && !receivedUri.trim().isEmpty()) {
 
-    if (currentSermon == null
+    Uri playingUri = Uri.parse(receivedUri);
+
+    SermonItem matchedSermon = null;
+
+    for (SermonItem sermon : sermons) {
+
+        if (sermon.audioUri != null
+                && sermon.audioUri.equals(playingUri)) {
+
+            matchedSermon = sermon;
+            break;
+        }
+    }
+
+    if (matchedSermon != null) {
+
+        currentSermon = matchedSermon;
+
+    } else if (currentSermon == null
             || currentSermon.audioUri == null
             || !receivedUri.equals(
                     currentSermon.audioUri.toString()
             )) {
 
+        String title = receivedTitle;
+
+        if (title == null || title.trim().isEmpty()) {
+            title = getAudioDisplayName(playingUri);
+        }
+
         currentSermon = new SermonItem(
-                receivedTitle != null
-                        ? receivedTitle
-                        : "Now Playing",
-                "Unknown speaker",
-                "Unknown ministry",
+                title,
+                "Speaker not specified",
+                "Ministry not specified",
                 "Audio sermon",
                 "Local audio",
-                Uri.parse(receivedUri)
+                playingUri
         );
     }
 }
+
         if (content != null
         && currentSermon != null
         && sermonSeekBar == null) {
@@ -877,7 +900,11 @@ private void saveFavourites() {
                     savedSermons.getJSONObject(i);
 
             String title = item.getString("title");
-            Uri audioUri = Uri.parse(item.getString("uri"));
+Uri audioUri = Uri.parse(item.getString("uri"));
+
+if (isGenericAudioName(title, audioUri)) {
+    title = getAudioDisplayName(audioUri);
+}
             try {
     getContentResolver().takePersistableUriPermission(
             audioUri,
@@ -1018,7 +1045,72 @@ private void loadFavourites() {
                 PICK_AUDIO_REQUEST
         );
     }
+private String getAudioDisplayName(Uri uri) {
 
+    String name = null;
+    android.database.Cursor cursor = null;
+
+    try {
+        cursor = getContentResolver().query(
+                uri,
+                new String[]{
+                        android.provider.OpenableColumns.DISPLAY_NAME
+                },
+                null,
+                null,
+                null
+        );
+
+        if (cursor != null && cursor.moveToFirst()) {
+
+            int index = cursor.getColumnIndex(
+                    android.provider.OpenableColumns.DISPLAY_NAME
+            );
+
+            if (index >= 0) {
+                name = cursor.getString(index);
+            }
+        }
+
+    } catch (Exception ignored) {
+
+    } finally {
+
+        if (cursor != null) {
+            cursor.close();
+        }
+    }
+
+    if (name == null || name.trim().isEmpty()) {
+        name = uri.getLastPathSegment();
+    }
+
+    if (name == null || name.trim().isEmpty()) {
+        name = "Untitled Audio";
+    }
+
+    return name;
+}
+
+private boolean isGenericAudioName(String title, Uri uri) {
+
+    if (title == null || title.trim().isEmpty()) {
+        return true;
+    }
+
+    String name = title.trim();
+
+    if (name.equalsIgnoreCase("Offline Sermon")
+            || name.equalsIgnoreCase("Audio sermon")
+            || name.matches("(?i)Audio\\s*\\d+")
+            || name.matches("\\d+")) {
+        return true;
+    }
+
+    String uriName = uri.getLastPathSegment();
+
+    return uriName != null && name.equals(uriName);
+        }
     @Override
     protected void onActivityResult(
             int requestCode,
@@ -1053,16 +1145,7 @@ private void loadFavourites() {
                     // persistent URI permissions.
                 }
 
-                String fileName = "Offline Sermon";
-
-                if (data.getData() != null) {
-
-                    String path = audioUri.getLastPathSegment();
-
-                    if (path != null && !path.isEmpty()) {
-                        fileName = path;
-                    }
-                }
+                String fileName = getAudioDisplayName(audioUri);
 
                 SermonItem newSermon = new SermonItem(
         fileName,
@@ -1379,14 +1462,28 @@ private void loadCurrentSermon() {
 
     Uri audioUri = Uri.parse(uriText);
 
-    currentSermon = new SermonItem(
-            title,
-            "Previously selected sermon",
-            "Kingdom Life",
-            "Other",
-            "Offline",
-            audioUri
-    );
+for (SermonItem sermon : sermons) {
+
+    if (sermon.audioUri != null
+            && sermon.audioUri.equals(audioUri)) {
+
+        currentSermon = sermon;
+        return;
+    }
+}
+
+if (isGenericAudioName(title, audioUri)) {
+    title = getAudioDisplayName(audioUri);
+}
+
+currentSermon = new SermonItem(
+        title,
+        "Speaker not specified",
+        "Ministry not specified",
+        "Other",
+        "Offline",
+        audioUri
+);
 }
     
 private int loadLastSermonPosition() {
