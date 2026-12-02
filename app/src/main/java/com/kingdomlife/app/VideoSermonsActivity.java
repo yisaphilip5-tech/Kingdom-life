@@ -12,6 +12,8 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.content.SharedPreferences;
+import java.util.Calendar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -36,7 +38,37 @@ public class VideoSermonsActivity extends Activity {
         scrollView.addView(content);
         setContentView(scrollView);
 
-        showVideoSermonCategories();
+applyKingdomBackground();
+
+showVideoSermonCategories();
+    }
+    private void applyKingdomBackground() {
+
+    SharedPreferences prefs = getSharedPreferences(
+            "KingdomLifeDisplayPrefs",
+            MODE_PRIVATE
+    );
+
+    String mode = prefs.getString("displayMode", "AUTO");
+
+    boolean isNight;
+
+    if (mode.equals("NIGHT")) {
+        isNight = true;
+    } else if (mode.equals("DAY")) {
+        isNight = false;
+    } else {
+        int hour = Calendar.getInstance()
+                .get(Calendar.HOUR_OF_DAY);
+
+        isNight = hour < 6 || hour >= 18;
+    }
+
+    content.setBackgroundResource(
+            isNight
+                    ? R.drawable.kingdom_night_bg
+                    : R.drawable.kingdom_home_bg
+    );
     }
 
     private void showVideoSermonCategories() {
