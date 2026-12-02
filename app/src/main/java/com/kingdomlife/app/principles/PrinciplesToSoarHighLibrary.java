@@ -17,6 +17,15 @@ public final class PrinciplesToSoarHighLibrary {
             this.pages = pages;
         }
     }
+    
+public static Chapter getIntroduction() {
+    return new Chapter(
+            PrinciplesToSoarHighIntroduction.TITLE,
+            PrinciplesToSoarHighIntroduction.SUBTITLE,
+            PrinciplesToSoarHighIntroduction.PAGES
+    );
+}
+    
 
     public static List<Chapter> getChapters() {
         List<Chapter> chapters = new ArrayList<>();
