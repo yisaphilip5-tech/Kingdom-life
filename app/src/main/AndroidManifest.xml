@@ -52,6 +52,9 @@
         <activity
     android:name=".KingdomSermonsActivity"
     android:exported="false" />
+        <activity
+    android:name=".VideoSermonsActivity"
+    android:exported="false" />
 
         <service
             android:name=".KingdomMusicService"
