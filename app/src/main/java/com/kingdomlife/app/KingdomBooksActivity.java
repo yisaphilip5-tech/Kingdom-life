@@ -16,6 +16,7 @@ import android.widget.TextView;
 import com.kingdomlife.app.descendants.DescendantsOfGoodLibrary;
 import com.kingdomlife.app.success.SuccessIsMyBirthrightLibrary;
 import com.kingdomlife.app.godlylife.HowToLiveAGodlyLifeLibrary;
+import com.kingdomlife.app.principles.PrinciplesToSoarHighLibrary;
 public class KingdomBooksActivity extends Activity {
 
 private LinearLayout content;
@@ -206,22 +207,34 @@ public void showKingdomBooks() {
            v -> showDescendantsOfGoodChapters());
 
     // Second row
-    LinearLayout secondRow = createBooksRow();
-    
-    addBookCover(secondRow,
+LinearLayout secondRow = createBooksRow();
+
+addBookCover(
+        secondRow,
         R.drawable.success_is_my_birthright_cover,
         "Success Is My Birthright",
         "Christian living and success",
-        v -> showSuccessBookChapters());
+        v -> showSuccessBookChapters()
+);
 
-    addBookCover(
-        secondRow,
+// Third row
+LinearLayout thirdRow = createBooksRow();
+
+addBookCover(
+        thirdRow,
         R.drawable.how_to_live_a_godly_life_cover,
         "How to Live a Godly Life the Christ Way",
         "Faith, obedience, love and victory",
         v -> showGodlyLifeChapters()
 );
 
+addBookCover(
+        thirdRow,
+        R.drawable.principles_to_soar_high_cover,
+        "The Principles to Soar High",
+        "Seven Lessons from the Eagle",
+        v -> showPrinciplesToSoarHighSections()
+);
     // Spacing below the book covers
     View spacing = new View(this);
     content.addView(
