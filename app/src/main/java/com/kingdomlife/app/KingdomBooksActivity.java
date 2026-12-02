@@ -1023,6 +1023,364 @@ private void showDescendantsOfGoodChapters() {
     }
 }
 
+private void showPrinciplesToSoarHighSections() {
+
+    content.removeAllViews();
+
+    addBackButton();
+
+    TextView title = new TextView(this);
+    title.setText("📖 The Principles to Soar High");
+    title.setTextSize(24);
+    title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+    title.setTextColor(DARK_TEXT);
+    title.setPadding(0, dp(15), 0, dp(10));
+    content.addView(title);
+
+    TextView subtitle = new TextView(this);
+    subtitle.setText("Seven Lessons from the Eagle");
+    subtitle.setTextSize(16);
+    subtitle.setTextColor(DARK_TEXT);
+    subtitle.setPadding(0, 0, 0, dp(20));
+    content.addView(subtitle);
+
+    addCard(
+            " Introduction: The Desire to Rise",
+            "Begin the journey with the introduction.",
+            v -> showPrinciplesToSoarHighIntroduction()
+    );
+
+    java.util.List<PrinciplesToSoarHighLibrary.Chapter> chapters =
+            PrinciplesToSoarHighLibrary.getChapters();
+
+    for (int i = 0; i < chapters.size(); i++) {
+
+        final int chapterIndex = i;
+
+        PrinciplesToSoarHighLibrary.Chapter chapter =
+                chapters.get(i);
+
+        addCard(
+                "Chapter " + (i + 1) + ": " + chapter.title,
+                chapter.subtitle,
+                v -> showPrinciplesToSoarHighChapter(chapterIndex)
+        );
+    }
+}
+    
+private void showPrinciplesToSoarHighIntroduction() {
+    showPrinciplesToSoarHighReader(-1, -1);
+}
+
+private void showPrinciplesToSoarHighChapter(int chapterIndex) {
+    showPrinciplesToSoarHighReader(chapterIndex, -1);
+}
+
+private void showPrinciplesToSoarHighBookmarkedPage(
+        int chapterIndex, int pageIndex) {
+
+    getSharedPreferences(
+            "PrinciplesToSoarHighReadingProgress",
+            MODE_PRIVATE
+    ).edit()
+            .putInt("lastChapter", chapterIndex)
+            .putInt("lastPage", pageIndex)
+            .apply();
+
+    showPrinciplesToSoarHighReader(chapterIndex, pageIndex);
+}
+
+private void showPrinciplesToSoarHighReader(
+        int chapterIndex, int startingPage) {
+
+    content.removeAllViews();
+
+    PrinciplesToSoarHighLibrary.Chapter chapter;
+
+    if (chapterIndex == -1) {
+        chapter = PrinciplesToSoarHighLibrary.getIntroduction();
+    } else {
+
+        java.util.List<PrinciplesToSoarHighLibrary.Chapter> chapters =
+                PrinciplesToSoarHighLibrary.getChapters();
+
+        if (chapterIndex < 0 || chapterIndex >= chapters.size()) {
+            showPrinciplesToSoarHighSections();
+            return;
+        }
+
+        chapter = chapters.get(chapterIndex);
+    }
+
+    if (chapter.pages == null || chapter.pages.isEmpty()) {
+        showPrinciplesToSoarHighSections();
+        return;
+    }
+
+    addBackButton();
+
+    LinearLayout readingSurface = createReadingSurface();
+
+    android.content.SharedPreferences textPrefs =
+            getSharedPreferences(
+                    "TextAppearancePrefs",
+                    MODE_PRIVATE
+            );
+
+    int savedTextSize = textPrefs.getInt("textSize", 18);
+
+    String savedTextMode =
+            textPrefs.getString("textMode", "Light");
+
+    int selectedTextColor = savedTextMode.equals("Dark")
+            ? Color.WHITE
+            : Color.BLACK;
+
+    TextView chapterTitle = new TextView(this);
+    chapterTitle.setText(chapter.title);
+    chapterTitle.setTextSize(savedTextSize + 8);
+    chapterTitle.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+    chapterTitle.setTextColor(selectedTextColor);
+    chapterTitle.setPadding(0, dp(15), 0, dp(10));
+    readingSurface.addView(chapterTitle);
+
+    TextView chapterSubtitle = new TextView(this);
+    chapterSubtitle.setText(chapter.subtitle);
+    chapterSubtitle.setTextSize(
+            Math.max(12, savedTextSize - 2)
+    );
+    chapterSubtitle.setTextColor(selectedTextColor);
+    chapterSubtitle.setPadding(0, 0, 0, dp(20));
+    readingSurface.addView(chapterSubtitle);
+
+    TextView pageText = new TextView(this);
+    pageText.setTextSize(savedTextSize);
+    pageText.setTextColor(selectedTextColor);
+    pageText.setLineSpacing(dp(8), 1.0f);
+    pageText.setPadding(0, dp(10), 0, dp(20));
+    pageText.setTextIsSelectable(true);
+
+    readingSurface.addView(
+            pageText,
+            new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+    );
+
+    final int[] currentPage = {0};
+
+    android.content.SharedPreferences bookPrefs =
+            getSharedPreferences(
+                    "PrinciplesToSoarHighReadingProgress",
+                    MODE_PRIVATE
+            );
+
+    int savedChapter = bookPrefs.getInt("lastChapter", -1);
+    int savedPage = bookPrefs.getInt("lastPage", 0);
+
+    if (startingPage >= 0) {
+
+        currentPage[0] = Math.max(
+                0,
+                Math.min(startingPage, chapter.pages.size() - 1)
+        );
+
+    } else if (savedChapter == chapterIndex) {
+
+        currentPage[0] = Math.max(
+                0,
+                Math.min(savedPage, chapter.pages.size() - 1)
+        );
+    }
+
+    // Bookmark button.
+    LinearLayout bookmarkRow = new LinearLayout(this);
+    bookmarkRow.setOrientation(LinearLayout.HORIZONTAL);
+
+    TextView bookmarkButton = new TextView(this);
+    bookmarkButton.setText("🔖");
+    bookmarkButton.setTextSize(28);
+    bookmarkButton.setPadding(
+            dp(8), dp(8), dp(8), dp(8)
+    );
+    bookmarkButton.setContentDescription("Bookmark this page");
+
+    bookmarkRow.addView(bookmarkButton);
+    readingSurface.addView(bookmarkRow);
+
+    bookmarkButton.setOnClickListener(v -> {
+
+        String key = chapterIndex + "_" + currentPage[0];
+
+        getSharedPreferences(
+                "PrinciplesToSoarHighBookmarks",
+                MODE_PRIVATE
+        ).edit()
+                .putBoolean(key, true)
+                .apply();
+
+        android.widget.Toast.makeText(
+                this,
+                "Page bookmarked!",
+                android.widget.Toast.LENGTH_SHORT
+        ).show();
+    });
+
+    // Page navigation.
+    LinearLayout navigation = new LinearLayout(this);
+    navigation.setOrientation(LinearLayout.HORIZONTAL);
+    navigation.setGravity(Gravity.CENTER);
+
+    android.widget.Button previousButton =
+            new android.widget.Button(this);
+    previousButton.setText("← Previous");
+
+    android.widget.Button nextButton =
+            new android.widget.Button(this);
+    nextButton.setText("Next →");
+
+    navigation.addView(
+            previousButton,
+            new LinearLayout.LayoutParams(
+                    0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    1
+            )
+    );
+
+    navigation.addView(
+            nextButton,
+            new LinearLayout.LayoutParams(
+                    0,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    1
+            )
+    );
+
+    readingSurface.addView(navigation);
+
+    Runnable updatePage = () -> {
+
+        pageText.setText(chapter.pages.get(currentPage[0]));
+
+        // Save reading position.
+        bookPrefs.edit()
+                .putInt("lastChapter", chapterIndex)
+                .putInt("lastPage", currentPage[0])
+                .apply();
+
+        // Record visited pages.
+        android.content.SharedPreferences visitedPrefs =
+                getSharedPreferences(
+                        "PrinciplesToSoarHighVisitedPages",
+                        MODE_PRIVATE
+                );
+
+        String pageKey = chapterIndex + "_" + currentPage[0];
+
+        visitedPrefs.edit()
+                .putBoolean(pageKey, true)
+                .apply();
+
+        // Check chapter completion.
+        if (chapterIndex >= 0) {
+
+            boolean chapterCompleted = true;
+
+            for (int i = 0; i < chapter.pages.size(); i++) {
+
+                if (!visitedPrefs.getBoolean(
+                        chapterIndex + "_" + i,
+                        false
+                )) {
+                    chapterCompleted = false;
+                    break;
+                }
+            }
+
+            if (chapterCompleted) {
+
+                java.util.Set<String> completedChapters =
+                        new java.util.HashSet<>(
+                                visitedPrefs.getStringSet(
+                                        "completedChapters",
+                                        java.util.Collections.emptySet()
+                                )
+                        );
+
+                completedChapters.add(
+                        String.valueOf(chapterIndex)
+                );
+
+                visitedPrefs.edit()
+                        .putStringSet(
+                                "completedChapters",
+                                completedChapters
+                        )
+                        .apply();
+
+                // Mark the book as completed after all seven chapters.
+                if (completedChapters.size() == 7) {
+
+                    android.content.SharedPreferences readingPrefs =
+                            getSharedPreferences(
+                                    "BibleReadingPrefs",
+                                    MODE_PRIVATE
+                            );
+
+                    java.util.Set<String> completedStoryBooks =
+                            new java.util.HashSet<>(
+                                    readingPrefs.getStringSet(
+                                            "completedStoryBooks",
+                                            java.util.Collections.emptySet()
+                                    )
+                            );
+
+                    if (completedStoryBooks.add(
+                            "The Principles to Soar High")) {
+
+                        readingPrefs.edit()
+                                .putStringSet(
+                                        "completedStoryBooks",
+                                        completedStoryBooks
+                                )
+                                .putInt(
+                                        "storyBooksRead",
+                                        completedStoryBooks.size()
+                                )
+                                .apply();
+                    }
+                }
+            }
+        }
+
+        previousButton.setEnabled(currentPage[0] > 0);
+
+        nextButton.setEnabled(
+                currentPage[0] < chapter.pages.size() - 1
+        );
+    };
+
+    previousButton.setOnClickListener(v -> {
+
+        if (currentPage[0] > 0) {
+            currentPage[0]--;
+            updatePage.run();
+        }
+    });
+
+    nextButton.setOnClickListener(v -> {
+
+        if (currentPage[0] < chapter.pages.size() - 1) {
+            currentPage[0]++;
+            updatePage.run();
+        }
+    });
+
+    updatePage.run();
+        }
+            
   
 private void showDescendantsOfGoodChapter(int chapterIndex) {
     showDescendantsOfGoodChapter(chapterIndex, -1);
