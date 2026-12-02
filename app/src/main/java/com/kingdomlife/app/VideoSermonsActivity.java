@@ -15,6 +15,7 @@ import android.widget.LinearLayout;
 import android.content.SharedPreferences;
 import java.util.Calendar;
 import android.widget.ScrollView;
+import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.HorizontalScrollView;
 import android.widget.TextView;
@@ -183,14 +184,123 @@ showVideoSermonCategories();
 
     content.addView(title);
 
-    TextView message = new TextView(this);
-    message.setText(
-            "Featured teachings from our five selected preachers will appear here."
-    );
-    message.setTextSize(15);
-    message.setTextColor(DARK_TEXT);
+        if (topic.equals("Faith")) {
 
-    content.addView(message);
+        addTeachingCard(
+                "The Faith That Works",
+                "Apostle Joshua Selman",
+                "q1nyhddr2k0"
+        );
+
+        addTeachingCard(
+                "Living in Faith",
+                "Apostle Michael Orokpo",
+                "A5j4yuTj4OE"
+        );
+
+        addTeachingCard(
+                "Faith is a Risk. But It's a Risk Worth Taking",
+                "Apostle Arome Osayi",
+                "Ng3NyG3j4HE"
+        );
+
+    } else {
+
+        TextView message = new TextView(this);
+        message.setText(
+                "Featured teachings for this topic will appear here."
+        );
+        message.setTextSize(15);
+        message.setTextColor(Color.WHITE);
+
+        content.addView(message);
+        }
+    }
+    private void addTeachingCard(
+        String teachingTitle,
+        String preacher,
+        String videoId
+) {
+
+    LinearLayout card = new LinearLayout(this);
+    card.setOrientation(LinearLayout.VERTICAL);
+    card.setPadding(dp(12), dp(12), dp(12), dp(12));
+
+    GradientDrawable background = new GradientDrawable();
+    background.setColor(Color.WHITE);
+    background.setCornerRadius(dp(18));
+    background.setStroke(dp(2), GOLD);
+
+    card.setBackground(background);
+    card.setElevation(dp(5));
+
+    WebView thumbnail = new WebView(this);
+    thumbnail.setBackgroundColor(Color.WHITE);
+
+    String html =
+            "<html><body style='margin:0;padding:0;'>"
+            + "<img src='https://img.youtube.com/vi/"
+            + videoId
+            + "/hqdefault.jpg' "
+            + "style='width:100%;height:100%;object-fit:cover;'/>"
+            + "</body></html>";
+
+    thumbnail.loadDataWithBaseURL(
+            "https://img.youtube.com/",
+            html,
+            "text/html",
+            "UTF-8",
+            null
+    );
+
+    card.addView(
+            thumbnail,
+            new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    dp(190)
+            )
+    );
+
+    TextView title = new TextView(this);
+    title.setText(teachingTitle);
+    title.setTextSize(18);
+    title.setTextColor(PURPLE);
+    title.setTypeface(null, Typeface.BOLD);
+    title.setPadding(0, dp(12), 0, dp(5));
+
+    card.addView(title);
+
+    TextView preacherName = new TextView(this);
+    preacherName.setText(preacher);
+    preacherName.setTextSize(14);
+    preacherName.setTextColor(DARK_TEXT);
+
+    card.addView(preacherName);
+
+    TextView playButton = new TextView(this);
+    playButton.setText("▶  Watch Full Teaching");
+    playButton.setTextSize(14);
+    playButton.setTextColor(PURPLE);
+    playButton.setTypeface(null, Typeface.BOLD);
+    playButton.setPadding(0, dp(12), 0, dp(5));
+
+    card.addView(playButton);
+
+    card.setOnClickListener(v ->
+            openYouTube(
+                    "https://www.youtube.com/watch?v=" + videoId
+            )
+    );
+
+    LinearLayout.LayoutParams params =
+            new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+
+    params.setMargins(0, 0, 0, dp(18));
+
+    content.addView(card, params);
     }
 
     private void addCategory(
