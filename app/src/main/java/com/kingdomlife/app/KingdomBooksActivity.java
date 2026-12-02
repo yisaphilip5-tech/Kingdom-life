@@ -297,6 +297,12 @@ private void continueReading() {
                     "SuccessBirthrightReadingProgress",
                     MODE_PRIVATE
             );
+    android.content.SharedPreferences principlesPrefs =
+        getSharedPreferences(
+                "PrinciplesToSoarHighReadingProgress",
+                MODE_PRIVATE
+        );
+
 
     java.util.ArrayList<String> availableBooks =
             new java.util.ArrayList<>();
@@ -322,6 +328,15 @@ if (godlyLifePrefs.contains("lastChapter")) {
     availableBooks.add(
             "How to Live a Godly Life the Christ Way"
     );
+}
+    android.content.SharedPreferences principlesPrefs =
+        getSharedPreferences(
+                "PrinciplesToSoarHighReadingProgress",
+                MODE_PRIVATE
+        );
+
+if (principlesPrefs.contains("lastChapter")) {
+    availableBooks.add("The Principles to Soar High");
 }
 
     if (availableBooks.isEmpty()) {
@@ -395,8 +410,24 @@ private void openSavedBook(String bookName) {
 
     showGodlyLifeChapter(chapterIndex, pageIndex);
 
+} else if (bookName.equals("The Principles to Soar High")) {
+
+    android.content.SharedPreferences prefs =
+            getSharedPreferences(
+                    "PrinciplesToSoarHighReadingProgress",
+                    MODE_PRIVATE
+            );
+
+    int chapterIndex = prefs.getInt("lastChapter", -1);
+    int pageIndex = prefs.getInt("lastPage", 0);
+
+    showPrinciplesToSoarHighBookmarkedPage(
+            chapterIndex,
+            pageIndex
+    );
+
 } else {
-        showComingSoon(bookName);
+    showComingSoon(bookName);
     }
 }
 public void showKingdomLibrary() {
@@ -451,6 +482,12 @@ public void showKingdomLibrary() {
             "PilgrimsProgressReadingProgress",
             completedBooks
     );
+    addLibraryBook(
+        R.drawable.principles_to_soar_high_cover,
+        "The Principles to Soar High",
+        "PrinciplesToSoarHighReadingProgress",
+        completedBooks
+);
 }
 
 private void addLibraryBook(
@@ -531,6 +568,10 @@ private void addLibraryBook(
         "How to Live a Godly Life the Christ Way")) {
 
     showGodlyLifeChapters();
+
+} else if (bookName.equals("The Principles to Soar High")) {
+
+    showPrinciplesToSoarHighSections();
 
 } else {
     showComingSoon(bookName);
@@ -892,6 +933,121 @@ for (int i = 0; i < godlyLifeChapters.size(); i++) {
         }
     }
 }
+        // The Principles to Soar High bookmarks.
+    android.content.SharedPreferences principlesPrefs =
+            getSharedPreferences(
+                    "PrinciplesToSoarHighBookmarks",
+                    MODE_PRIVATE
+            );
+
+    // Introduction bookmarks.
+    PrinciplesToSoarHighLibrary.Chapter introduction =
+            PrinciplesToSoarHighLibrary.getIntroduction();
+
+    for (int pageIndex = 0;
+         pageIndex < introduction.pages.size();
+         pageIndex++) {
+
+        String key = "-1_" + pageIndex;
+
+        if (principlesPrefs.getBoolean(key, false)) {
+
+            foundBookmark = true;
+            final int savedPage = pageIndex;
+
+            LinearLayout row = createBookmarkRow();
+
+            android.widget.Button openButton =
+                    new android.widget.Button(this);
+
+            openButton.setText(
+                    "The Principles to Soar High — Introduction"
+                            + " • Page " + (pageIndex + 1)
+            );
+
+            openButton.setOnClickListener(v ->
+                    showPrinciplesToSoarHighBookmarkedPage(
+                            -1,
+                            savedPage
+                    )
+            );
+
+            android.widget.Button removeButton =
+                    new android.widget.Button(this);
+
+            removeButton.setText("Remove");
+
+            removeButton.setOnClickListener(v -> {
+                principlesPrefs.edit()
+                        .remove(key)
+                        .apply();
+
+                showKingdomBookmarks();
+            });
+
+            addBookmarkButtons(row, openButton, removeButton);
+        }
+    }
+
+    // Chapter bookmarks.
+    java.util.List<PrinciplesToSoarHighLibrary.Chapter>
+            principlesChapters =
+            PrinciplesToSoarHighLibrary.getChapters();
+
+    for (int i = 0; i < principlesChapters.size(); i++) {
+
+        final int chapterIndex = i;
+
+        PrinciplesToSoarHighLibrary.Chapter chapter =
+                principlesChapters.get(i);
+
+        for (int pageIndex = 0;
+             pageIndex < chapter.pages.size();
+             pageIndex++) {
+
+            String key = chapterIndex + "_" + pageIndex;
+
+            if (principlesPrefs.getBoolean(key, false)) {
+
+                foundBookmark = true;
+                final int savedPage = pageIndex;
+
+                LinearLayout row = createBookmarkRow();
+
+                android.widget.Button openButton =
+                        new android.widget.Button(this);
+
+                openButton.setText(
+                        "The Principles to Soar High — "
+                                + chapter.title
+                                + " • Page "
+                                + (pageIndex + 1)
+                );
+
+                openButton.setOnClickListener(v ->
+                        showPrinciplesToSoarHighBookmarkedPage(
+                                chapterIndex,
+                                savedPage
+                        )
+                );
+
+                android.widget.Button removeButton =
+                        new android.widget.Button(this);
+
+                removeButton.setText("Remove");
+
+                removeButton.setOnClickListener(v -> {
+                    principlesPrefs.edit()
+                            .remove(key)
+                            .apply();
+
+                    showKingdomBookmarks();
+                });
+
+                addBookmarkButtons(row, openButton, removeButton);
+            }
+        }
+    }
 
     if (!foundBookmark) {
         TextView emptyMessage = new TextView(this);
