@@ -1,0 +1,172 @@
+
+package com.kingdomlife.app;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+public class VideoSermonsActivity extends Activity {
+
+    private LinearLayout content;
+
+    private final int PURPLE = Color.rgb(45, 30, 75);
+    private final int GOLD = Color.rgb(184, 134, 11);
+    private final int DARK_TEXT = Color.rgb(35, 30, 45);
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        ScrollView scrollView = new ScrollView(this);
+
+        content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(20), dp(15), dp(20), dp(25));
+
+        scrollView.addView(content);
+        setContentView(scrollView);
+
+        showVideoSermonCategories();
+    }
+
+    private void showVideoSermonCategories() {
+
+        content.removeAllViews();
+
+        ImageButton backButton = new ImageButton(this);
+        backButton.setImageResource(
+                android.R.drawable.ic_media_previous
+        );
+        backButton.setBackgroundColor(Color.TRANSPARENT);
+        backButton.setContentDescription("Back");
+        backButton.setOnClickListener(v -> finish());
+
+        content.addView(backButton,
+                new LinearLayout.LayoutParams(dp(60), dp(60)));
+
+        TextView title = new TextView(this);
+        title.setText("Video Sermons");
+        title.setTextSize(27);
+        title.setTextColor(PURPLE);
+        title.setTypeface(null, Typeface.BOLD);
+        title.setGravity(Gravity.CENTER);
+        title.setPadding(0, dp(20), 0, dp(10));
+        content.addView(title);
+
+        TextView subtitle = new TextView(this);
+        subtitle.setText(
+                "Explore video teachings from ministries and preachers."
+        );
+        subtitle.setTextSize(15);
+        subtitle.setTextColor(DARK_TEXT);
+        subtitle.setGravity(Gravity.CENTER);
+        subtitle.setPadding(dp(10), 0, dp(10), dp(30));
+        content.addView(subtitle);
+
+        addCategory(
+                "Koinonia Global",
+                "Apostle Joshua Selman",
+                "https://www.youtube.com/@koinoniaglobal"
+        );
+
+        addCategory(
+                "Apostle Michael Orokpo",
+                "Video teachings and sermons",
+                "https://www.youtube.com/@ApostleOrokpoMichael"
+        );
+
+        addCategory(
+                "Pastor Jerry Eze",
+                "Video sermons and teachings",
+                "https://www.youtube.com/@PastorJerryEze"
+        );
+
+        addCategory(
+                "Apostle Arome Osayi",
+                "Video teachings and sermons",
+                "https://www.youtube.com/@apostlearomeosayi"
+        );
+
+        addCategory(
+                "Bishop David Oyedepo",
+                "Living Faith Church Worldwide",
+                "https://www.youtube.com/@lfcww"
+        );
+    }
+
+    private void addCategory(
+            String heading,
+            String description,
+            String url
+    ) {
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(20), dp(20), dp(20), dp(20));
+
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(Color.WHITE);
+        background.setCornerRadius(dp(20));
+        background.setStroke(dp(2), GOLD);
+
+        card.setBackground(background);
+        card.setElevation(dp(5));
+
+        TextView title = new TextView(this);
+        title.setText(heading);
+        title.setTextSize(19);
+        title.setTextColor(PURPLE);
+        title.setTypeface(null, Typeface.BOLD);
+        card.addView(title);
+
+        TextView detail = new TextView(this);
+        detail.setText(description);
+        detail.setTextSize(14);
+        detail.setTextColor(DARK_TEXT);
+        detail.setPadding(0, dp(8), 0, dp(10));
+        card.addView(detail);
+
+        TextView button = new TextView(this);
+        button.setText("▶  Open YouTube Channel");
+        button.setTextSize(14);
+        button.setTextColor(PURPLE);
+        button.setTypeface(null, Typeface.BOLD);
+        card.addView(button);
+
+        card.setOnClickListener(v -> openYouTube(url));
+
+        LinearLayout.LayoutParams params =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+
+        params.setMargins(0, 0, 0, dp(18));
+        content.addView(card, params);
+    }
+
+    private void openYouTube(String url) {
+
+        Intent intent = new Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse(url)
+        );
+
+        startActivity(intent);
+    }
+
+    private int dp(int value) {
+        return (int) (value * getResources()
+                .getDisplayMetrics().density + 0.5f);
+    }
+  }
