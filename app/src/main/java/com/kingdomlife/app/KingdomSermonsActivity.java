@@ -149,6 +149,16 @@ content.addView(
                         )
                 )
         );
+                addChoiceCard(
+                "▶  Video Sermons",
+                "Watch teachings from trusted ministries and preachers.",
+                v -> startActivity(
+                        new Intent(
+                                KingdomSermonsActivity.this,
+                                VideoSermonsActivity.class
+                        )
+                )
+        );
     }
 
     private void addChoiceCard(
