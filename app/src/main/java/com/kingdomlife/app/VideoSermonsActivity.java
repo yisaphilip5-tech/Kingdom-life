@@ -15,6 +15,8 @@ import android.widget.LinearLayout;
 import android.content.SharedPreferences;
 import java.util.Calendar;
 import android.widget.ScrollView;
+import android.widget.Button;
+import android.widget.HorizontalScrollView;
 import android.widget.TextView;
 
 public class VideoSermonsActivity extends Activity {
@@ -24,6 +26,16 @@ public class VideoSermonsActivity extends Activity {
     private final int PURPLE = Color.rgb(45, 30, 75);
     private final int GOLD = Color.rgb(184, 134, 11);
     private final int DARK_TEXT = Color.rgb(35, 30, 45);
+        private final String[] topics = {
+            "Faith",
+            "Prayer and Intercession",
+            "The Holy Spirit",
+            "Spiritual Growth",
+            "Purpose and Destiny",
+            "The Word of God",
+            "Kingdom Principles",
+            "Worship"
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -105,35 +117,80 @@ showVideoSermonCategories();
         subtitle.setPadding(dp(10), 0, dp(10), dp(30));
         content.addView(subtitle);
 
-        addCategory(
-                "Koinonia Global",
-                "Apostle Joshua Selman",
-                "https://www.youtube.com/@koinoniaglobal"
-        );
+                HorizontalScrollView categoryScroll =
+                new HorizontalScrollView(this);
 
-        addCategory(
-                "Apostle Michael Orokpo",
-                "Video teachings and sermons",
-                "https://www.youtube.com/@ApostleOrokpoMichael"
-        );
+        categoryScroll.setHorizontalScrollBarEnabled(false);
 
-        addCategory(
-                "Pastor Jerry Eze",
-                "Video sermons and teachings",
-                "https://www.youtube.com/@PastorJerryEze"
-        );
+        LinearLayout categoryRow = new LinearLayout(this);
+        categoryRow.setOrientation(LinearLayout.HORIZONTAL);
+        categoryRow.setPadding(0, dp(10), 0, dp(20));
 
-        addCategory(
-                "Apostle Arome Osayi",
-                "Video teachings and sermons",
-                "https://www.youtube.com/@apostlearomeosayi"
-        );
+        for (String topic : topics) {
 
-        addCategory(
-                "Bishop David Oyedepo",
-                "Living Faith Church Worldwide",
-                "https://www.youtube.com/@lfcww"
-        );
+            Button categoryButton = new Button(this);
+            categoryButton.setText(topic);
+            categoryButton.setTextSize(13);
+            categoryButton.setAllCaps(false);
+            categoryButton.setTextColor(Color.WHITE);
+            categoryButton.setBackgroundTintList(
+                    android.content.res.ColorStateList.valueOf(PURPLE)
+            );
+
+            LinearLayout.LayoutParams buttonParams =
+                    new LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            dp(48)
+                    );
+
+            buttonParams.setMargins(0, 0, dp(10), 0);
+
+            categoryRow.addView(categoryButton, buttonParams);
+
+            categoryButton.setOnClickListener(v ->
+                    showTopicTeachings(topic)
+            );
+        }
+
+        categoryScroll.addView(categoryRow);
+        content.addView(categoryScroll);
+    }
+    private void showTopicTeachings(String topic) {
+
+    content.removeAllViews();
+
+    ImageButton backButton = new ImageButton(this);
+    backButton.setImageResource(
+            android.R.drawable.ic_media_previous
+    );
+    backButton.setBackgroundColor(Color.TRANSPARENT);
+    backButton.setContentDescription("Back");
+    backButton.setOnClickListener(v ->
+            showVideoSermonCategories()
+    );
+
+    content.addView(
+            backButton,
+            new LinearLayout.LayoutParams(dp(60), dp(60))
+    );
+
+    TextView title = new TextView(this);
+    title.setText(topic);
+    title.setTextSize(25);
+    title.setTextColor(PURPLE);
+    title.setTypeface(null, Typeface.BOLD);
+    title.setPadding(0, dp(20), 0, dp(20));
+
+    content.addView(title);
+
+    TextView message = new TextView(this);
+    message.setText(
+            "Featured teachings from our five selected preachers will appear here."
+    );
+    message.setTextSize(15);
+    message.setTextColor(DARK_TEXT);
+
+    content.addView(message);
     }
 
     private void addCategory(
