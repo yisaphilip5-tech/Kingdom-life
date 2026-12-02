@@ -297,11 +297,6 @@ private void continueReading() {
                     "SuccessBirthrightReadingProgress",
                     MODE_PRIVATE
             );
-    android.content.SharedPreferences principlesPrefs =
-        getSharedPreferences(
-                "PrinciplesToSoarHighReadingProgress",
-                MODE_PRIVATE
-        );
 
 
     java.util.ArrayList<String> availableBooks =
