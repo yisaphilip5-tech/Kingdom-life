@@ -213,6 +213,38 @@ showVideoSermonCategories();
                 "Pastor Jerry Eze",
                 "5uD99eVmbnM"
         );
+                    else if (topic.equals("Prayer and Intercession")) {
+
+            addTeachingCard(
+                    "Effective Prayer Dynamics (James 5:16)",
+                    "Apostle Joshua Selman",
+                    "VIDEO_ID_TO_CONFIRM"
+            );
+
+            addTeachingCard(
+                    "How to Pray Until Heaven Responds",
+                    "Apostle Michael Orokpo",
+                    "KzfuB0-9jsI"
+            );
+
+            addTeachingCard(
+                    "The Secret Power of Persistent Prayer",
+                    "Apostle Arome Osayi",
+                    "CgwZ37DEul0"
+            );
+
+            addTeachingCard(
+                    "Unleashing the Power of a New Beginning",
+                    "Pastor Jerry Eze",
+                    "H50UjBaVVRg"
+            );
+
+            addTeachingCard(
+                    "How Can You Sustain a Fervent Prayer Life?",
+                    "Bishop David Oyedepo",
+                    "P-luIHxLwOo"
+            );
+        }
 
     } else {
 
