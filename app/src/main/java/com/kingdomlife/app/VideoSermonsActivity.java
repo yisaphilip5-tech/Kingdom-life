@@ -281,6 +281,39 @@ if (topic.equals("Faith")) {
             "Bishop David Oyedepo",
             "9chX3UNkbJ0"
     );
+    
+} else if (topic.equals("Spiritual Growth")) {
+
+    addTeachingCard(
+            "Spiritual Growth",
+            "Apostle Joshua Selman",
+            "u1lxYnTjOiI"
+    );
+
+    addTeachingCard(
+            "Why Many Christians Remain Spiritually Immature",
+            "Apostle Michael Orokpo",
+            "OL1NkRcwBJA"
+    );
+
+    addTeachingCard(
+            "Growing Up in God: The Salvation of Your Soul",
+            "Apostle Arome Osayi",
+            "RmwJQKsQQMg"
+    );
+
+    addTeachingCard(
+            "From Glory to Glory - Communion Service",
+            "Pastor Jerry Eze",
+            "5bLs_GO-2ts"
+    );
+
+    addTeachingCard(
+            "How To Build Your Spiritual Life From Scratch",
+            "Bishop David Oyedepo",
+            "Mkf1GNNPQjs"
+    );
+        
 
 } else {
 
