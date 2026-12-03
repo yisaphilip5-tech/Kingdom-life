@@ -213,7 +213,7 @@ showVideoSermonCategories();
                 "Pastor Jerry Eze",
                 "5uD99eVmbnM"
         );
-                    else if (topic.equals("Prayer and Intercession")) {
+        } else if (topic.equals("Prayer and Intercession")) {
 
             addTeachingCard(
                     "Effective Prayer Dynamics (James 5:16)",
