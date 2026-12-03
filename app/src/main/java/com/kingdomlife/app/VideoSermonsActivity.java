@@ -249,6 +249,39 @@ if (topic.equals("Faith")) {
             "P-luIHxLwOo"
     );
 
+
+} else if (topic.equals("The Holy Spirit")) {
+
+    addTeachingCard(
+            "The Holy Spirit Part 1: The Person of the Spirit",
+            "Apostle Joshua Selman",
+            "KaivCAaVc14"
+    );
+
+    addTeachingCard(
+            "How to Walk with the Holy Spirit",
+            "Apostle Michael Orokpo",
+            "kuc8JbWcAeA"
+    );
+
+    addTeachingCard(
+            "Spiritual Alignment: How to Recognize God, Hear the Holy Spirit and Walk With God",
+            "Apostle Arome Osayi",
+            "scNJvOyzHZU"
+    );
+
+    addTeachingCard(
+            "The Power of the Holy Ghost",
+            "Pastor Jerry Eze",
+            "9ZM_FEbtrEo"
+    );
+
+    addTeachingCard(
+            "The Ministry of the Holy Spirit",
+            "Bishop David Oyedepo",
+            "9chX3UNkbJ0"
+    );
+
 } else {
 
     TextView message = new TextView(this);
@@ -259,6 +292,8 @@ if (topic.equals("Faith")) {
     message.setTextColor(Color.WHITE);
 
     content.addView(message);
+}
+        
 }
     }
     private void addTeachingCard(
