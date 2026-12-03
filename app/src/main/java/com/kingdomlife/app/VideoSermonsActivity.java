@@ -203,6 +203,16 @@ showVideoSermonCategories();
                 "Apostle Arome Osayi",
                 "Ng3NyG3j4HE"
         );
+                    addTeachingCard(
+                "Faith Facilitate Fulfilment of Prophecy",
+                "Bishop David Oyedepo",
+                "v7byzDKx4-Y"
+        );
+                    addTeachingCard(
+                "Balancing Emotions and Faith: The Role of God's Word in Decision Making",
+                "Pastor Jerry Eze",
+                "5uD99eVmbnM"
+        );
 
     } else {
 
