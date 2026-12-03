@@ -295,7 +295,6 @@ if (topic.equals("Faith")) {
 }
         
 }
-    }
     private void addTeachingCard(
         String teachingTitle,
         String preacher,
