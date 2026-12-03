@@ -222,7 +222,7 @@ if (topic.equals("Faith")) {
     addTeachingCard(
             "Effective Prayer Dynamics (James 5:16)",
             "Apostle Joshua Selman",
-            "VIDEO_ID_TO_CONFIRM"
+            "3dlKIjEyzcs"
     );
 
     addTeachingCard(
