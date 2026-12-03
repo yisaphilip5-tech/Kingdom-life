@@ -182,81 +182,84 @@ showVideoSermonCategories();
     title.setTypeface(null, Typeface.BOLD);
     title.setPadding(0, dp(20), 0, dp(20));
 
-    content.addView(title);
+    
+content.addView(title);
 
-        if (topic.equals("Faith")) {
+if (topic.equals("Faith")) {
 
-        addTeachingCard(
-                "The Faith That Works",
-                "Apostle Joshua Selman",
-                "q1nyhddr2k0"
-        );
+    addTeachingCard(
+            "The Faith That Works",
+            "Apostle Joshua Selman",
+            "q1nyhddr2k0"
+    );
 
-        addTeachingCard(
-                "Living in Faith",
-                "Apostle Michael Orokpo",
-                "A5j4yuTj4OE"
-        );
+    addTeachingCard(
+            "Living in Faith",
+            "Apostle Michael Orokpo",
+            "A5j4yuTj4OE"
+    );
 
-        addTeachingCard(
-                "Faith is a Risk. But It's a Risk Worth Taking",
-                "Apostle Arome Osayi",
-                "Ng3NyG3j4HE"
-        );
-                    addTeachingCard(
-                "Faith Facilitate Fulfilment of Prophecy",
-                "Bishop David Oyedepo",
-                "v7byzDKx4-Y"
-        );
-                    addTeachingCard(
-                "Balancing Emotions and Faith: The Role of God's Word in Decision Making",
-                "Pastor Jerry Eze",
-                "5uD99eVmbnM"
-        );
-        } else if (topic.equals("Prayer and Intercession")) {
+    addTeachingCard(
+            "Faith is a Risk. But It's a Risk Worth Taking",
+            "Apostle Arome Osayi",
+            "Ng3NyG3j4HE"
+    );
 
-            addTeachingCard(
-                    "Effective Prayer Dynamics (James 5:16)",
-                    "Apostle Joshua Selman",
-                    "VIDEO_ID_TO_CONFIRM"
-            );
+    addTeachingCard(
+            "Faith Facilitate Fulfilment of Prophecy",
+            "Bishop David Oyedepo",
+            "v7byzDKx4-Y"
+    );
 
-            addTeachingCard(
-                    "How to Pray Until Heaven Responds",
-                    "Apostle Michael Orokpo",
-                    "KzfuB0-9jsI"
-            );
+    addTeachingCard(
+            "Balancing Emotions and Faith: The Role of God's Word in Decision Making",
+            "Pastor Jerry Eze",
+            "5uD99eVmbnM"
+    );
 
-            addTeachingCard(
-                    "The Secret Power of Persistent Prayer",
-                    "Apostle Arome Osayi",
-                    "CgwZ37DEul0"
-            );
+} else if (topic.equals("Prayer and Intercession")) {
 
-            addTeachingCard(
-                    "Unleashing the Power of a New Beginning",
-                    "Pastor Jerry Eze",
-                    "H50UjBaVVRg"
-            );
+    addTeachingCard(
+            "Effective Prayer Dynamics (James 5:16)",
+            "Apostle Joshua Selman",
+            "VIDEO_ID_TO_CONFIRM"
+    );
 
-            addTeachingCard(
-                    "How Can You Sustain a Fervent Prayer Life?",
-                    "Bishop David Oyedepo",
-                    "P-luIHxLwOo"
-            );
-        }
+    addTeachingCard(
+            "How to Pray Until Heaven Responds",
+            "Apostle Michael Orokpo",
+            "KzfuB0-9jsI"
+    );
 
-    } else {
+    addTeachingCard(
+            "The Secret Power of Persistent Prayer",
+            "Apostle Arome Osayi",
+            "CgwZ37DEul0"
+    );
 
-        TextView message = new TextView(this);
-        message.setText(
-                "Featured teachings for this topic will appear here."
-        );
-        message.setTextSize(15);
-        message.setTextColor(Color.WHITE);
+    addTeachingCard(
+            "Unleashing the Power of a New Beginning",
+            "Pastor Jerry Eze",
+            "H50UjBaVVRg"
+    );
 
-        content.addView(message);
-        }
+    addTeachingCard(
+            "How Can You Sustain a Fervent Prayer Life?",
+            "Bishop David Oyedepo",
+            "P-luIHxLwOo"
+    );
+
+} else {
+
+    TextView message = new TextView(this);
+    message.setText(
+            "Featured teachings for this topic will appear here."
+    );
+    message.setTextSize(15);
+    message.setTextColor(Color.WHITE);
+
+    content.addView(message);
+}
     }
     private void addTeachingCard(
         String teachingTitle,
