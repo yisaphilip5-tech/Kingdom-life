@@ -344,6 +344,37 @@ if (topic.equals("Faith")) {
             "Bishop David Oyedepo",
             "StV-6ogltXY"
     );
+    } else if (topic.equals("The Word of God")) {
+
+    addTeachingCard(
+            "The Word of God",
+            "Apostle Joshua Selman",
+            "sGm4ehsBN2Y"
+    );
+
+    addTeachingCard(
+            "Living Epistles 1",
+            "Apostle Michael Orokpo",
+            "z7lmfoX4XEY"
+    );
+
+    addTeachingCard(
+            "The Power of a Proceeding Word",
+            "Apostle Arome Osayi",
+            "uhp_1VzRjEg"
+    );
+
+    addTeachingCard(
+            "His Word Did Not Fail - Sunday Service",
+            "Pastor Jerry Eze",
+            "kfCaX4Ruvrk"
+    );
+
+    addTeachingCard(
+            "Understanding the Turnaround Power of the Word",
+            "Bishop David Oyedepo",
+            "MgVUaAwfIf0"
+    );
         
 
 } else {
