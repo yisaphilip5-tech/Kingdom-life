@@ -375,6 +375,27 @@ if (topic.equals("Faith")) {
             "Bishop David Oyedepo",
             "MgVUaAwfIf0"
     );
+    
+} else if (topic.equals("Kingdom Principles")) {
+
+    addTeachingCard(
+            "The Laws of Dominion: Biblical Principles for Walking in Kingdom Authority",
+            "Apostle Joshua Selman",
+            "brTLsO-E2Lo"
+    );
+
+    addTeachingCard(
+            "The True Measure of Greatness in the Kingdom",
+            "Apostle Arome Osayi",
+            "_rIruSgalfM"
+    );
+
+    addTeachingCard(
+            "Don't Serve God Blindly - Understand This Principle First",
+            "Bishop David Oyedepo",
+            "5fJ03zkleec"
+    );
+    
         
 
 } else {
