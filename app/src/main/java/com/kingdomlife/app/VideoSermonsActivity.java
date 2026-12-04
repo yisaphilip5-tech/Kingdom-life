@@ -17,6 +17,7 @@ import java.util.Calendar;
 import android.widget.ScrollView;
 import android.webkit.WebView;
 import android.widget.Button;
+import android.widget.GridLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.TextView;
 
@@ -117,44 +118,38 @@ showVideoSermonCategories();
         subtitle.setGravity(Gravity.CENTER);
         subtitle.setPadding(dp(10), 0, dp(10), dp(30));
         content.addView(subtitle);
+LinearLayout categoryColumn = new LinearLayout(this);
+categoryColumn.setOrientation(LinearLayout.VERTICAL);
+categoryColumn.setPadding(dp(12), dp(10), dp(12), dp(20));
 
-                HorizontalScrollView categoryScroll =
-                new HorizontalScrollView(this);
+for (String topic : topics) {
 
-        categoryScroll.setHorizontalScrollBarEnabled(false);
+    Button categoryButton = new Button(this);
+    categoryButton.setText(topic);
+    categoryButton.setTextSize(15);
+    categoryButton.setAllCaps(false);
+    categoryButton.setTextColor(Color.WHITE);
+    categoryButton.setBackgroundTintList(
+            android.content.res.ColorStateList.valueOf(PURPLE)
+    );
 
-        LinearLayout categoryRow = new LinearLayout(this);
-        categoryRow.setOrientation(LinearLayout.HORIZONTAL);
-        categoryRow.setPadding(0, dp(10), 0, dp(20));
-
-        for (String topic : topics) {
-
-            Button categoryButton = new Button(this);
-            categoryButton.setText(topic);
-            categoryButton.setTextSize(13);
-            categoryButton.setAllCaps(false);
-            categoryButton.setTextColor(Color.WHITE);
-            categoryButton.setBackgroundTintList(
-                    android.content.res.ColorStateList.valueOf(PURPLE)
+    LinearLayout.LayoutParams buttonParams =
+            new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    dp(55)
             );
 
-            LinearLayout.LayoutParams buttonParams =
-                    new LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.WRAP_CONTENT,
-                            dp(48)
-                    );
+    buttonParams.setMargins(0, 0, 0, dp(12));
 
-            buttonParams.setMargins(0, 0, dp(10), 0);
+    categoryColumn.addView(categoryButton, buttonParams);
 
-            categoryRow.addView(categoryButton, buttonParams);
+    categoryButton.setOnClickListener(v ->
+            showTopicTeachings(topic)
+    );
+}
 
-            categoryButton.setOnClickListener(v ->
-                    showTopicTeachings(topic)
-            );
-        }
-
-        categoryScroll.addView(categoryRow);
-        content.addView(categoryScroll);
+content.addView(categoryColumn);
+                
     }
     private void showTopicTeachings(String topic) {
 
