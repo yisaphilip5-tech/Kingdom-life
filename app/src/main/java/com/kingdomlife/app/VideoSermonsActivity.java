@@ -24,6 +24,7 @@ import android.widget.TextView;
 public class VideoSermonsActivity extends Activity {
 
     private LinearLayout content;
+    private GridLayout teachingGrid;
 
     private final int PURPLE = Color.rgb(45, 30, 75);
     private final int GOLD = Color.rgb(184, 134, 11);
@@ -154,6 +155,7 @@ content.addView(categoryColumn);
     private void showTopicTeachings(String topic) {
 
     content.removeAllViews();
+        teachingGrid = null;
 
     ImageButton backButton = new ImageButton(this);
     backButton.setImageResource(
@@ -438,23 +440,39 @@ if (topic.equals("Faith")) {
 }
         
 }
-    private void addTeachingCard(
+    
+private void addTeachingCard(
         String teachingTitle,
         String preacher,
         String videoId
 ) {
 
+    // Create the grid the first time a card is added
+    if (teachingGrid == null) {
+        teachingGrid = new GridLayout(this);
+        teachingGrid.setColumnCount(2);
+        teachingGrid.setUseDefaultMargins(false);
+
+        content.addView(
+                teachingGrid,
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+        );
+    }
+
     LinearLayout card = new LinearLayout(this);
     card.setOrientation(LinearLayout.VERTICAL);
-    card.setPadding(dp(12), dp(12), dp(12), dp(12));
+    card.setPadding(dp(8), dp(8), dp(8), dp(8));
 
     GradientDrawable background = new GradientDrawable();
     background.setColor(Color.WHITE);
-    background.setCornerRadius(dp(18));
+    background.setCornerRadius(dp(14));
     background.setStroke(dp(2), GOLD);
 
     card.setBackground(background);
-    card.setElevation(dp(5));
+    card.setElevation(dp(4));
 
     WebView thumbnail = new WebView(this);
     thumbnail.setBackgroundColor(Color.WHITE);
@@ -479,32 +497,32 @@ if (topic.equals("Faith")) {
             thumbnail,
             new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
-                    dp(190)
+                    dp(110)
             )
     );
 
     TextView title = new TextView(this);
     title.setText(teachingTitle);
-    title.setTextSize(18);
+    title.setTextSize(15);
     title.setTextColor(PURPLE);
     title.setTypeface(null, Typeface.BOLD);
-    title.setPadding(0, dp(12), 0, dp(5));
+    title.setPadding(0, dp(8), 0, dp(5));
 
     card.addView(title);
 
     TextView preacherName = new TextView(this);
     preacherName.setText(preacher);
-    preacherName.setTextSize(14);
+    preacherName.setTextSize(12);
     preacherName.setTextColor(DARK_TEXT);
 
     card.addView(preacherName);
 
     TextView playButton = new TextView(this);
-    playButton.setText("▶  Watch Full Teaching");
-    playButton.setTextSize(14);
+    playButton.setText("▶ Watch Teaching");
+    playButton.setTextSize(12);
     playButton.setTextColor(PURPLE);
     playButton.setTypeface(null, Typeface.BOLD);
-    playButton.setPadding(0, dp(12), 0, dp(5));
+    playButton.setPadding(0, dp(8), 0, dp(4));
 
     card.addView(playButton);
 
@@ -514,17 +532,21 @@ if (topic.equals("Faith")) {
             )
     );
 
-    LinearLayout.LayoutParams params =
-            new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-            );
+    GridLayout.LayoutParams params =
+            new GridLayout.LayoutParams();
 
-    params.setMargins(0, 0, 0, dp(18));
+    params.width = 0;
+    params.height = GridLayout.LayoutParams.WRAP_CONTENT;
+    params.columnSpec =
+            GridLayout.spec(GridLayout.UNDEFINED, 1f);
 
-    content.addView(card, params);
-    }
+    params.setMargins(
+            dp(5), dp(5), dp(5), dp(12)
+    );
 
+    teachingGrid.addView(card, params);
+        }
+    
     private void addCategory(
             String heading,
             String description,
