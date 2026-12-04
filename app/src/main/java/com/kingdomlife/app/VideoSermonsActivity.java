@@ -396,6 +396,38 @@ if (topic.equals("Faith")) {
             "5fJ03zkleec"
     );
     
+} else if (topic.equals("Worship")) {
+
+    addTeachingCard(
+            "Worship Session with Apostle Joshua Selman",
+            "Apostle Joshua Selman",
+            "T9l8mNwxAZQ"
+    );
+
+    addTeachingCard(
+            "Benefits of Worship",
+            "Apostle Michael Orokpo",
+            "bGKtaJgJidY"
+    );
+
+    addTeachingCard(
+            "The Technology of True Worship",
+            "Apostle Arome Osayi",
+            "a25uWsswfIo"
+    );
+
+    addTeachingCard(
+            "God of Wonders - Sunday Service",
+            "Pastor Jerry Eze",
+            "wxtyFVZmjfY"
+    );
+
+    addTeachingCard(
+            "70th Birthday Celebration - Praise Night, Day 1",
+            "Bishop David Oyedepo",
+            "PAI1a-0VbKc"
+    );
+    
         
 
 } else {
