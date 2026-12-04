@@ -313,6 +313,37 @@ if (topic.equals("Faith")) {
             "Bishop David Oyedepo",
             "Mkf1GNNPQjs"
     );
+    } else if (topic.equals("Purpose and Destiny")) {
+
+    addTeachingCard(
+            "Maximising Destiny (Identity, Purpose and Meaning)",
+            "Apostle Joshua Selman",
+            "WU0AXqlR1R0"
+    );
+
+    addTeachingCard(
+            "Nobody Rises By Luck: You Must Fight for Your Destiny",
+            "Apostle Michael Orokpo",
+            "K7kJ6ys940Y"
+    );
+
+    addTeachingCard(
+            "How to Stop Inconsistency in Your Walk with God and Break into Your Destiny",
+            "Apostle Arome Osayi",
+            "cGknvJA2Tcc"
+    );
+
+    addTeachingCard(
+            "Understanding Your Purpose - Impact 2022",
+            "Pastor Jerry Eze",
+            "tEKVuF3n-ws"
+    );
+
+    addTeachingCard(
+            "Stop Playing the Boss: A Message on Self-Discipline and Destiny",
+            "Bishop David Oyedepo",
+            "StV-6ogltXY"
+    );
         
 
 } else {
