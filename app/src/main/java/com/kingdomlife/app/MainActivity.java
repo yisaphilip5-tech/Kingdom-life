@@ -8271,6 +8271,7 @@ public void showPuzzleMenu() {
     addButton("🧩 Jigsaw Puzzle", v -> showJigsawMenu());
     addButton("🔤 Missing Word", v -> showMissingWord());
     addButton("🔀 Bible Scramble", v -> showBibleScramble());
+    addButton("🔎 Bible Word Search", v -> showBibleWordSearch());
 }
 
 void showBibleQuizMenu() {
@@ -8324,6 +8325,14 @@ public void showJigsawMenu() {
 
     jigsaw.showJigsawMenu();
 }
+    public void showBibleWordSearch() {
+    stopTimer();
+
+    BibleWordSearch wordSearch =
+            new BibleWordSearch(this);
+
+    wordSearch.showWordSearchMenu();
+    }
     void showBibleJourney() {
     showBibleJourneyOldTestament();
     }
