@@ -1,0 +1,606 @@
+
+package com.kingdomlife.app;
+
+import android.app.AlertDialog;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
+
+public class BibleWordSearch {
+
+    private final MainActivity activity;
+    private final LinearLayout content;
+    private final SharedPreferences prefs;
+
+    private final int purple = Color.rgb(30, 24, 55);
+    private final int gold = Color.rgb(184, 134, 11);
+    private final int white = Color.WHITE;
+
+    private int level = 1;
+    private int score = 0;
+
+    private char[][] grid;
+    private int gridSize;
+
+    private String[] words;
+    private final Set<String> foundWords = new HashSet<>();
+    private final Set<String> highlightedCells = new HashSet<>();
+
+    private TextView statusText;
+    private TextView wordsText;
+    private WordGridView gridView;
+
+    private int startRow = -1;
+    private int startCol = -1;
+    private int endRow = -1;
+    private int endCol = -1;
+
+    private final String[][] levelWords = {
+            {"JESUS", "FAITH", "GRACE", "PRAYER"},
+            {"MOSES", "DAVID", "NOAH", "ABRAHAM", "ISAAC"},
+            {"GOSPEL", "CHURCH", "SPIRIT", "BIBLE", "TRUTH"},
+            {"HEAVEN", "ANGEL", "MERCY", "PEACE", "LOVE"},
+            {"PRAISE", "WORSHIP", "GLORY", "HOLY", "LORD"},
+            {"PROPHET", "DISCIPLE", "APOSTLE", "KING", "SHEPHERD"},
+            {"SALVATION", "FORGIVEN", "ETERNAL", "COVENANT"},
+            {"BETHLEHEM", "JERUSALEM", "GALILEE", "JORDAN"},
+            {"RIGHTEOUS", "OBEDIENCE", "WISDOM", "PATIENCE"},
+            {"RESURRECTION", "COMMANDMENT", "REDEMPTION"}
+    };
+
+    private final int[][] directions = {
+            {0, 1}, {0, -1},
+            {1, 0}, {-1, 0},
+            {1, 1}, {-1, -1},
+            {1, -1}, {-1, 1}
+    };
+
+    public BibleWordSearch(MainActivity activity) {
+        this.activity = activity;
+        this.content = activity.content;
+
+        prefs = activity.getSharedPreferences(
+                "KingdomLifeWordSearchPrefs",
+                Context.MODE_PRIVATE
+        );
+
+        level = prefs.getInt("highest_level", 1);
+        score = prefs.getInt("total_score", 0);
+    }
+
+    public void showWordSearchMenu() {
+        activity.stopTimer();
+        content.removeAllViews();
+
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(18), dp(15), dp(18), dp(20));
+
+        addBackButton();
+
+        addTitle("🔎 Bible Word Search");
+
+        addText("Find the hidden Bible words by dragging across the letters.", 15);
+
+        addSpace(15);
+
+        addText("Highest level unlocked: " + level, 17);
+        addText("Total points: " + score, 17);
+
+        addSpace(20);
+
+        Button play = makeButton("▶ Continue Playing");
+        play.setOnClickListener(v -> startLevel(level));
+        content.addView(play);
+
+        addSpace(10);
+
+        Button restart = makeButton("↻ Restart from Level 1");
+        restart.setOnClickListener(v -> {
+            new AlertDialog.Builder(activity)
+                    .setTitle("Restart Word Search?")
+                    .setMessage("Your saved progress and score will be reset.")
+                    .setNegativeButton("Cancel", null)
+                    .setPositiveButton("Restart", (dialog, which) -> {
+                        level = 1;
+                        score = 0;
+                        prefs.edit()
+                                .putInt("highest_level", 1)
+                                .putInt("total_score", 0)
+                                .apply();
+                        startLevel(1);
+                    })
+                    .show();
+        });
+        content.addView(restart);
+    }
+
+    private void startLevel(int selectedLevel) {
+        activity.stopTimer();
+
+        level = Math.max(1, selectedLevel);
+        foundWords.clear();
+        highlightedCells.clear();
+
+        words = levelWords[(level - 1) % levelWords.length].clone();
+
+        gridSize = level <= 3 ? 8 : level <= 6 ? 10 : 12;
+
+        for (String word : words) {
+            if (word.length() > gridSize) {
+                gridSize = word.length() + 1;
+            }
+        }
+
+        generateGrid();
+
+        showGameScreen();
+    }
+
+    private void generateGrid() {
+        grid = new char[gridSize][gridSize];
+
+        Random random = new Random();
+
+        for (int r = 0; r < gridSize; r++) {
+            Arrays.fill(grid[r], ' ');
+        }
+
+        List<String> shuffled = new ArrayList<>(Arrays.asList(words));
+        java.util.Collections.shuffle(shuffled);
+
+        for (String word : shuffled) {
+            boolean placed = false;
+
+            for (int attempt = 0; attempt < 500 && !placed; attempt++) {
+                int[] direction = directions[random.nextInt(directions.length)];
+
+                int row = random.nextInt(gridSize);
+                int col = random.nextInt(gridSize);
+
+                int endR = row + direction[0] * (word.length() - 1);
+                int endC = col + direction[1] * (word.length() - 1);
+
+                if (endR < 0 || endR >= gridSize ||
+                        endC < 0 || endC >= gridSize) {
+                    continue;
+                }
+
+                boolean fits = true;
+
+                for (int i = 0; i < word.length(); i++) {
+                    char existing = grid[
+                            row + direction[0] * i
+                    ][
+                            col + direction[1] * i
+                    ];
+
+                    if (existing != ' ' && existing != word.charAt(i)) {
+                        fits = false;
+                        break;
+                    }
+                }
+
+                if (fits) {
+                    for (int i = 0; i < word.length(); i++) {
+                        grid[
+                                row + direction[0] * i
+                        ][
+                                col + direction[1] * i
+                        ] = word.charAt(i);
+                    }
+
+                    placed = true;
+                }
+            }
+        }
+
+        String alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+        for (int r = 0; r < gridSize; r++) {
+            for (int c = 0; c < gridSize; c++) {
+                if (grid[r][c] == ' ') {
+                    grid[r][c] = alphabet.charAt(
+                            random.nextInt(alphabet.length())
+                    );
+                }
+            }
+        }
+    }
+
+    private void showGameScreen() {
+        content.removeAllViews();
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(10), dp(10), dp(10), dp(15));
+
+        addBackButton();
+
+        addTitle("🔎 Level " + level);
+
+        statusText = addText(
+                "Found: 0 / " + words.length + "     Points: " + score,
+                16
+        );
+
+        addSpace(10);
+
+        addText("Find these words:", 17);
+
+        wordsText = addText("", 15);
+        updateWordsText();
+
+        addSpace(10);
+
+        gridView = new WordGridView(activity);
+
+        LinearLayout.LayoutParams gridParams =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        dp(350)
+                );
+
+        gridParams.gravity = Gravity.CENTER;
+        content.addView(gridView, gridParams);
+
+        addSpace(12);
+
+        Button back = makeButton("⬅️ Back to Puzzle Menu");
+        back.setOnClickListener(v -> activity.showPuzzleMenu());
+        content.addView(back);
+    }
+
+    private void updateWordsText() {
+        StringBuilder builder = new StringBuilder();
+
+        for (String word : words) {
+            if (foundWords.contains(word)) {
+                builder.append("✓ ").append(word).append("   ");
+            } else {
+                builder.append("• ").append(word).append("   ");
+            }
+        }
+
+        wordsText.setText(builder.toString());
+    }
+
+    private void checkSelection() {
+        if (startRow < 0 || endRow < 0) {
+            return;
+        }
+
+        int rowDifference = endRow - startRow;
+        int colDifference = endCol - startCol;
+
+        if (rowDifference != 0 && colDifference != 0 &&
+                Math.abs(rowDifference) != Math.abs(colDifference)) {
+            clearSelection();
+            return;
+        }
+
+        int rowStep = Integer.compare(rowDifference, 0);
+        int colStep = Integer.compare(colDifference, 0);
+
+        int length = Math.max(
+                Math.abs(rowDifference),
+                Math.abs(colDifference)
+        ) + 1;
+
+        StringBuilder selected = new StringBuilder();
+        List<String> cells = new ArrayList<>();
+
+        for (int i = 0; i < length; i++) {
+            int r = startRow + rowStep * i;
+            int c = startCol + colStep * i;
+
+            if (r < 0 || r >= gridSize || c < 0 || c >= gridSize) {
+                clearSelection();
+                return;
+            }
+
+            selected.append(grid[r][c]);
+            cells.add(r + "," + c);
+        }
+
+        String result = selected.toString();
+        String reversed = selected.reverse().toString();
+
+        String matchedWord = null;
+
+        for (String word : words) {
+            if (!foundWords.contains(word) &&
+                    (word.equals(result) || word.equals(reversed))) {
+                matchedWord = word;
+                break;
+            }
+        }
+
+        if (matchedWord != null) {
+            foundWords.add(matchedWord);
+            highlightedCells.addAll(cells);
+
+            score += 10;
+
+            prefs.edit()
+                    .putInt("total_score", score)
+                    .apply();
+
+            statusText.setText(
+                    "Found: " + foundWords.size() + " / " +
+                            words.length + "     Points: " + score
+            );
+
+            updateWordsText();
+
+            Toast.makeText(
+                    activity,
+                    "Correct! +10 points",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            gridView.invalidate();
+
+            if (foundWords.size() == words.length) {
+                completeLevel();
+            }
+        } else {
+            Toast.makeText(
+                    activity,
+                    "That selection is not a target word. Try again!",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
+
+        clearSelection();
+    }
+
+    private void clearSelection() {
+        startRow = -1;
+        startCol = -1;
+        endRow = -1;
+        endCol = -1;
+
+        if (gridView != null) {
+            gridView.invalidate();
+        }
+    }
+
+    private void completeLevel() {
+        int nextLevel = level + 1;
+
+        if (nextLevel > prefs.getInt("highest_level", 1)) {
+            prefs.edit()
+                    .putInt("highest_level", nextLevel)
+                    .apply();
+        }
+
+        new AlertDialog.Builder(activity)
+                .setTitle("🎉 Level Completed!")
+                .setMessage(
+                        "You found every word!\n\n" +
+                                "Points earned: " + (words.length * 10) +
+                                "\nTotal points: " + score
+                )
+                .setCancelable(false)
+                .setPositiveButton("Next Level", (dialog, which) ->
+                        startLevel(nextLevel))
+                .setNegativeButton("Main Menu", (dialog, which) ->
+                        showWordSearchMenu())
+                .show();
+    }
+
+    private class WordGridView extends View {
+
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        private float cellSize;
+        private float offsetX;
+        private float offsetY;
+
+        public WordGridView(Context context) {
+            super(context);
+            setBackgroundColor(purple);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+
+            float available = Math.min(
+                    getWidth() - dp(8),
+                    getHeight() - dp(8)
+            );
+
+            cellSize = available / gridSize;
+
+            offsetX = (getWidth() - cellSize * gridSize) / 2f;
+            offsetY = (getHeight() - cellSize * gridSize) / 2f;
+
+            paint.setTextAlign(Paint.Align.CENTER);
+            paint.setTypeface(Typeface.create(
+                    Typeface.DEFAULT,
+                    Typeface.BOLD
+            ));
+
+            paint.setTextSize(cellSize * 0.48f);
+
+            for (int r = 0; r < gridSize; r++) {
+                for (int c = 0; c < gridSize; c++) {
+
+                    float left = offsetX + c * cellSize;
+                    float top = offsetY + r * cellSize;
+
+                    String key = r + "," + c;
+
+                    if (highlightedCells.contains(key)) {
+                        paint.setColor(gold);
+                    } else {
+                        paint.setColor(Color.rgb(65, 57, 91));
+                    }
+
+                    canvas.drawRoundRect(
+                            left + dp(1),
+                            top + dp(1),
+                            left + cellSize - dp(1),
+                            top + cellSize - dp(1),
+                            dp(5),
+                            dp(5),
+                            paint
+                    );
+
+                    paint.setColor(white);
+
+                    float textY = top + cellSize / 2f
+                            - (paint.ascent() + paint.descent()) / 2f;
+
+                    canvas.drawText(
+                            String.valueOf(grid[r][c]),
+                            left + cellSize / 2f,
+                            textY,
+                            paint
+                    );
+                }
+            }
+
+            drawCurrentSelection(canvas);
+        }
+
+        private void drawCurrentSelection(Canvas canvas) {
+            if (startRow < 0 || endRow < 0) {
+                return;
+            }
+
+            paint.setColor(Color.argb(110, 184, 134, 11));
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(dp(3));
+
+            float x1 = offsetX + startCol * cellSize + cellSize / 2f;
+            float y1 = offsetY + startRow * cellSize + cellSize / 2f;
+
+            float x2 = offsetX + endCol * cellSize + cellSize / 2f;
+            float y2 = offsetY + endRow * cellSize + cellSize / 2f;
+
+            canvas.drawLine(x1, y1, x2, y2, paint);
+
+            paint.setStyle(Paint.Style.FILL);
+        }
+
+        @Override
+        public boolean onTouchEvent(MotionEvent event) {
+            float x = event.getX();
+            float y = event.getY();
+
+            int col = (int) ((x - offsetX) / cellSize);
+            int row = (int) ((y - offsetY) / cellSize);
+
+            if (row < 0 || row >= gridSize ||
+                    col < 0 || col >= gridSize) {
+                return true;
+            }
+
+            if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                startRow = row;
+                startCol = col;
+                endRow = row;
+                endCol = col;
+                invalidate();
+                return true;
+            }
+
+            if (event.getAction() == MotionEvent.ACTION_MOVE) {
+                endRow = row;
+                endCol = col;
+                invalidate();
+                return true;
+            }
+
+            if (event.getAction() == MotionEvent.ACTION_UP) {
+                endRow = row;
+                endCol = col;
+                checkSelection();
+                return true;
+            }
+
+            return true;
+        }
+    }
+
+    private void addBackButton() {
+        Button back = makeButton("⬅️ Back");
+        back.setOnClickListener(v -> activity.showPuzzleMenu());
+        content.addView(back);
+    }
+
+    private void addTitle(String text) {
+        TextView title = new TextView(activity);
+        title.setText(text);
+        title.setTextSize(24);
+        title.setTextColor(gold);
+        title.setTypeface(null, Typeface.BOLD);
+        title.setGravity(Gravity.CENTER);
+        title.setPadding(0, dp(12), 0, dp(12));
+        content.addView(title);
+    }
+
+    private TextView addText(String text, int size) {
+        TextView view = new TextView(activity);
+        view.setText(text);
+        view.setTextSize(size);
+        view.setTextColor(white);
+        view.setPadding(dp(5), dp(5), dp(5), dp(5));
+        content.addView(view);
+        return view;
+    }
+
+    private Button makeButton(String text) {
+        Button button = new Button(activity);
+        button.setText(text);
+        button.setTextColor(gold);
+        button.setTextSize(15);
+
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(purple);
+        background.setCornerRadius(dp(12));
+        background.setStroke(dp(1), gold);
+
+        button.setBackground(background);
+        button.setAllCaps(false);
+
+        return button;
+    }
+
+    private void addSpace(int height) {
+        View space = new View(activity);
+        content.addView(
+                space,
+                new LinearLayout.LayoutParams(
+                        1,
+                        dp(height)
+                )
+        );
+    }
+
+    private int dp(float value) {
+        return (int) (value *
+                activity.getResources()
+                        .getDisplayMetrics().density);
+    }
+                          }
+                                                
