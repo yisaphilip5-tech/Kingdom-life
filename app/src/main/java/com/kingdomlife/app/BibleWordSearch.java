@@ -87,51 +87,121 @@ public class BibleWordSearch {
         score = prefs.getInt("total_score", 0);
     }
 
-    public void showWordSearchMenu() {
-        activity.stopTimer();
-        content.removeAllViews();
+public void showWordSearchMenu() {
+    activity.stopTimer();
+    content.removeAllViews();
 
-        content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(dp(18), dp(15), dp(18), dp(20));
+    content.setOrientation(LinearLayout.VERTICAL);
+    content.setPadding(dp(18), dp(15), dp(18), dp(20));
 
-        addBackButton();
+    addBackButton();
+    addTitle("🔎 Bible Word Search");
 
-        addTitle("🔎 Bible Word Search");
+    addText(
+            "Find the hidden Bible words by dragging across the letters.",
+            15
+    );
 
-        addText("Find the hidden Bible words by dragging across the letters.", 15);
+    addSpace(20);
 
-        addSpace(15);
+    Button play = makeButton("▶ Continue Playing");
+    play.setOnClickListener(v -> {
+        int savedLevel = prefs.getInt("highest_level", 1);
+        startLevel(Math.max(1, savedLevel - 1));
+    });
+    content.addView(play);
 
-        addText("Highest level unlocked: " + level, 17);
-        addText("Total points: " + score, 17);
+    addSpace(10);
 
-        addSpace(20);
+    Button select = makeButton("📚 Select Level");
+    select.setOnClickListener(v -> showLevelSelection());
+    content.addView(select);
 
-        Button play = makeButton("▶ Continue Playing");
-        play.setOnClickListener(v -> startLevel(level));
-        content.addView(play);
+    addSpace(10);
 
-        addSpace(10);
+    Button back = makeButton("⬅️ Back to Puzzle Menu");
+    back.setOnClickListener(v -> activity.showPuzzleMenu());
+    content.addView(back);
+}
+    
+private void showLevelSelection() {
+    activity.stopTimer();
+    content.removeAllViews();
 
-        Button restart = makeButton("↻ Restart from Level 1");
-        restart.setOnClickListener(v -> {
-            new AlertDialog.Builder(activity)
-                    .setTitle("Restart Word Search?")
-                    .setMessage("Your saved progress and score will be reset.")
-                    .setNegativeButton("Cancel", null)
-                    .setPositiveButton("Restart", (dialog, which) -> {
-                        level = 1;
-                        score = 0;
-                        prefs.edit()
-                                .putInt("highest_level", 1)
-                                .putInt("total_score", 0)
-                                .apply();
-                        startLevel(1);
-                    })
-                    .show();
-        });
-        content.addView(restart);
+    content.setOrientation(LinearLayout.VERTICAL);
+    content.setPadding(dp(12), dp(10), dp(12), dp(15));
+
+    addBackButton();
+    addTitle("📚 Select a Level");
+
+    android.widget.ScrollView scroll =
+            new android.widget.ScrollView(activity);
+
+    android.widget.GridLayout grid =
+            new android.widget.GridLayout(activity);
+
+    grid.setColumnCount(2);
+    grid.setRowCount(5);
+    grid.setUseDefaultMargins(false);
+
+    int unlocked = prefs.getInt("highest_level", 1);
+
+    for (int i = 1; i <= 10; i++) {
+
+        final int selectedLevel = i;
+        boolean isUnlocked = i <= unlocked;
+
+        Button card = makeButton(
+                (isUnlocked ? "🔓 " : "🔒 ") +
+                "Level " + i
+        );
+
+        card.setTextSize(17);
+        card.setMinHeight(dp(82));
+
+        card.setEnabled(isUnlocked);
+
+        card.setAlpha(isUnlocked ? 1f : 0.65f);
+
+        card.setOnClickListener(v ->
+                startLevel(selectedLevel)
+        );
+
+        android.widget.GridLayout.LayoutParams params =
+                new android.widget.GridLayout.LayoutParams();
+
+        params.width = 0;
+        params.height = dp(82);
+        params.columnSpec =
+                android.widget.GridLayout.spec(
+                        (i - 1) % 2,
+                        1,
+                        1f
+                );
+        params.rowSpec =
+                android.widget.GridLayout.spec(
+                        (i - 1) / 2
+                );
+
+        params.setMargins(
+                dp(6), dp(6), dp(6), dp(6)
+        );
+
+        grid.addView(card, params);
     }
+
+    scroll.addView(grid);
+
+    content.addView(
+            scroll,
+            new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    0,
+                    1f
+            )
+    );
+                    }
+        
 
     private void startLevel(int selectedLevel) {
         activity.stopTimer();
@@ -236,10 +306,9 @@ public class BibleWordSearch {
         addTitle("🔎 Level " + level);
 
         statusText = addText(
-                "Found: 0 / " + words.length + "     Points: " + score,
-                16
-        );
-
+        "Found: 0 / " + words.length,
+        16
+);
         addSpace(10);
 
         addText("Find these words:", 17);
@@ -343,10 +412,9 @@ public class BibleWordSearch {
                     .apply();
 
             statusText.setText(
-                    "Found: " + foundWords.size() + " / " +
-                            words.length + "     Points: " + score
-            );
-
+        "Found: " + foundWords.size() + " / " +
+                words.length
+);
             updateWordsText();
 
             Toast.makeText(
