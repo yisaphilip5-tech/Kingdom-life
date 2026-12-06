@@ -411,9 +411,11 @@ private void showLevelSelection() {
         int colDifference = endCol - startCol;
 
         if (rowDifference != 0 && colDifference != 0 &&
-                Math.abs(rowDifference) != Math.abs(colDifference)) {
-            clearSelection();
-            return;
+        Math.abs(rowDifference) != Math.abs(colDifference)) {
+
+    playWordSearchSound(R.raw.answer_wrong);
+    clearSelection();
+    return;
         }
 
         int rowStep = Integer.compare(rowDifference, 0);
@@ -493,17 +495,20 @@ if (!alreadyRewarded) {
 
             gridView.invalidate();
 
-            if (foundWords.size() == words.length) {
-                completeLevel();
-            }
+if (foundWords.size() == words.length) {
+    completeLevel();
+} else {
+    playWordSearchSound(R.raw.answer_correct);
+}
         } else {
-            Toast.makeText(
-                    activity,
-                    "That selection is not a target word. Try again!",
-                    Toast.LENGTH_SHORT
-            ).show();
-        }
+    playWordSearchSound(R.raw.answer_wrong);
 
+    Toast.makeText(
+            activity,
+            "That selection is not a target word. Try again!",
+            Toast.LENGTH_SHORT
+    ).show();
+        }
         clearSelection();
     }
 
