@@ -131,9 +131,34 @@ public void showWordSearchMenu() {
     content.setOrientation(LinearLayout.VERTICAL);
     content.setPadding(dp(18), dp(15), dp(18), dp(20));
 
-    addBackButton();
-    addTitle("🔎 Bible Word Search");
+    // Top-left back arrow
+android.widget.ImageButton backButton =
+        new android.widget.ImageButton(activity);
 
+backButton.setImageResource(
+        android.R.drawable.ic_media_previous
+);
+
+backButton.setScaleX(1.3f);
+backButton.setScaleY(1.3f);
+backButton.setContentDescription("Back to Puzzle Menu");
+backButton.setBackgroundColor(Color.TRANSPARENT);
+backButton.setScaleType(
+        android.widget.ImageView.ScaleType.CENTER_INSIDE
+);
+
+backButton.setOnClickListener(v ->
+        activity.showPuzzleMenu()
+);
+
+LinearLayout.LayoutParams backParams =
+        new LinearLayout.LayoutParams(100, 70);
+
+backParams.gravity = Gravity.LEFT;
+
+content.addView(backButton, backParams);
+
+addTitle("🔎 Bible Word Search");
     addText(
             "Find the hidden Bible words by dragging across the letters.",
             15
@@ -156,9 +181,7 @@ public void showWordSearchMenu() {
 
     addSpace(10);
 
-    Button back = makeButton("⬅️ Back to Puzzle Menu");
-    back.setOnClickListener(v -> activity.showPuzzleMenu());
-    content.addView(back);
+    
 }
     
 private void showLevelSelection() {
@@ -168,9 +191,34 @@ private void showLevelSelection() {
     content.setOrientation(LinearLayout.VERTICAL);
     content.setPadding(dp(12), dp(10), dp(12), dp(15));
 
-    addBackButton();
-    addTitle("📚 Select a Level");
+    // Top-left back arrow
+android.widget.ImageButton backButton =
+        new android.widget.ImageButton(activity);
 
+backButton.setImageResource(
+        android.R.drawable.ic_media_previous
+);
+
+backButton.setScaleX(1.3f);
+backButton.setScaleY(1.3f);
+backButton.setContentDescription("Back to Word Search Menu");
+backButton.setBackgroundColor(Color.TRANSPARENT);
+backButton.setScaleType(
+        android.widget.ImageView.ScaleType.CENTER_INSIDE
+);
+
+backButton.setOnClickListener(v ->
+        showWordSearchMenu()
+);
+
+LinearLayout.LayoutParams backParams =
+        new LinearLayout.LayoutParams(100, 70);
+
+backParams.gravity = Gravity.LEFT;
+
+content.addView(backButton, backParams);
+
+addTitle("📚 Select a Level");
     android.widget.ScrollView scroll =
             new android.widget.ScrollView(activity);
 
@@ -353,10 +401,34 @@ private void showLevelSelection() {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(10), dp(10), dp(10), dp(15));
 
-        addBackButton();
+        // Top-left back arrow
+android.widget.ImageButton backButton =
+        new android.widget.ImageButton(activity);
 
-        addTitle("🔎 Level " + level);
+backButton.setImageResource(
+        android.R.drawable.ic_media_previous
+);
 
+backButton.setScaleX(1.3f);
+backButton.setScaleY(1.3f);
+backButton.setContentDescription("Back to Word Search Menu");
+backButton.setBackgroundColor(Color.TRANSPARENT);
+backButton.setScaleType(
+        android.widget.ImageView.ScaleType.CENTER_INSIDE
+);
+
+backButton.setOnClickListener(v ->
+        showWordSearchMenu()
+);
+
+LinearLayout.LayoutParams backParams =
+        new LinearLayout.LayoutParams(100, 70);
+
+backParams.gravity = Gravity.LEFT;
+
+content.addView(backButton, backParams);
+
+addTitle("🔎 Level " + level);
         statusText = addText(
         "Found: 0 / " + words.length,
         16
@@ -383,9 +455,7 @@ private void showLevelSelection() {
 
         addSpace(12);
 
-        Button back = makeButton("⬅️ Back to Puzzle Menu");
-        back.setOnClickListener(v -> activity.showPuzzleMenu());
-        content.addView(back);
+        
     }
 
     private void updateWordsText() {
