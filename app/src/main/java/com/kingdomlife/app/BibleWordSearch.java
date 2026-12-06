@@ -122,6 +122,7 @@ if (!prefs.getBoolean("legacy_score_migrated", false)) {
             .putBoolean("legacy_score_migrated", true)
             .apply();
 }
+    }
 
 public void showWordSearchMenu() {
     activity.stopTimer();
