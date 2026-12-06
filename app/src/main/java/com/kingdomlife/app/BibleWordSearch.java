@@ -456,9 +456,15 @@ private void showLevelSelection() {
         }
 
         if (matchedWord != null) {
-            foundWords.add(matchedWord);
-            highlightedCells.addAll(cells);
+    foundWords.add(matchedWord);
+    highlightedCells.addAll(cells);
 
+    // Refresh the word list so the checkmark appears.
+    updateWordsText();
+
+    statusText.setText(
+            "Found: " + foundWords.size() + " / " + words.length
+    );
             String rewardKey =
         "level_" + level + "_word_" + matchedWord;
 boolean alreadyRewarded =
@@ -523,21 +529,10 @@ if (foundWords.size() == words.length) {
         }
     }
 
-    private void completeLevel() {
+    
+private void completeLevel() {
 
-    // Play Kingdom Life's existing level-completion sound.
-    android.media.MediaPlayer levelCompletePlayer =
-            android.media.MediaPlayer.create(
-                    activity,
-                    R.raw.level_complete
-            );
-
-    if (levelCompletePlayer != null) {
-        levelCompletePlayer.setOnCompletionListener(
-                android.media.MediaPlayer::release
-        );
-        levelCompletePlayer.start();
-    }
+    playWordSearchSound(R.raw.level_complete);
 
     int maxLevel = levelWords.length;
     int nextLevel = level + 1;
@@ -547,35 +542,118 @@ if (foundWords.size() == words.length) {
             prefs.getInt("highest_level", 1);
 
     int nextUnlocked =
-            Math.min(maxLevel, Math.max(highestUnlocked, nextLevel));
+            Math.min(
+                    maxLevel,
+                    Math.max(highestUnlocked, nextLevel)
+            );
 
     prefs.edit()
             .putInt("highest_level", nextUnlocked)
             .apply();
 
-    new AlertDialog.Builder(activity)
-            .setTitle("🎉 LEVEL COMPLETED! 🎉")
-            .setMessage(
-                    "🔎 You found all " + words.length + " words!\n\n" +
-                    "🏆 Your word points have been added to Kingdom Life Progress.\n\n" +
-                    (level < maxLevel
-                            ? "🔓 Level " + nextLevel + " is now unlocked!\n\n" +
-                              "🌟 Keep growing in the Word!"
-                            : "👑 Congratulations! You've completed all available Word Search levels!")
+    // Create the Kingdom Life-style congratulatory card.
+    LinearLayout card = new LinearLayout(activity);
+    card.setOrientation(LinearLayout.VERTICAL);
+    card.setGravity(Gravity.CENTER);
+    card.setPadding(
+            dp(24), dp(25), dp(24), dp(22)
+    );
+
+    GradientDrawable cardBackground = new GradientDrawable();
+    cardBackground.setColor(purple);
+    cardBackground.setCornerRadius(dp(20));
+    cardBackground.setStroke(dp(2), gold);
+    card.setBackground(cardBackground);
+
+    TextView heading = new TextView(activity);
+    heading.setText("🏆 LEVEL COMPLETED!");
+    heading.setTextColor(gold);
+    heading.setTextSize(23);
+    heading.setTypeface(null, Typeface.BOLD);
+    heading.setGravity(Gravity.CENTER);
+    card.addView(heading);
+
+    addDialogSpace(card, 14);
+
+    TextView message = new TextView(activity);
+    message.setText(
+            "🎉 Excellent work!\n\n" +
+            "You found all " + words.length +
+            " hidden Bible words!"
+    );
+    message.setTextColor(white);
+    message.setTextSize(17);
+    message.setGravity(Gravity.CENTER);
+    card.addView(message);
+
+    addDialogSpace(card, 16);
+
+    TextView unlockMessage = new TextView(activity);
+    unlockMessage.setText(
+            level < maxLevel
+                    ? "🔓 Level " + nextLevel +
+                      " is now unlocked!\n\n" +
+                      "Keep growing in the Word!"
+                    : "👑 You have completed all " +
+                      maxLevel +
+                      " available levels!"
+    );
+    unlockMessage.setTextColor(gold);
+    unlockMessage.setTextSize(16);
+    unlockMessage.setGravity(Gravity.CENTER);
+    card.addView(unlockMessage);
+
+    addDialogSpace(card, 22);
+
+    Button continueButton = makeButton(
+            level < maxLevel ? "▶ Next Level" : "Back to Word Search"
+    );
+
+    card.addView(
+            continueButton,
+            new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    dp(52)
             )
-            .setCancelable(false)
-            .setPositiveButton(
-                    level < maxLevel ? "Next Level" : "Main Menu",
-                    (dialog, which) -> {
-                        if (level < maxLevel) {
-                            startLevel(nextLevel);
-                        } else {
-                            showWordSearchMenu();
-                        }
-                    }
-            )
-            .show();
+    );
+
+    AlertDialog dialog =
+            new AlertDialog.Builder(activity)
+                    .setView(card)
+                    .setCancelable(false)
+                    .create();
+
+    continueButton.setOnClickListener(v -> {
+        dialog.dismiss();
+
+        if (level < maxLevel) {
+            startLevel(nextLevel);
+        } else {
+            showWordSearchMenu();
+        }
+    });
+
+    dialog.show();
+
+    if (dialog.getWindow() != null) {
+        dialog.getWindow().setBackgroundDrawableResource(
+                android.R.color.transparent
+        );
     }
+}
+
+private void addDialogSpace(LinearLayout layout, int height) {
+    View space = new View(activity);
+
+    layout.addView(
+            space,
+            new LinearLayout.LayoutParams(
+                    1,
+                    dp(height)
+            )
+    );
+}
+    
 
     private class WordGridView extends View {
 
