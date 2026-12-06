@@ -443,8 +443,7 @@ private void showLevelSelection() {
             highlightedCells.addAll(cells);
 
             String rewardKey =
-        "level_" + level + "_word_" + word;
-
+        "level_" + level + "_word_" + matchedWord;
 boolean alreadyRewarded =
         prefs.getBoolean(rewardKey, false);
 
