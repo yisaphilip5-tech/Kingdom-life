@@ -238,6 +238,21 @@ private void showLevelSelection() {
             )
     );
                     }
+    private void playWordSearchSound(int soundResource) {
+
+    android.media.MediaPlayer player =
+            android.media.MediaPlayer.create(
+                    activity,
+                    soundResource
+            );
+
+    if (player != null) {
+        player.setOnCompletionListener(
+                android.media.MediaPlayer::release
+        );
+        player.start();
+    }
+    }
         
 
     private void startLevel(int selectedLevel) {
