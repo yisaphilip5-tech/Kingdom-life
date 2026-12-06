@@ -504,27 +504,57 @@ if (!alreadyRewarded) {
     }
 
     private void completeLevel() {
-        int nextLevel = level + 1;
 
-        if (nextLevel > prefs.getInt("highest_level", 1)) {
-            prefs.edit()
-                    .putInt("highest_level", nextLevel)
-                    .apply();
-        }
+    // Play Kingdom Life's existing level-completion sound.
+    android.media.MediaPlayer levelCompletePlayer =
+            android.media.MediaPlayer.create(
+                    activity,
+                    R.raw.level_complete
+            );
 
-        new AlertDialog.Builder(activity)
-                .setTitle("🎉 Level Completed!")
-                .setMessage(
-                        "You found every word!\n\n" +
-                                "Points earned: " + (words.length * 10) +
-                                "\nTotal points: " + score
-                )
-                .setCancelable(false)
-                .setPositiveButton("Next Level", (dialog, which) ->
-                        startLevel(nextLevel))
-                .setNegativeButton("Main Menu", (dialog, which) ->
-                        showWordSearchMenu())
-                .show();
+    if (levelCompletePlayer != null) {
+        levelCompletePlayer.setOnCompletionListener(
+                android.media.MediaPlayer::release
+        );
+        levelCompletePlayer.start();
+    }
+
+    int maxLevel = levelWords.length;
+    int nextLevel = level + 1;
+
+    // Unlock the next level independently of points.
+    int highestUnlocked =
+            prefs.getInt("highest_level", 1);
+
+    int nextUnlocked =
+            Math.min(maxLevel, Math.max(highestUnlocked, nextLevel));
+
+    prefs.edit()
+            .putInt("highest_level", nextUnlocked)
+            .apply();
+
+    new AlertDialog.Builder(activity)
+            .setTitle("🎉 LEVEL COMPLETED! 🎉")
+            .setMessage(
+                    "🔎 You found all " + words.length + " words!\n\n" +
+                    "🏆 Your word points have been added to Kingdom Life Progress.\n\n" +
+                    (level < maxLevel
+                            ? "🔓 Level " + nextLevel + " is now unlocked!\n\n" +
+                              "🌟 Keep growing in the Word!"
+                            : "👑 Congratulations! You've completed all available Word Search levels!")
+            )
+            .setCancelable(false)
+            .setPositiveButton(
+                    level < maxLevel ? "Next Level" : "Main Menu",
+                    (dialog, which) -> {
+                        if (level < maxLevel) {
+                            startLevel(nextLevel);
+                        } else {
+                            showWordSearchMenu();
+                        }
+                    }
+            )
+            .show();
     }
 
     private class WordGridView extends View {
