@@ -85,7 +85,43 @@ public class BibleWordSearch {
 
         level = prefs.getInt("highest_level", 1);
         score = prefs.getInt("total_score", 0);
+        // Transfer old Word Search points into Kingdom Life once.
+if (!prefs.getBoolean("legacy_score_migrated", false)) {
+
+    activity.totalPoints += score;
+
+    activity.prefs.edit()
+            .putInt("totalPoints", activity.totalPoints)
+            .apply();
+
+    // Protect previously earned words from being rewarded again.
+    int previousHighestLevel =
+            prefs.getInt("highest_level", 1);
+
+    if (score > 0) {
+
+        for (int oldLevel = 1;
+             oldLevel <= previousHighestLevel;
+             oldLevel++) {
+
+            String[] oldWords =
+                    levelWords[(oldLevel - 1) % levelWords.length];
+
+            for (String oldWord : oldWords) {
+                prefs.edit()
+                        .putBoolean(
+                                "level_" + oldLevel + "_word_" + oldWord,
+                                true
+                        )
+                        .apply();
+            }
+        }
     }
+
+    prefs.edit()
+            .putBoolean("legacy_score_migrated", true)
+            .apply();
+}
 
 public void showWordSearchMenu() {
     activity.stopTimer();
@@ -405,23 +441,40 @@ private void showLevelSelection() {
             foundWords.add(matchedWord);
             highlightedCells.addAll(cells);
 
-            score += 10;
+            String rewardKey =
+        "level_" + level + "_word_" + word;
 
-            prefs.edit()
-                    .putInt("total_score", score)
-                    .apply();
+boolean alreadyRewarded =
+        prefs.getBoolean(rewardKey, false);
 
-            statusText.setText(
-        "Found: " + foundWords.size() + " / " +
-                words.length
-);
-            updateWordsText();
+if (!alreadyRewarded) {
 
-            Toast.makeText(
-                    activity,
-                    "Correct! +10 points",
-                    Toast.LENGTH_SHORT
-            ).show();
+    score += 10;
+    activity.totalPoints += 10;
+
+    prefs.edit()
+            .putBoolean(rewardKey, true)
+            .putInt("total_score", score)
+            .apply();
+
+    activity.prefs.edit()
+            .putInt("totalPoints", activity.totalPoints)
+            .apply();
+
+    Toast.makeText(
+            activity,
+            "Correct! +10 points",
+            Toast.LENGTH_SHORT
+    ).show();
+
+} else {
+
+    Toast.makeText(
+            activity,
+            "Correct! This word has already been rewarded.",
+            Toast.LENGTH_SHORT
+    ).show();
+                }
 
             gridView.invalidate();
 
