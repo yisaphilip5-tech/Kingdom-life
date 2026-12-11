@@ -54,19 +54,130 @@ public class BibleWordSearch {
     private int endRow = -1;
     private int endCol = -1;
 
-    private final String[][] levelWords = {
-            {"JESUS", "FAITH", "GRACE", "PRAYER"},
-            {"MOSES", "DAVID", "NOAH", "ABRAHAM", "ISAAC"},
-            {"GOSPEL", "CHURCH", "SPIRIT", "BIBLE", "TRUTH"},
-            {"HEAVEN", "ANGEL", "MERCY", "PEACE", "LOVE"},
-            {"PRAISE", "WORSHIP", "GLORY", "HOLY", "LORD"},
-            {"PROPHET", "DISCIPLE", "APOSTLE", "KING", "SHEPHERD"},
-            {"SALVATION", "FORGIVEN", "ETERNAL", "COVENANT"},
-            {"BETHLEHEM", "JERUSALEM", "GALILEE", "JORDAN"},
-            {"RIGHTEOUS", "OBEDIENCE", "WISDOM", "PATIENCE"},
-            {"RESURRECTION", "COMMANDMENT", "REDEMPTION"}
-    };
+    
+private final String[][] levelWords = {
 
+        // LEVELS 1–10: ORIGINAL COLLECTIONS
+        {"JESUS", "FAITH", "GRACE", "PRAYER"},
+        {"MOSES", "DAVID", "NOAH", "ABRAHAM", "ISAAC"},
+        {"GOSPEL", "CHURCH", "SPIRIT", "BIBLE", "TRUTH"},
+        {"HEAVEN", "ANGEL", "MERCY", "PEACE", "LOVE"},
+        {"PRAISE", "WORSHIP", "GLORY", "HOLY", "LORD"},
+        {"PROPHET", "DISCIPLE", "APOSTLE", "KING", "SHEPHERD"},
+        {"SALVATION", "FORGIVEN", "ETERNAL", "COVENANT"},
+        {"BETHLEHEM", "JERUSALEM", "GALILEE", "JORDAN"},
+        {"RIGHTEOUS", "OBEDIENCE", "WISDOM", "PATIENCE"},
+        {"RESURRECTION", "COMMANDMENT", "REDEMPTION"},
+
+        // LEVELS 11–20: THE EARLY WORLD
+        {"ADAM", "EVE", "EDEN", "SERPENT"},
+        {"CAIN", "ABEL", "OFFERING", "ALTAR"},
+        {"ENOCH", "METHUSELAH", "LAMECH", "GENEALOGY"},
+        {"FLOOD", "RAINBOW", "DOVE", "OLIVE"},
+        {"BABEL", "TOWER", "LANGUAGE", "NATIONS"},
+        {"HARAN", "CANAAN", "LOT", "SARAH"},
+        {"REBEKAH", "WELL", "CAMELS", "SERVANT"},
+        {"JACOB", "ESAU", "LENTIL", "BIRTHRIGHT"},
+        {"JOSEPH", "DREAMS", "SHEAVES", "COLOURS"},
+        {"EGYPT", "FAMINE", "GOSHEN", "PHARAOH"},
+
+        // LEVELS 21–30: THE PATRIARCHS AND JOSEPH
+        {"POTIPHAR", "PRISON", "CUPBEARER", "BAKER"},
+        {"BENJAMIN", "JUDAH", "REUNION", "BROTHERS"},
+        {"MANASSEH", "EPHRAIM", "BLESSING", "STAFF"},
+        {"MACHPELAH", "HEBRON", "BURIAL", "TOMB"},
+        {"MORIAH", "RAM", "SACRIFICE", "PROMISE"},
+        {"HAGAR", "ISHMAEL", "WILDERNESS", "SPRING"},
+        {"MELCHIZEDEK", "SALEM", "TITHE", "PRIEST"},
+        {"PENUEL", "LADDER", "BETHEL", "PILLAR"},
+        {"DINAH", "SIMEON", "LEVI", "REUBEN"},
+        {"ZEBULUN", "ISSACHAR", "NAPHTALI", "GAD"},
+
+        // LEVELS 31–40: MOSES AND THE EXODUS
+        {"AARON", "MIRIAM", "JOCHEBED", "AMRAM"},
+        {"BULRUSHES", "BASKET", "MIDIAN", "HOREB"},
+        {"BURNING", "BUSH", "STAFF", "SANDALS"},
+        {"LOCUSTS", "HAIL", "DARKNESS", "BOILS"},
+        {"PASSOVER", "LAMB", "LINTEL", "UNLEAVENED"},
+        {"REDSEA", "CHARIOTS", "PILLAR", "CLOUD"},
+        {"MANNA", "QUAIL", "MARAH", "ELIM"},
+        {"SINAI", "TABLETS", "THUNDER", "TRUMPET"},
+        {"TABERNACLE", "CURTAIN", "VEIL", "ARK"},
+        {"BEZALEL", "OHO LIAB", "BRONZE", "INCENSE"},
+
+        // LEVELS 41–50: ISRAEL IN THE WILDERNESS
+        {"JOSHUA", "CALEB", "CANAANITE", "SPIES"},
+        {"JERICHO", "RAHAB", "SCARLET", "WALLS"},
+        {"JORDANRIVER", "MEMORIAL", "STONES", "GILGAL"},
+        {"ACHAN", "AI", "SPOILS", "JOSHUA"},
+        {"DEBORAH", "BARAK", "JAEL", "SISERA"},
+        {"GIDEON", "MIDIANITES", "FLEECE", "TORCHES"},
+        {"SAMSON", "DELILAH", "NAZIRITE", "PHILISTINES"},
+        {"RUTH", "NAOMI", "BOAZ", "HARVEST"},
+        {"ORPAH", "BETHLEHEM", "KINSMAN", "GLEANING"},
+        {"SAMUEL", "HANNAH", "ELKANAH", "SHILOH"},
+
+        // LEVELS 51–60: KINGS AND PROPHETS
+        {"SAUL", "JONATHAN", "ARMOUR", "GILBOA"},
+        {"GOLIATH", "SLING", "STONE", "ELAH"},
+        {"NATHAN", "BATHSHEBA", "URIAH", "THRONE"},
+        {"SOLOMON", "TEMPLE", "CEDAR", "DEDICATION"},
+        {"REHOBOAM", "JEROBOAM", "JUDAH", "ISRAEL"},
+        {"ELIJAH", "CARMEL", "BAAL", "FIRE"},
+        {"ELISHA", "NAAMAN", "LEPROSY", "JORDAN"},
+        {"HEZEKIAH", "ISAIAH", "SENNACHERIB", "ASSYRIA"},
+        {"JOSIAH", "HULDAH", "SCROLL", "REFORM"},
+        {"JEREMIAH", "BARUCH", "BABYLON", "EXILE"},
+
+        // LEVELS 61–70: THE RETURN AND THE WISDOM BOOKS
+        {"EZRA", "NEHEMIAH", "PERSIA", "DECREE"},
+        {"ZERUBBABEL", "JESHUA", "FOUNDATION", "ALTARS"},
+        {"ESTHER", "MORDECAI", "HAMAN", "SHUSHAN"},
+        {"JOB", "UZ", "ELIPHAZ", "BILDAD"},
+        {"ZOPHAR", "ELIHU", "ASHES", "INTEGRITY"},
+        {"PSALM", "HARP", "LYRE", "PIPES"},
+        {"PROVERBS", "FOOL", "PRUDENCE", "DILIGENCE"},
+        {"ECCLESIASTES", "VANITY", "SEASONS", "LABOUR"},
+        {"SONG", "SHULAMITE", "BELOVED", "VINEYARD"},
+        {"DANIEL", "NEBUCHADNEZZAR", "BABYLONIAN", "WISDOM"},
+
+        // LEVELS 71–80: THE LIFE OF JESUS
+        {"MARY", "JOSEPH", "NAZARETH", "MANGER"},
+        {"SIMEON", "ANNA", "TEMPLE", "INFANT"},
+        {"JOHN", "BAPTIST", "WILDERNESS", "LOCUSTS"},
+        {"TEMPTATION", "SATAN", "DESERT", "SCRIPTURE"},
+        {"CANA", "WEDDING", "WATERPOTS", "WINE"},
+        {"NICODEMUS", "PHARISEE", "TEACHER", "NIGHT"},
+        {"ZACCHAEUS", "SYCOMORE", "TAX", "PUBLICAN"},
+        {"BARTIMAEUS", "BLIND", "MERCY", "JERICHO"},
+        {"LAZARUS", "MARTHA", "MARY", "BETHANY"},
+        {"GOLGOTHA", "CROSS", "NAILS", "TOMB"},
+
+        // LEVELS 81–90: THE TEACHINGS AND MIRACLES OF JESUS
+        {"PARABLE", "SOWER", "SEED", "SOIL"},
+        {"TALENTS", "MINAS", "SERVANTS", "ACCOUNT"},
+        {"SAMARITAN", "INN", "NEIGHBOUR", "COMPASSION"},
+        {"PRODIGAL", "FATHER", "INHERITANCE", "RETURN"},
+        {"LEAVEN", "MUSTARD", "PEARL", "TREASURE"},
+        {"FISHES", "LOAVES", "MULTITUDE", "BASKETS"},
+        {"STORM", "BOAT", "WAVES", "CALM"},
+        {"JAIRUS", "DAUGHTER", "GARMENT", "HEALING"},
+        {"TRANSFIGURATION", "PETER", "JAMES", "MOUNTAIN"},
+        {"GARDEN", "GETHSEMANE", "CUP", "BETRAYAL"},
+
+        // LEVELS 91–100: THE EARLY CHURCH
+        {"PENTECOST", "TONGUES", "FLAME", "UPPERROOM"},
+        {"STEPHEN", "MARTYR", "SANHEDRIN", "WITNESS"},
+        {"PHILIP", "ETHIOPIAN", "EUNUCH", "CHARIOT"},
+        {"SAUL", "TARSUS", "ANANIAS", "DAMASCUS"},
+        {"CORNELIUS", "CENTURION", "PETER", "VISION"},
+        {"BARNABAS", "MARK", "CYPRUS", "MISSION"},
+        {"LYDIA", "THYATIRA", "PURPLE", "PHILIPPI"},
+        {"SILAS", "TIMOTHY", "PRISON", "HYMNS"},
+        {"AQUILA", "PRISCILLA", "APOLLOS", "CORINTH"},
+        {"PATMOS", "REVELATION", "LAMPSTAND", "THRONE"}
+};
+    
     private final int[][] directions = {
             {0, 1}, {0, -1},
             {1, 0}, {-1, 0},
@@ -226,13 +337,11 @@ addTitle("📚 Select a Level");
             new android.widget.GridLayout(activity);
 
     grid.setColumnCount(2);
-    grid.setRowCount(5);
-    grid.setUseDefaultMargins(false);
+grid.setUseDefaultMargins(false);
 
     int unlocked = prefs.getInt("highest_level", 1);
 
-    for (int i = 1; i <= 10; i++) {
-
+    for (int i = 1; i <= levelWords.length; i++) {
         final int selectedLevel = i;
         boolean isUnlocked = i <= unlocked;
 
