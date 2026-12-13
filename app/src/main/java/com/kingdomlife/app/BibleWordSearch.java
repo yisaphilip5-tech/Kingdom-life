@@ -1078,28 +1078,32 @@ if (foundWords.size() == words.length) {
     }
 
     
+
 private void completeLevel() {
+
+    stopWordSearchTimer();
+    activity.stopTimer();
 
     playWordSearchSound(R.raw.level_complete);
 
-    int maxLevel = levelWords.length;
-    int nextLevel = level + 1;
+    int maxLevel = getWordsForCategory().length;
+    int nextCategoryLevel = categoryLevel + 1;
+    int nextGlobalLevel = (currentCategory * 100) + nextCategoryLevel;
 
-    // Unlock the next level independently of points.
+    // Save progress independently for this category.
     int highestUnlocked =
-            prefs.getInt("highest_level", 1);
+            prefs.getInt(getCategoryProgressKey(), 1);
 
-    int nextUnlocked =
-            Math.min(
-                    maxLevel,
-                    Math.max(highestUnlocked, nextLevel)
-            );
+    int nextUnlocked = Math.min(
+            maxLevel,
+            Math.max(highestUnlocked, nextCategoryLevel)
+    );
 
     prefs.edit()
-            .putInt("highest_level", nextUnlocked)
+            .putInt(getCategoryProgressKey(), nextUnlocked)
             .apply();
 
-    // Create the Kingdom Life-style congratulatory card.
+    // Create the congratulatory card.
     LinearLayout card = new LinearLayout(activity);
     card.setOrientation(LinearLayout.VERTICAL);
     card.setGravity(Gravity.CENTER);
@@ -1137,15 +1141,17 @@ private void completeLevel() {
     addDialogSpace(card, 16);
 
     TextView unlockMessage = new TextView(activity);
+
     unlockMessage.setText(
-            level < maxLevel
-                    ? "🔓 Level " + nextLevel +
+            categoryLevel < maxLevel
+                    ? "🔓 Level " + nextGlobalLevel +
                       " is now unlocked!\n\n" +
                       "Keep growing in the Word!"
                     : "👑 You have completed all " +
-                      maxLevel +
-                      " available levels!"
+                      maxLevel + " levels in " +
+                      getCategoryName() + "!"
     );
+
     unlockMessage.setTextColor(gold);
     unlockMessage.setTextSize(16);
     unlockMessage.setGravity(Gravity.CENTER);
@@ -1154,7 +1160,9 @@ private void completeLevel() {
     addDialogSpace(card, 22);
 
     Button continueButton = makeButton(
-            level < maxLevel ? "▶ Next Level" : "Back to Word Search"
+            categoryLevel < maxLevel
+                    ? "▶ Next Level"
+                    : "Back to Word Search"
     );
 
     card.addView(
@@ -1174,8 +1182,8 @@ private void completeLevel() {
     continueButton.setOnClickListener(v -> {
         dialog.dismiss();
 
-        if (level < maxLevel) {
-            startLevel(nextLevel);
+        if (categoryLevel < maxLevel) {
+            startLevel(nextCategoryLevel);
         } else {
             showWordSearchMenu();
         }
@@ -1189,7 +1197,11 @@ private void completeLevel() {
         );
     }
 }
+    
 
+    
+
+    
 private void addDialogSpace(LinearLayout layout, int height) {
     View space = new View(activity);
 
