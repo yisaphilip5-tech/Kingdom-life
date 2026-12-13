@@ -652,10 +652,9 @@ grid.setUseDefaultMargins(false);
         boolean isUnlocked = i <= unlocked;
 
         Button card = makeButton(
-                (isUnlocked ? "🔓 " : "🔒 ") +
-                "Level " + ((currentCategory * 100) + i)
-        );
-
+        (isUnlocked ? "🔓 " : "🔒 ") +
+        "Level " + ((currentCategory * 100) + i)
+);
         card.setTextSize(17);
         card.setMinHeight(dp(82));
 
