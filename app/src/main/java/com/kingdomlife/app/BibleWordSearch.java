@@ -446,6 +446,44 @@ private String getCategoryName() {
             return "Beginnings";
     }
 }
+    private int getMoveLimit(int categoryLevel) {
+    if (categoryLevel <= 4) return 20;
+    if (categoryLevel <= 9) return 17;
+    if (categoryLevel <= 15) return 19;
+    if (categoryLevel <= 21) return 15;
+    if (categoryLevel <= 26) return 13;
+    if (categoryLevel <= 33) return 16;
+    if (categoryLevel <= 39) return 12;
+    if (categoryLevel <= 45) return 10;
+    if (categoryLevel <= 51) return 8;
+    if (categoryLevel <= 57) return 11;
+    if (categoryLevel <= 64) return 14;
+    if (categoryLevel <= 70) return 9;
+    if (categoryLevel <= 76) return 12;
+    if (categoryLevel <= 83) return 16;
+    if (categoryLevel <= 89) return 13;
+    if (categoryLevel <= 95) return 18;
+
+    return 15;
+    }
+    private int getStartingSeconds(int categoryLevel) {
+    int[] timeLimits = {
+        60, 55, 50, 45, 40, 35, 30
+    };
+
+    return timeLimits[(categoryLevel - 1) % timeLimits.length];
+    }
+    private void stopWordSearchTimer() {
+    if (wordSearchTimer != null) {
+        wordSearchTimer.cancel();
+        wordSearchTimer = null;
+    }
+    }
+    private String getWordRewardKey(String word) {
+    return "category_" + currentCategory
+            + "_level_" + categoryLevel
+            + "_word_" + word;
+    }
     
     private final int[][] directions = {
             {0, 1}, {0, -1},
@@ -555,10 +593,9 @@ addTitle("🔎 Bible Word Search");
 
     addSpace(10);
 
-    Button select = makeButton("📚 Select Level");
-    select.setOnClickListener(v -> showLevelSelection());
-    content.addView(select);
-
+    Button select = makeButton("📚 Choose a Category");
+select.setOnClickListener(v -> showCategorySelection());
+content.addView(select);
     addSpace(10);
 
     
@@ -598,7 +635,7 @@ backParams.gravity = Gravity.LEFT;
 
 content.addView(backButton, backParams);
 
-addTitle("📚 Select a Level");
+addTitle("📚 " + getCategoryName() + " Levels");
     android.widget.ScrollView scroll =
             new android.widget.ScrollView(activity);
 
@@ -608,15 +645,15 @@ addTitle("📚 Select a Level");
     grid.setColumnCount(2);
 grid.setUseDefaultMargins(false);
 
-    int unlocked = prefs.getInt("highest_level", 1);
+    int unlocked = getWordsForCategory().length;
 
-    for (int i = 1; i <= levelWords.length; i++) {
+    for (int i = 1; i <= getWordsForCategory().length; i++) {
         final int selectedLevel = i;
         boolean isUnlocked = i <= unlocked;
 
         Button card = makeButton(
                 (isUnlocked ? "🔓 " : "🔒 ") +
-                "Level " + i
+                "Level " + ((currentCategory * 100) + i)
         );
 
         card.setTextSize(17);
@@ -664,6 +701,49 @@ grid.setUseDefaultMargins(false);
             )
     );
                     }
+    private void showCategorySelection() {
+    stopWordSearchTimer();
+    activity.stopTimer();
+    content.removeAllViews();
+
+    content.setOrientation(LinearLayout.VERTICAL);
+    content.setPadding(dp(18), dp(15), dp(18), dp(20));
+
+    addBackButton();
+
+    addTitle("📚 Choose a Category");
+    addText(
+            "Select the Bible Word Search challenge you want to play.",
+            15
+    );
+
+    addSpace(20);
+
+    Button beginnings = makeButton("🌱 Beginnings");
+    beginnings.setOnClickListener(v -> {
+        currentCategory = CATEGORY_BEGINNINGS;
+        showLevelSelection();
+    });
+    content.addView(beginnings);
+
+    addSpace(12);
+
+    Button advancement = makeButton("🚀 Advancement");
+    advancement.setOnClickListener(v -> {
+        currentCategory = CATEGORY_ADVANCEMENT;
+        showLevelSelection();
+    });
+    content.addView(advancement);
+
+    addSpace(12);
+
+    Button overcomers = makeButton("🏆 Overcomers");
+    overcomers.setOnClickListener(v -> {
+        currentCategory = CATEGORY_OVERCOMERS;
+        showLevelSelection();
+    });
+    content.addView(overcomers);
+    }
     private void playWordSearchSound(int soundResource) {
 
     android.media.MediaPlayer player =
@@ -682,25 +762,42 @@ grid.setUseDefaultMargins(false);
         
 
     private void startLevel(int selectedLevel) {
-        activity.stopTimer();
+    stopWordSearchTimer();
+    activity.stopTimer();
 
-        level = Math.max(1, selectedLevel);
-        foundWords.clear();
-        highlightedCells.clear();
+    categoryLevel = Math.max(1, selectedLevel);
 
-        words = levelWords[(level - 1) % levelWords.length].clone();
+    // Global level numbers:
+    // Beginnings: 1–100
+    // Advancement: 101–200
+    // Overcomers: 201–300
+    level = (currentCategory * 100) + categoryLevel;
 
-        gridSize = level <= 3 ? 8 : level <= 6 ? 10 : 12;
+    foundWords.clear();
+    highlightedCells.clear();
 
-        for (String word : words) {
-            if (word.length() > gridSize) {
-                gridSize = word.length() + 1;
-            }
+    words = getWordsForCategory()[categoryLevel - 1].clone();
+
+    // Set the challenge limits.
+    if (currentCategory == CATEGORY_ADVANCEMENT) {
+        remainingMoves = getMoveLimit(categoryLevel);
+    }
+
+    if (currentCategory == CATEGORY_OVERCOMERS) {
+        remainingSeconds = getStartingSeconds(categoryLevel);
+    }
+
+    gridSize = categoryLevel <= 3 ? 8 :
+            categoryLevel <= 6 ? 10 : 12;
+
+    for (String word : words) {
+        if (word.length() > gridSize) {
+            gridSize = word.length() + 1;
         }
+    }
 
-        generateGrid();
-
-        showGameScreen();
+    generateGrid();
+    showGameScreen();
     }
 
     private void generateGrid() {
@@ -806,7 +903,10 @@ backParams.gravity = Gravity.LEFT;
 
 content.addView(backButton, backParams);
 
-addTitle("🔎 Level " + level);
+addTitle(
+        "🔎 " + getCategoryName()
+        + " — Level " + level
+);
         statusText = addText(
         "Found: 0 / " + words.length,
         16
