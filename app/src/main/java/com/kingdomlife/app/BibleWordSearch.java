@@ -421,6 +421,31 @@ private final String[][] overcomersWords = {
             return levelWords;
     }
     }
+    private String getCategoryProgressKey() {
+    switch (currentCategory) {
+        case CATEGORY_ADVANCEMENT:
+            return "advancement_highest_level";
+
+        case CATEGORY_OVERCOMERS:
+            return "overcomers_highest_level";
+
+        default:
+            return "beginnings_highest_level";
+    }
+}
+
+private String getCategoryName() {
+    switch (currentCategory) {
+        case CATEGORY_ADVANCEMENT:
+            return "Advancement";
+
+        case CATEGORY_OVERCOMERS:
+            return "Overcomers";
+
+        default:
+            return "Beginnings";
+    }
+}
     
     private final int[][] directions = {
             {0, 1}, {0, -1},
