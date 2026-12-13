@@ -84,10 +84,10 @@ private final String[][] levelWords = {
         // LEVELS 21–30: THE PATRIARCHS AND JOSEPH
         {"POTIPHAR", "PRISON", "CUPBEARER", "BAKER"},
         {"BENJAMIN", "JUDAH", "REUNION", "BROTHERS"},
-        {"MANASSEH", "EPHRAIM", "BLESSING", "STAFF"},
+        {"MANASSEH", "EPHRAIM", "BLESSING", "RIGHTHAND"},
         {"MACHPELAH", "HEBRON", "BURIAL", "TOMB"},
         {"MORIAH", "RAM", "SACRIFICE", "PROMISE"},
-        {"HAGAR", "ISHMAEL", "WILDERNESS", "SPRING"},
+        {"HAGAR", "ISHMAEL", "SHUR", "SPRING"},
         {"MELCHIZEDEK", "SALEM", "TITHE", "PRIEST"},
         {"PENUEL", "LADDER", "BETHEL", "PILLAR"},
         {"DINAH", "SIMEON", "LEVI", "REUBEN"},
@@ -99,7 +99,7 @@ private final String[][] levelWords = {
         {"BURNING", "BUSH", "STAFF", "SANDALS"},
         {"LOCUSTS", "HAIL", "DARKNESS", "BOILS"},
         {"PASSOVER", "LAMB", "LINTEL", "UNLEAVENED"},
-        {"REDSEA", "CHARIOTS", "PILLAR", "CLOUD"},
+        {"REDSEA", "CHARIOTS", "WIND", "CLOUD"},
         {"MANNA", "QUAIL", "MARAH", "ELIM"},
         {"SINAI", "TABLETS", "THUNDER", "TRUMPET"},
         {"TABERNACLE", "CURTAIN", "VEIL", "ARK"},
@@ -109,12 +109,12 @@ private final String[][] levelWords = {
         {"JOSHUA", "CALEB", "CANAANITE", "SPIES"},
         {"JERICHO", "RAHAB", "SCARLET", "WALLS"},
         {"JORDANRIVER", "MEMORIAL", "STONES", "GILGAL"},
-        {"ACHAN", "AI", "SPOILS", "JOSHUA"},
+        {"ACHAN", "AI", "SPOILS", "ACHOR"},
         {"DEBORAH", "BARAK", "JAEL", "SISERA"},
         {"GIDEON", "MIDIANITES", "FLEECE", "TORCHES"},
         {"SAMSON", "DELILAH", "NAZIRITE", "PHILISTINES"},
         {"RUTH", "NAOMI", "BOAZ", "HARVEST"},
-        {"ORPAH", "BETHLEHEM", "KINSMAN", "GLEANING"},
+        {"ORPAH", "OBED", "KINSMAN", "GLEANING"},
         {"SAMUEL", "HANNAH", "ELKANAH", "SHILOH"},
 
         // LEVELS 51–60: KINGS AND PROPHETS
@@ -124,7 +124,7 @@ private final String[][] levelWords = {
         {"SOLOMON", "TEMPLE", "CEDAR", "DEDICATION"},
         {"REHOBOAM", "JEROBOAM", "JUDAH", "ISRAEL"},
         {"ELIJAH", "CARMEL", "BAAL", "FIRE"},
-        {"ELISHA", "NAAMAN", "LEPROSY", "JORDAN"},
+        {"ELISHA", "NAAMAN", "LEPROSY", "GEHAZI"},
         {"HEZEKIAH", "ISAIAH", "SENNACHERIB", "ASSYRIA"},
         {"JOSIAH", "HULDAH", "SCROLL", "REFORM"},
         {"JEREMIAH", "BARUCH", "BABYLON", "EXILE"},
@@ -142,16 +142,16 @@ private final String[][] levelWords = {
         {"DANIEL", "NEBUCHADNEZZAR", "BABYLONIAN", "WISDOM"},
 
         // LEVELS 71–80: THE LIFE OF JESUS
-        {"MARY", "JOSEPH", "NAZARETH", "MANGER"},
-        {"SIMEON", "ANNA", "TEMPLE", "INFANT"},
-        {"JOHN", "BAPTIST", "WILDERNESS", "LOCUSTS"},
+        {"MARY", "SWADDLING", "NAZARETH", "MANGER"},
+        {"SIMEON", "ANNA", "BLESSING", "INFANT"},
+        {"JOHN", "BAPTIST", "REPENT", "HONEY"},
         {"TEMPTATION", "SATAN", "DESERT", "SCRIPTURE"},
         {"CANA", "WEDDING", "WATERPOTS", "WINE"},
         {"NICODEMUS", "PHARISEE", "TEACHER", "NIGHT"},
         {"ZACCHAEUS", "SYCOMORE", "TAX", "PUBLICAN"},
-        {"BARTIMAEUS", "BLIND", "MERCY", "JERICHO"},
-        {"LAZARUS", "MARTHA", "MARY", "BETHANY"},
-        {"GOLGOTHA", "CROSS", "NAILS", "TOMB"},
+        {"BARTIMAEUS", "BLIND", "CRIED", "HIGHWAY"},
+        {"LAZARUS", "MARTHA", "WEEPING", "BETHANY"},
+        {"GOLGOTHA", "CROSS", "NAILS", "VINEGAR"},
 
         // LEVELS 81–90: THE TEACHINGS AND MIRACLES OF JESUS
         {"PARABLE", "SOWER", "SEED", "SOIL"},
@@ -169,13 +169,13 @@ private final String[][] levelWords = {
         {"PENTECOST", "TONGUES", "FLAME", "UPPERROOM"},
         {"STEPHEN", "MARTYR", "SANHEDRIN", "WITNESS"},
         {"PHILIP", "ETHIOPIAN", "EUNUCH", "CHARIOT"},
-        {"SAUL", "TARSUS", "ANANIAS", "DAMASCUS"},
-        {"CORNELIUS", "CENTURION", "PETER", "VISION"},
+        {"SIGHT", "TARSUS", "ANANIAS", "DAMASCUS"},
+        {"CORNELIUS", "CENTURION", "ALMS", "VISION"},
         {"BARNABAS", "MARK", "CYPRUS", "MISSION"},
         {"LYDIA", "THYATIRA", "PURPLE", "PHILIPPI"},
-        {"SILAS", "TIMOTHY", "PRISON", "HYMNS"},
+       {"SILAS", "TIMOTHY", "EARTHQUAKE", "HYMNS"},
         {"AQUILA", "PRISCILLA", "APOLLOS", "CORINTH"},
-        {"PATMOS", "REVELATION", "LAMPSTAND", "THRONE"}
+        {"PATMOS", "REVELATION", "LAMPSTAND", "BOOK"}
 };
     
     private final int[][] directions = {
