@@ -103,7 +103,7 @@ private final String[][] levelWords = {
         {"MANNA", "QUAIL", "MARAH", "ELIM"},
         {"SINAI", "TABLETS", "THUNDER", "TRUMPET"},
         {"TABERNACLE", "CURTAIN", "VEIL", "ARK"},
-        {"BEZALEL", "AHO LIAB", "BRONZE", "INCENSE"},
+        {"BEZALEL", "AHOLIAB", "BRONZE", "INCENSE"},
 
         // LEVELS 41–50: ISRAEL IN THE WILDERNESS
         {"JOSHUA", "CALEB", "CANAANITE", "SPIES"},
