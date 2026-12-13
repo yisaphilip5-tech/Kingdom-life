@@ -409,6 +409,18 @@ private final String[][] overcomersWords = {
     {"ALLELUIA", "HOSANNA", "AMEN", "MARANATHA"},
     {"COME", "LORD", "JESUS", "QUICKLY"}
 };
+    private String[][] getWordsForCategory() {
+    switch (currentCategory) {
+        case CATEGORY_ADVANCEMENT:
+            return advancementWords;
+
+        case CATEGORY_OVERCOMERS:
+            return overcomersWords;
+
+        default:
+            return levelWords;
+    }
+    }
     
     private final int[][] directions = {
             {0, 1}, {0, -1},
