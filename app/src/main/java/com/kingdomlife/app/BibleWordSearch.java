@@ -103,7 +103,7 @@ private final String[][] levelWords = {
         {"MANNA", "QUAIL", "MARAH", "ELIM"},
         {"SINAI", "TABLETS", "THUNDER", "TRUMPET"},
         {"TABERNACLE", "CURTAIN", "VEIL", "ARK"},
-        {"BEZALEL", "OHO LIAB", "BRONZE", "INCENSE"},
+        {"BEZALEL", "AHO LIAB", "BRONZE", "INCENSE"},
 
         // LEVELS 41–50: ISRAEL IN THE WILDERNESS
         {"JOSHUA", "CALEB", "CANAANITE", "SPIES"},
@@ -112,7 +112,7 @@ private final String[][] levelWords = {
         {"ACHAN", "AI", "SPOILS", "ACHOR"},
         {"DEBORAH", "BARAK", "JAEL", "SISERA"},
         {"GIDEON", "MIDIANITES", "FLEECE", "TORCHES"},
-        {"SAMSON", "DELILAH", "NAZIRITE", "PHILISTINES"},
+        {"SAMSON", "DELILAH", "NAZARITE", "PHILISTINES"},
         {"RUTH", "NAOMI", "BOAZ", "HARVEST"},
         {"ORPAH", "OBED", "KINSMAN", "GLEANING"},
         {"SAMUEL", "HANNAH", "ELKANAH", "SHILOH"},
@@ -139,7 +139,7 @@ private final String[][] levelWords = {
         {"PROVERBS", "FOOL", "PRUDENCE", "DILIGENCE"},
         {"ECCLESIASTES", "VANITY", "SEASONS", "LABOUR"},
         {"SONG", "SHULAMITE", "BELOVED", "VINEYARD"},
-        {"DANIEL", "NEBUCHADNEZZAR", "BABYLONIAN", "STATUE"},
+        {"DANIEL", "NEBUCHADNEZZAR", "BABYLONIAN", "IMAGE"},
 
         // LEVELS 71–80: THE LIFE OF JESUS
         {"MARY", "SWADDLING", "NAZARETH", "MANGER"},
