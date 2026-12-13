@@ -139,7 +139,7 @@ private final String[][] levelWords = {
         {"PROVERBS", "FOOL", "PRUDENCE", "DILIGENCE"},
         {"ECCLESIASTES", "VANITY", "SEASONS", "LABOUR"},
         {"SONG", "SHULAMITE", "BELOVED", "VINEYARD"},
-        {"DANIEL", "NEBUCHADNEZZAR", "BABYLONIAN", "WISDOM"},
+        {"DANIEL", "NEBUCHADNEZZAR", "BABYLONIAN", "STATUE"},
 
         // LEVELS 71–80: THE LIFE OF JESUS
         {"MARY", "SWADDLING", "NAZARETH", "MANGER"},
