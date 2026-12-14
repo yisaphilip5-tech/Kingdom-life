@@ -940,10 +940,8 @@ addTitle(
         "🔎 " + getCategoryName()
         + " — Level " + level
 );
-        statusText = addText(
-        "Found: 0 / " + words.length,
-        16
-);
+        statusText = addText("", 16);
+updateGameStatus();
         addSpace(10);
 
         addText("Find these words:", 17);
@@ -970,6 +968,25 @@ addTitle(
     startWordSearchTimer();
         }
     }
+    
+private void updateGameStatus() {
+
+    String status = "Found: " + foundWords.size()
+            + " / " + words.length;
+
+    if (currentCategory == CATEGORY_ADVANCEMENT) {
+        status += "\nMoves remaining: " + remainingMoves;
+    }
+
+    if (currentCategory == CATEGORY_OVERCOMERS) {
+        status += "\nTime remaining: " + remainingSeconds + "s";
+    }
+
+    if (statusText != null) {
+        statusText.setText(status);
+    }
+}
+    
     
 
     private void updateWordsText() {
@@ -1038,7 +1055,10 @@ addTitle(
                 break;
             }
         }
-
+if (currentCategory == CATEGORY_ADVANCEMENT) {
+    remainingMoves--;
+    updateGameStatus();
+    }
         if (matchedWord != null) {
     foundWords.add(matchedWord);
     highlightedCells.addAll(cells);
@@ -1046,9 +1066,7 @@ addTitle(
     // Refresh the word list so the checkmark appears.
     updateWordsText();
 
-    statusText.setText(
-            "Found: " + foundWords.size() + " / " + words.length
-    );
+    updateGameStatus();
             String rewardKey =
         "level_" + level + "_word_" + matchedWord;
 boolean alreadyRewarded =
@@ -1113,7 +1131,13 @@ if (foundWords.size() == words.length) {
             Toast.LENGTH_SHORT
     ).show();
         }
-        clearSelection();
+        if (currentCategory == CATEGORY_ADVANCEMENT
+        && remainingMoves <= 0
+        && foundWords.size() < words.length) {
+    clearSelection();
+    showOutOfMovesScreen();
+    return;
+        }
     }
 
     private void clearSelection() {
@@ -1207,6 +1231,88 @@ private void showTimeUpScreen() {
             )
     );
 }
+    
+private void showOutOfMovesScreen() {
+
+    stopWordSearchTimer();
+    activity.stopTimer();
+
+    content.removeAllViews();
+    content.setOrientation(LinearLayout.VERTICAL);
+    content.setGravity(Gravity.CENTER);
+    content.setPadding(dp(24), dp(20), dp(24), dp(20));
+
+    LinearLayout card = new LinearLayout(activity);
+    card.setOrientation(LinearLayout.VERTICAL);
+    card.setGravity(Gravity.CENTER);
+    card.setPadding(dp(24), dp(30), dp(24), dp(30));
+
+    GradientDrawable cardBackground = new GradientDrawable();
+    cardBackground.setColor(purple);
+    cardBackground.setCornerRadius(dp(20));
+    cardBackground.setStroke(dp(2), gold);
+    card.setBackground(cardBackground);
+
+    TextView heading = new TextView(activity);
+    heading.setText("⚠️ OUT OF MOVES!");
+    heading.setTextColor(gold);
+    heading.setTextSize(26);
+    heading.setTypeface(null, Typeface.BOLD);
+    heading.setGravity(Gravity.CENTER);
+    card.addView(heading);
+
+    addDialogSpace(card, 18);
+
+    TextView message = new TextView(activity);
+    message.setText(
+            "You have used all your moves!\\n\\n" +
+            "You found " + foundWords.size() +
+            " out of " + words.length + " words."
+    );
+    message.setTextColor(white);
+    message.setTextSize(17);
+    message.setGravity(Gravity.CENTER);
+    card.addView(message);
+
+    addDialogSpace(card, 25);
+
+    Button retryButton = makeButton("↻ Retry Level");
+    card.addView(
+            retryButton,
+            new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    dp(52)
+            )
+    );
+
+    addDialogSpace(card, 12);
+
+    Button backButton = makeButton("Back to Levels");
+    card.addView(
+            backButton,
+            new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    dp(52)
+            )
+    );
+
+    retryButton.setOnClickListener(v ->
+            startLevel(categoryLevel)
+    );
+
+    backButton.setOnClickListener(v ->
+            showLevelSelection()
+    );
+
+    content.addView(
+            card,
+            new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+    );
+}
+    
     
 
     
