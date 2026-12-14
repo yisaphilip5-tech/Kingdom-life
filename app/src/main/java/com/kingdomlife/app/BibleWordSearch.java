@@ -70,6 +70,7 @@ private android.os.CountDownTimer wordSearchTimer;
     private int endRow = -1;
     private int endCol = -1;
 
+    private android.media.MediaPlayer wordSearchTick;
     
 private final String[][] levelWords = {
 
@@ -477,6 +478,7 @@ private String getCategoryName() {
     if (wordSearchTimer != null) {
         wordSearchTimer.cancel();
         wordSearchTimer = null;
+        stopWordSearchTick();
     }
     }
     
@@ -511,6 +513,52 @@ private void startWordSearchTimer() {
             showTimeUpScreen();
         }
     }.start();
+
+startWordSearchTick();
+}
+    private void startWordSearchTick() {
+
+    stopWordSearchTick();
+
+    try {
+        wordSearchTick =
+                android.media.MediaPlayer.create(
+                        activity,
+                        R.raw.bible_challenge_tick
+                );
+
+        if (wordSearchTick != null) {
+            wordSearchTick.setLooping(true);
+            wordSearchTick.start();
+        }
+
+    } catch (Exception e) {
+        android.util.Log.e(
+                "WordSearch",
+                "Could not start ticking sound",
+                e
+        );
+    }
+}
+
+private void stopWordSearchTick() {
+
+    if (wordSearchTick != null) {
+        try {
+            if (wordSearchTick.isPlaying()) {
+                wordSearchTick.stop();
+            }
+        } catch (IllegalStateException e) {
+            android.util.Log.e(
+                    "WordSearch",
+                    "Error stopping ticking sound",
+                    e
+            );
+        } finally {
+            wordSearchTick.release();
+            wordSearchTick = null;
+        }
+    }
 }
     
     private String getWordRewardKey(String word) {
